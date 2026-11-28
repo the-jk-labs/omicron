@@ -1,8 +1,6 @@
-import { BottomSheetTextInput } from "@gorhom/bottom-sheet";
 import type { ComponentProps, ComponentRef, ReactNode, Ref } from "react";
 import { TextInput, View, type TextInputProps } from "react-native";
 import { cn } from "tailwind-variants";
-import { withUniwind } from "uniwind";
 import { Text } from "./text";
 
 // The web's input: `rounded-input border border-input bg-background h-10 px-4 text-sm`.
@@ -27,11 +25,9 @@ export function Input({ className, invalid, ...props }: InputProps) {
   );
 }
 
-const StyledSheetInput = withUniwind(BottomSheetTextInput);
-
-/** An input inside a bottom sheet: only Gorhom's own input lets the sheet rise above the keyboard. */
-export function SheetInput(props: ComponentProps<typeof StyledSheetInput>) {
-  return <StyledSheetInput {...props} />;
+/** An input inside a bottom sheet. TrueSheet rises above the keyboard natively, so a plain input is enough. */
+export function SheetInput(props: ComponentProps<typeof TextInput>) {
+  return <TextInput {...props} />;
 }
 
 export type FieldProps = {

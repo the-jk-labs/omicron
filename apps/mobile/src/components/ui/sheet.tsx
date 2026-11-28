@@ -1,28 +1,25 @@
-import {
-  BottomSheetBackdrop,
-  BottomSheetModal,
-  BottomSheetScrollView,
-  BottomSheetView,
-  type BottomSheetBackdropProps,
-} from "@gorhom/bottom-sheet";
-import { useRef, useState, type ReactNode, type RefObject } from "react";
-import { View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { TrueSheet } from "@lodev09/react-native-true-sheet";
+import { useRef, type ReactNode, type RefObject } from "react";
+import { ScrollView, View, type ScrollViewInstance } from "react-native";
 import { cn } from "tailwind-variants";
-import { useBackDismiss } from "@/hooks/use-back-dismiss";
 import { useThemeColors } from "@/hooks/use-theme-colors";
 import { Icon, type IconName } from "./icon";
 import { PressableScale } from "./pressable";
 import { Text } from "./text";
 
-export function useSheet() {
-  const ref = useRef<BottomSheetModal>(null);
-  return { ref, present: () => ref.current?.present(), dismiss: () => ref.current?.dismiss() };
-}
+export type SheetRef = RefObject<TrueSheet | null>;
 
-const renderBackdrop = (props: BottomSheetBackdropProps) => (
-  <BottomSheetBackdrop {...props} appearsOnIndex={0} disappearsOnIndex={-1} opacity={0.5} />
-);
+// A present() or dismiss() that loses a race with a swipe rejects; the sheet already ends where it should.
+const ignore = () => undefined;
+
+export function useSheet() {
+  const ref = useRef<TrueSheet>(null);
+  return {
+    ref,
+    present: () => void ref.current?.present().catch(ignore),
+    dismiss: () => void ref.current?.dismiss().catch(ignore),
+  };
+}
 
 /** Bottom sheet sized to its content. Stands in for the web's popovers, dropdown menus and selects. */
 export function Sheet({
@@ -32,59 +29,51 @@ export function Sheet({
   onDismiss,
   scrollable = false,
 }: {
-  sheetRef: RefObject<BottomSheetModal | null>;
+  sheetRef: SheetRef;
   title?: string;
   children: ReactNode;
   onDismiss?: () => void;
   /** For long content: a tall sheet that scrolls, instead of one sized to fit. */
   scrollable?: boolean;
 }) {
-  const insets = useSafeAreaInsets();
   const [background, handle] = useThemeColors(["--color-background", "--color-dark-40"]);
-  const [open, setOpen] = useState(false);
-  useBackDismiss(open, () => sheetRef.current?.dismiss());
+  const scrollRef = useRef<ScrollViewInstance>(null);
+  const heading = title && (
+    <Text weight="semibold" className="px-5 pt-1 pb-3">
+      {title}
+    </Text>
+  );
+  // TrueSheet adds the bottom safe-area inset itself (insetAdjustment and the scrollable's content inset), and its
+  // grabber floats over the content, so the top padding keeps the title clear of it.
   return (
-    <BottomSheetModal
+    <TrueSheet
       ref={sheetRef}
-      backdropComponent={renderBackdrop}
-      backgroundStyle={{ backgroundColor: background, borderRadius: 20 }}
-      handleIndicatorStyle={{ backgroundColor: handle }}
-      onChange={(index) => setOpen(index >= 0)}
-      onDismiss={() => {
-        setOpen(false);
-        onDismiss?.();
-      }}
-      enableDynamicSizing={!scrollable}
-      snapPoints={scrollable ? ["90%"] : undefined}
-      keyboardBehavior="interactive"
-      keyboardBlurBehavior="restore"
+      detents={scrollable ? [0.9] : ["auto"]}
+      scrollableRef={scrollable ? scrollRef : undefined}
+      style={scrollable ? { flex: 1 } : undefined}
+      backgroundColor={background}
+      cornerRadius={20}
+      grabberOptions={{ color: handle, adaptive: false }}
+      onDidDismiss={() => onDismiss?.()}
     >
       {scrollable ? (
-        <BottomSheetScrollView
-          contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}
+        <ScrollView
+          ref={scrollRef}
+          contentContainerStyle={{ paddingTop: 24, paddingBottom: 24 }}
           keyboardShouldPersistTaps="handled"
         >
-          {title && (
-            <Text weight="semibold" className="px-5 pt-1 pb-3">
-              {title}
-            </Text>
-          )}
+          {heading}
           {children}
-        </BottomSheetScrollView>
+        </ScrollView>
       ) : (
-        <BottomSheetView style={{ paddingBottom: insets.bottom + 12 }}>
-          {title && (
-            <Text weight="semibold" className="px-5 pt-1 pb-3">
-              {title}
-            </Text>
-          )}
+        <View style={{ paddingTop: 24, paddingBottom: 12 }}>
+          {heading}
           {children}
-        </BottomSheetView>
+        </View>
       )}
-    </BottomSheetModal>
+    </TrueSheet>
   );
 }
-
 export type MenuItem = {
   label: string;
   icon: IconName;
@@ -142,7 +131,7 @@ export function MenuSheet({
   items,
   onDismiss,
 }: {
-  sheetRef: RefObject<BottomSheetModal | null>;
+  sheetRef: SheetRef;
   title?: string;
   header?: ReactNode;
   items: MenuItem[];
@@ -176,7 +165,7 @@ export function MenuSheet({
                 item={item}
                 onPress={() => {
                   if (item.afterClose) pending.current = item.onPress;
-                  sheetRef.current?.dismiss();
+                  void sheetRef.current?.dismiss().catch(ignore);
                   if (!item.afterClose) item.onPress();
                 }}
               />

@@ -1,9 +1,8 @@
 import { DateTimePicker } from "@expo/ui/community/datetime-picker";
-import type { BottomSheetModal } from "@gorhom/bottom-sheet";
-import { useState, type RefObject } from "react";
+import { useState } from "react";
 import { Platform, View } from "react-native";
 import { Button } from "@/components/ui/button";
-import { Sheet } from "@/components/ui/sheet";
+import { Sheet, type SheetRef } from "@/components/ui/sheet";
 import { Text } from "@/components/ui/text";
 import { useThemeColor } from "@/hooks/use-theme-colors";
 import { formatScheduleLong, timeUntil, zoneLabel } from "@/lib/format";
@@ -26,7 +25,7 @@ export function PublishSheet({
   onSchedule,
   onDraft,
 }: {
-  sheetRef: RefObject<BottomSheetModal | null>;
+  sheetRef: SheetRef;
   scheduledAt: string | null;
   busy: boolean;
   onPublish: () => void;
