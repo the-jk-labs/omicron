@@ -18,6 +18,9 @@ minimumReleaseAgeExclude:
   - expo-better-auth-passkey@1.7.0
   - tailwindcss@4.3.5
   - expo-web-browser@58.1.0
+overrides:
+  # GHSA-ghv9-86vm-4v8m (critical); Expo and React Native tooling still pin 7.0.x.
+  cross-spawn@>=7.0.0 <7.1.0: 7.1.2
 auditConfig:
   ignoreGhsas:
     # picomatch ReDoS with no patched release; it only matches build/test tooling globs. Drop once fixed.
