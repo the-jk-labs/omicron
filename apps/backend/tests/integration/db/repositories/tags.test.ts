@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { afterAll, beforeEach, describe, expect, test } from "vitest";
+import { db, sql } from "@/db/client.ts";
 import * as tagsRepo from "@/db/repositories/tags.ts";
+import { postTags } from "@/db/schema.ts";
 import {
   closeDb,
   follow,
@@ -17,6 +19,21 @@ const byText = (a: unknown, b: unknown) => String(a).localeCompare(String(b));
 
 afterAll(closeDb);
 beforeEach(resetDb);
+
+// Resolves once `pending` settles or another session is stuck waiting on a row lock.
+async function settledOrBlocked(pending: Promise<unknown>): Promise<void> {
+  const state = { settled: false };
+  void pending.then(
+    () => (state.settled = true),
+    () => (state.settled = true),
+  );
+  for (let i = 0; i < 100 && !state.settled; i++) {
+    const [row] = await sql<{ n: number }[]>`
+      select count(*)::int as n from pg_stat_activity where wait_event_type = 'Lock'`;
+    if (row && row.n > 0) return;
+    await new Promise((r) => setTimeout(r, 20));
+  }
+}
 
 const at = (n: number) => new Date(Date.UTC(2026, 0, n));
 
@@ -210,5 +227,66 @@ describe("tag follows and profile tags", () => {
     expect((await tagsRepo.tagsForRemoteActor(eve.id)).map((t) => t.slug).toSorted(byText)).toEqual(["art", "music"]);
     await tagsRepo.setRemoteActorTags(eve.id, []);
     expect(await tagsRepo.tagsForRemoteActor(eve.id)).toEqual([]);
+  });
+
+  test("hasPublicProfileRef recognises active local and remote profile tags, ignoring suspended/frozen/orphaned", async () => {
+    const [ada, sus, frozen] = [
+      await mkUser("ada"),
+      await mkUser("sus", { suspended: true }),
+      await mkUser("frozen", { frozen: true }),
+    ];
+    const eve = await mkRemoteActor("eve@remote.example");
+    await tagsRepo.setUserTags(ada.id, ["local-tag"]);
+    await tagsRepo.setUserTags(sus.id, ["sus-tag"]);
+    await tagsRepo.setUserTags(frozen.id, ["frozen-tag"]);
+    await tagsRepo.setRemoteActorTags(eve.id, ["remote-tag"]);
+    const orphan = await mkTag("orphan");
+
+    expect(await tagsRepo.hasPublicProfileRef((await tagsRepo.findBySlug("local-tag"))!.id)).toBe(true);
+    expect(await tagsRepo.hasPublicProfileRef((await tagsRepo.findBySlug("remote-tag"))!.id)).toBe(true);
+    expect(await tagsRepo.hasPublicProfileRef((await tagsRepo.findBySlug("sus-tag"))!.id)).toBe(false);
+    expect(await tagsRepo.hasPublicProfileRef((await tagsRepo.findBySlug("frozen-tag"))!.id)).toBe(false);
+    expect(await tagsRepo.hasPublicProfileRef(orphan.id)).toBe(false);
+  });
+
+  test("pruneOrphaned deletes unreferenced tags while keeping every referenced kind", async () => {
+    const ada = await mkUser("ada");
+    const eve = await mkRemoteActor("eve@remote.example");
+    await tagsRepo.setPostTags((await mkPost(ada.id, "draft", { status: "draft" })).id, ["draft-tag"]);
+    await tagsRepo.setUserTags(ada.id, ["profile-tag"]);
+    await tagsRepo.setRemoteActorTags(eve.id, ["remote-tag"]);
+    const followed = await mkTag("followed-tag");
+    await tagsRepo.follow(ada.id, followed.id);
+    await mkTag("alias-target");
+    await tagsRepo.createAlias("old-alias", "alias-target");
+    await mkTag("dead-one");
+    await mkTag("dead-two");
+
+    expect(await tagsRepo.pruneOrphaned()).toBe(2);
+    expect(await tagsRepo.findBySlug("dead-one")).toBe(null);
+    expect(await tagsRepo.findBySlug("dead-two")).toBe(null);
+    for (const kept of ["draft-tag", "profile-tag", "remote-tag", "followed-tag", "alias-target"]) {
+      expect(await tagsRepo.findBySlug(kept)).not.toBe(null);
+    }
+  });
+
+  test("pruneOrphaned keeps a tag that a concurrent, uncommitted save is attaching", async () => {
+    const ada = await mkUser("ada");
+    const post = await mkPost(ada.id, "p");
+    const tag = await mkTag("shared");
+    let prune!: Promise<number>;
+    await db.transaction(async (tx) => {
+      await tx.insert(postTags).values({ postId: post.id, tagId: tag.id });
+      prune = tagsRepo.pruneOrphaned();
+      await settledOrBlocked(prune);
+    });
+    await prune;
+    expect(await tagsRepo.tagsForPost(post.id)).toEqual([{ slug: "shared", name: "shared" }]);
+  });
+
+  test("profile tags accept a repeated slug", async () => {
+    const ada = await mkUser("ada");
+    await tagsRepo.setUserTags(ada.id, ["zig", "zig"]);
+    expect(await tagsRepo.tagsForUser(ada.id)).toEqual([{ slug: "zig", name: "zig" }]);
   });
 });
