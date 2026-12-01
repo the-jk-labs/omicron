@@ -60,29 +60,23 @@ import type { RequestHandler } from "./$types";
 // `Disallow`.
 const ALLOW = ["/api/uploads/", "/api/og/"];
 
-// `/login` and `/register` are intentionally NOT disallowed here. Both are
-// linked from the header and sidebar on every public page, and both already
-// carry `<meta name="robots" content="noindex, nofollow">`. Blocking them in
-// robots.txt prevents search engines from reading that `noindex` tag, so Google
-// indexes the bare URLs anyway ("Indexed, though blocked by robots.txt"). They
-// remain behind Anubis's `app-challenge` rule in botPolicy.yaml (which still
-// allows verified search crawlers through via `_allow-good.yaml`).
+// Left crawlable on purpose: a disallowed URL that is linked or already known is
+// indexed bare ("Indexed, though blocked by robots.txt") because the crawler can
+// never read the `noindex` that would drop it. `/login` and `/register` are linked
+// from every page and are `noindex`; `/compose` (the nav's "Write") and `/admin`
+// (Search Console listed both on omicron.blog) redirect an anonymous crawler to
+// `/login`. Anubis still challenges all four and lets verified crawlers through.
 //
-// This list otherwise mirrors the `app-challenge` rule in botPolicy.yaml. They
-// differ only where they must: `/api/` is Disallow here (crawlers should not
-// crawl JSON) but Allow in botPolicy.yaml (the browser needs XHR), `/lists` is
-// absent here because a prefix would swallow public lists while Anubis can
-// match it exactly, and `/login` / `/register` stay crawlable here so engines
-// honour their `noindex` tag.
+// The rest mirrors the `app-challenge` rule in botPolicy.yaml, except `/api/`
+// (Disallow here, Allow there for the browser's XHR) and `/lists` (a prefix here
+// would swallow public lists; Anubis matches it exactly).
 const DISALLOW = [
-  "/compose",
   // Kept alongside its replacement: the old address still redirects, and a
   // crawler that has it should not follow the redirect to find out.
   "/drafts",
   "/posts/manage",
   "/dashboard",
   "/settings",
-  "/admin",
   "/api/",
   "/search",
   "/notifications",

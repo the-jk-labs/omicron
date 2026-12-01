@@ -281,10 +281,12 @@ bots:
   # DISALLOW in apps/frontend/src/routes/robots.txt/+server.ts — which is the
   # same judgement call written down twice: the routes no crawler should spend a
   # fetch on are the routes worth walling. Keep the two in step. It differs in
-  # two places, both deliberate: `/api/` is disallowed there but must stay
-  # ALLOWed here (see above), and `/lists` is absent there because a robots.txt
+  # three places, all deliberate: `/api/` is disallowed there but must stay
+  # ALLOWed here (see above); `/lists` is absent there because a robots.txt
   # path is a prefix and would swallow public lists, a problem this rule does
-  # not have because it anchors the match. The list:
+  # not have because it anchors the match; and `/login`, `/register`,
+  # `/compose` and `/admin` are left crawlable there so verified search
+  # crawlers (allowed above) can read their `noindex` or redirect. The list:
   #
   #   /compose, /search           composing and full-text search — the two that
   #                               cost real work per request
