@@ -46,7 +46,7 @@ export function PostMenuHost() {
   const current = useStore(target);
   const sheet = useSheet();
   useEffect(() => {
-    if (current) sheet.ref.current?.present();
+    if (current) void sheet.ref.current?.present().catch(() => undefined);
   }, [current, sheet.ref]);
   return current ? <PostMenu post={current.post} inReader={current.inReader} sheet={sheet} /> : null;
 }

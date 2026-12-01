@@ -1,12 +1,11 @@
-import type { BottomSheetModal } from "@gorhom/bottom-sheet";
 import type { ReadingList } from "@omicron/contract";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useState, type RefObject } from "react";
+import { useState } from "react";
 import { View } from "react-native";
 import { useApi } from "@/components/instance-provider";
 import { Button } from "@/components/ui/button";
 import { Field, inputClass, SheetInput } from "@/components/ui/input";
-import { Sheet } from "@/components/ui/sheet";
+import { Sheet, type SheetRef } from "@/components/ui/sheet";
 import { Switch } from "@/components/ui/switch";
 import { Text } from "@/components/ui/text";
 import { errorMessage } from "@/lib/errors";
@@ -18,7 +17,7 @@ export function ListFormSheet({
   list,
   onSaved,
 }: {
-  sheetRef: RefObject<BottomSheetModal | null>;
+  sheetRef: SheetRef;
   list?: ReadingList;
   onSaved?: (list: ReadingList) => void;
 }) {
@@ -40,7 +39,7 @@ export function ListFormSheet({
     onSuccess: (saved) => {
       void queryClient.invalidateQueries({ queryKey: queryKeys.lists });
       void queryClient.invalidateQueries({ queryKey: queryKeys.list(saved.id) });
-      sheetRef.current?.dismiss();
+      void sheetRef.current?.dismiss().catch(() => undefined);
       if (!list) {
         setTitle("");
         setDescription("");

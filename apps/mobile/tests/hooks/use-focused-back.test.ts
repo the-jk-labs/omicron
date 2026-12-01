@@ -1,7 +1,6 @@
 import { renderHook } from "@testing-library/react-native";
 import { useEffect } from "react";
 import { beforeEach, describe, expect, test, vi } from "vitest";
-import { useBackDismiss } from "@/hooks/use-back-dismiss";
 import { useFocusedBack } from "@/hooks/use-focused-back";
 import { pressBack } from "../support/back";
 
@@ -54,18 +53,5 @@ describe("useFocusedBack", () => {
     const { unmount } = await renderHook(() => useFocusedBack(true, action));
     await unmount();
     expect(pressBack()).toBe(false);
-  });
-
-  test("a sheet opened afterwards closes first", async () => {
-    const action = vi.fn<() => void>();
-    const dismiss = vi.fn<() => void>();
-    const screen = await renderHook(() => useFocusedBack(true, action));
-    const sheet = await renderHook(() => useBackDismiss(true, dismiss));
-
-    expect(pressBack()).toBe(true);
-    expect(dismiss).toHaveBeenCalledOnce();
-    expect(action).not.toHaveBeenCalled();
-    await sheet.unmount();
-    await screen.unmount();
   });
 });

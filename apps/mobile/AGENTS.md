@@ -112,7 +112,7 @@ Logic lives in `src/lib` so it can be tested on Node.
 
 - **Real React Native:** [vitest-native](https://vitest-native.danfry.dev/) (`engine: "native"`,
   `platform: "android"`, in `vitest.config.mts`) runs React Native's and Expo's real JavaScript and mocks only the
-  native layer; its presets cover Reanimated, Worklets, Screens, SVG, safe-area-context, bottom sheet and the
+  native layer; its presets cover Reanimated, Worklets, Screens, SVG, safe-area-context and the
   keyboard controller. Other native modules (Nitro, expo-updates, …) are mocked in `tests/setup.ts`, and
   `react-native-mmkv` runs its own in-memory test mode, wiped after each test.
 - **Testing Library:** use `@testing-library/react-native` 14, where `render`, `renderHook`, `act`, `fireEvent`

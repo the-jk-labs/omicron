@@ -17,7 +17,7 @@ export function ConfirmHost() {
   if (dialog && dialog !== shown) setShown(dialog);
 
   useEffect(() => {
-    if (dialog) sheet.ref.current?.present();
+    if (dialog) void sheet.ref.current?.present().catch(() => undefined);
   }, [dialog, sheet.ref]);
 
   // Reads the store rather than this render's dialog: the sheet's own dismissal answers after a button did.

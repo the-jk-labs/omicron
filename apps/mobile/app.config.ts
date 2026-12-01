@@ -63,6 +63,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ],
   },
   plugins: [
+    "expo-observe",
     "@react-native-vector-icons/lucide",
     expoStatusBar(),
     expoNavigationBar({ enforceContrast: false }),
