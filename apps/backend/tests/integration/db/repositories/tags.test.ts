@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { afterAll, beforeEach, describe, expect, test } from "vitest";
+import { db, sql } from "@/db/client.ts";
 import * as tagsRepo from "@/db/repositories/tags.ts";
+import { postTags } from "@/db/schema.ts";
 import {
   closeDb,
   follow,
@@ -17,6 +19,21 @@ const byText = (a: unknown, b: unknown) => String(a).localeCompare(String(b));
 
 afterAll(closeDb);
 beforeEach(resetDb);
+
+// Resolves once `pending` settles or another session is stuck waiting on a row lock.
+async function settledOrBlocked(pending: Promise<unknown>): Promise<void> {
+  const state = { settled: false };
+  void pending.then(
+    () => (state.settled = true),
+    () => (state.settled = true),
+  );
+  for (let i = 0; i < 100 && !state.settled; i++) {
+    const [row] = await sql<{ n: number }[]>`
+      select count(*)::int as n from pg_stat_activity where wait_event_type = 'Lock'`;
+    if (row && row.n > 0) return;
+    await new Promise((r) => setTimeout(r, 20));
+  }
+}
 
 const at = (n: number) => new Date(Date.UTC(2026, 0, n));
 
@@ -251,5 +268,25 @@ describe("tag follows and profile tags", () => {
     for (const kept of ["draft-tag", "profile-tag", "remote-tag", "followed-tag", "alias-target"]) {
       expect(await tagsRepo.findBySlug(kept)).not.toBe(null);
     }
+  });
+
+  test("pruneOrphaned keeps a tag that a concurrent, uncommitted save is attaching", async () => {
+    const ada = await mkUser("ada");
+    const post = await mkPost(ada.id, "p");
+    const tag = await mkTag("shared");
+    let prune!: Promise<number>;
+    await db.transaction(async (tx) => {
+      await tx.insert(postTags).values({ postId: post.id, tagId: tag.id });
+      prune = tagsRepo.pruneOrphaned();
+      await settledOrBlocked(prune);
+    });
+    await prune;
+    expect(await tagsRepo.tagsForPost(post.id)).toEqual([{ slug: "shared", name: "shared" }]);
+  });
+
+  test("profile tags accept a repeated slug", async () => {
+    const ada = await mkUser("ada");
+    await tagsRepo.setUserTags(ada.id, ["zig", "zig"]);
+    expect(await tagsRepo.tagsForUser(ada.id)).toEqual([{ slug: "zig", name: "zig" }]);
   });
 });

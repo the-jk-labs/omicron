@@ -35,6 +35,19 @@ export async function resolveSlugs(slugs: string[]): Promise<string[]> {
   });
 }
 
+type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
+
+// Upserts the tags and row-locks them until the transaction ends, so
+// pruneOrphaned skips a tag that is being attached rather than deleting it.
+// Sorted so concurrent saves lock in one order and cannot deadlock.
+async function lockTags(tx: Tx, slugs: string[]): Promise<{ id: string }[]> {
+  return await tx
+    .insert(tags)
+    .values([...new Set(slugs)].toSorted().map((slug) => ({ slug, name: slug })))
+    .onConflictDoUpdate({ target: tags.slug, set: { slug: sql`excluded.slug` } })
+    .returning({ id: tags.id });
+}
+
 // Replaces a post's tags with the given slugs in one transaction: upsert the
 // tags, drop the post's existing edges, then insert the new ones.
 // Aliased slugs are resolved to their canonical target before insertion so that
@@ -46,11 +59,7 @@ export async function setPostTags(postId: string, slugs: string[]): Promise<void
   await db.transaction(async (tx) => {
     await tx.delete(postTags).where(eq(postTags.postId, postId));
     if (deduped.length === 0) return;
-    await tx
-      .insert(tags)
-      .values(deduped.map((slug) => ({ slug, name: slug })))
-      .onConflictDoNothing({ target: tags.slug });
-    const rows = await tx.select({ id: tags.id, slug: tags.slug }).from(tags).where(inArray(tags.slug, deduped));
+    const rows = await lockTags(tx, deduped);
     await tx
       .insert(postTags)
       .values(rows.map((r: { id: string }) => ({ postId, tagId: r.id })))
@@ -177,17 +186,31 @@ export async function hasPublicProfileRef(tagId: string): Promise<boolean> {
 // profiles, remote actors, follows and aliases — left behind when posts are
 // deleted or remote actors are pruned.
 export async function pruneOrphaned(): Promise<number> {
-  const removed = await db
-    .delete(tags)
-    .where(
-      sql`not exists (select 1 from post_tags where post_tags.tag_id = ${tags.id})
-        and not exists (select 1 from user_tags where user_tags.tag_id = ${tags.id})
-        and not exists (select 1 from remote_actor_tags where remote_actor_tags.tag_id = ${tags.id})
-        and not exists (select 1 from tag_follows where tag_follows.tag_id = ${tags.id})
-        and not exists (select 1 from tag_aliases where tag_aliases.tag_id = ${tags.id})`,
-    )
-    .returning({ id: tags.id });
-  return removed.length;
+  const orphaned = sql`not exists (select 1 from post_tags where post_tags.tag_id = ${tags.id})
+    and not exists (select 1 from user_tags where user_tags.tag_id = ${tags.id})
+    and not exists (select 1 from remote_actor_tags where remote_actor_tags.tag_id = ${tags.id})
+    and not exists (select 1 from tag_follows where tag_follows.tag_id = ${tags.id})
+    and not exists (select 1 from tag_aliases where tag_aliases.tag_id = ${tags.id})`;
+  return await db.transaction(async (tx) => {
+    // A tag a concurrent save holds (lockTags, or a new reference's FK lock) is skipped;
+    // a plain DELETE would wait for it, then delete anyway and cascade the new reference away.
+    const candidates = await tx.select({ id: tags.id }).from(tags).where(orphaned).for("update", { skipLocked: true });
+    if (candidates.length === 0) return 0;
+    // Recheck under a fresh snapshot: a reference committed before the lock was taken still counts.
+    const removed = await tx
+      .delete(tags)
+      .where(
+        and(
+          inArray(
+            tags.id,
+            candidates.map((c) => c.id),
+          ),
+          orphaned,
+        ),
+      )
+      .returning({ id: tags.id });
+    return removed.length;
+  });
 }
 
 // A published Article an anonymous reader may see. Public tag lists count only
@@ -366,11 +389,7 @@ export async function setUserTags(userId: string, slugs: string[]): Promise<void
   await db.transaction(async (tx) => {
     await tx.delete(userTags).where(eq(userTags.userId, userId));
     if (slugs.length === 0) return;
-    await tx
-      .insert(tags)
-      .values(slugs.map((slug) => ({ slug, name: slug })))
-      .onConflictDoNothing({ target: tags.slug });
-    const rows = await tx.select({ id: tags.id }).from(tags).where(inArray(tags.slug, slugs));
+    const rows = await lockTags(tx, slugs);
     await tx
       .insert(userTags)
       .values(rows.map((r: { id: string }) => ({ userId, tagId: r.id })))
@@ -392,11 +411,7 @@ export async function setRemoteActorTags(remoteActorId: string, slugs: string[])
   await db.transaction(async (tx) => {
     await tx.delete(remoteActorTags).where(eq(remoteActorTags.remoteActorId, remoteActorId));
     if (slugs.length === 0) return;
-    await tx
-      .insert(tags)
-      .values(slugs.map((slug) => ({ slug, name: slug })))
-      .onConflictDoNothing({ target: tags.slug });
-    const rows = await tx.select({ id: tags.id }).from(tags).where(inArray(tags.slug, slugs));
+    const rows = await lockTags(tx, slugs);
     await tx
       .insert(remoteActorTags)
       .values(rows.map((r: { id: string }) => ({ remoteActorId, tagId: r.id })))
