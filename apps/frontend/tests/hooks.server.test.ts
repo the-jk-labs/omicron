@@ -25,6 +25,7 @@ async function run(
     body?: string;
     contentType?: string;
     responseHeaders?: Record<string, string>;
+    status?: number;
   } = {},
 ) {
   const handle = await load();
@@ -35,6 +36,7 @@ async function run(
     async (_event: unknown, o?: { transformPageChunk?: (x: { html: string; done: boolean }) => string }) => {
       const html = opts.body ?? '<html lang="%omicron.lang%"><p data-lang="%omicron.lang%"></p></html>';
       return new Response(o?.transformPageChunk?.({ html, done: true }) ?? html, {
+        status: opts.status,
         headers: { "content-type": opts.contentType ?? "text/html", ...opts.responseHeaders },
       });
     },
@@ -153,6 +155,22 @@ describe("the rendered page", () => {
 });
 
 describe("security headers", () => {
+  test("private routes carry X-Robots-Tag, the anonymous login redirect included", async () => {
+    for (const path of ["/admin", "/compose", "/settings/account", "/login"]) {
+      const { res } = await run(`https://blog.example${path}`);
+      expect(res.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+    }
+    const redirect = await run("https://blog.example/compose", {
+      status: 302,
+      responseHeaders: { location: "/login" },
+    });
+    expect(redirect.res.status).toBe(302);
+    expect(redirect.res.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+    for (const path of ["/", "/@ada/a-post", "/tags/zig"]) {
+      const { res } = await run(`https://blog.example${path}`);
+      expect(res.headers.has("x-robots-tag")).toBe(false);
+    }
+  });
   test.for([undefined, "false", "1", "TRUE", "true"])(
     "HSTS preload requires the explicit true opt-in (%s)",
     async (value) => {
