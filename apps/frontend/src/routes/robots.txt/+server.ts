@@ -8,8 +8,8 @@ import type { RequestHandler } from "./$types";
 // out and point at the sitemap; when disabled, disallow everything. The Anubis
 // scraper shield never challenges this path (see botPolicy.yaml).
 
-// Authed or write-side surfaces that should never be indexed even when the site
-// is public. These mirror the private routes the layout marks `noindex`.
+// Authed or write-side surfaces crawlers should not spend fetches on. Indexing
+// itself is kept off by `noindex` (#lib/noindex.ts), which a crawler must fetch to read.
 //
 // `/search` is here for a different reason than the rest. It is public and
 // harmless to a reader, but every distinct `?q=` is a distinct URL, so a
