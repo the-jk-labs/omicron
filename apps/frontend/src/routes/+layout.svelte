@@ -20,6 +20,7 @@
   import { imageDisplay } from "#lib/imageDisplay.svelte.js";
   import { imageUrl } from "#lib/imageProxy.js";
   import { rememberLocale } from "#lib/locale.svelte.js";
+  import { isNoindexPath } from "#lib/noindex.js";
   import { blogPostingLd, breadcrumbLd, profilePageLd, serializeJsonLd, webSiteLd } from "#lib/seo.js";
   import { rememberTimeZone } from "#lib/timezone.svelte.js";
   import type { Post, Profile, ReadingList } from "#lib/types.js";
@@ -236,31 +237,8 @@
       .filter(([engine, token]) => VERIFICATION_META[engine] && token)
       .map(([engine, token]) => ({ name: VERIFICATION_META[engine], content: token as string })),
   );
-  // Keep private/write-side routes out of the index even on a public instance,
-  // and honour the admin's global indexing switch. Route prefixes cover nested
-  // paths (e.g. /posts/[id]/edit under compose-like editing).
-  // Kept in step with the DISALLOW list in routes/robots.txt. The two overlap
-  // on purpose and cover different failures: robots.txt stops a well-behaved
-  // crawler spending fetches here at all, while this catches one that ignores
-  // it, or that arrived from an external link rather than by crawling us.
-  const NOINDEX_PREFIXES = [
-    "/compose",
-    "/drafts",
-    // Deliberately the full segment, not "/posts": this is a prefix list, and
-    // "/posts" would take every published article out of the index with it.
-    "/posts/manage",
-    "/dashboard",
-    "/settings",
-    "/admin",
-    "/search",
-    "/notifications",
-    "/follow-requests",
-  ];
-  const noindex = $derived(
-    data.seo?.indexingEnabled === false ||
-      standalone ||
-      NOINDEX_PREFIXES.some((p) => (page.url.pathname ?? "").startsWith(p)),
-  );
+  // Private routes (#lib/noindex.ts) and the admin's global indexing switch.
+  const noindex = $derived(data.seo?.indexingEnabled === false || standalone || isNoindexPath(page.url.pathname ?? ""));
 
   // Pages that render content this instance caches but did not publish: a
   // federated post, and the cached profile of the remote author who wrote it.

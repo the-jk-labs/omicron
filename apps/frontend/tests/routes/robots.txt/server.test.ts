@@ -17,8 +17,20 @@ test("indexable: private areas disallowed, media allowed, sitemap on the canonic
   });
   const lines = body.split("\n");
   expect(lines[0]).toBe("User-agent: *");
-  for (const path of ["/compose", "/admin", "/settings", "/search", "/api/", "/setup"]) {
+  for (const path of [
+    "/settings",
+    "/search",
+    "/api/",
+    "/verify-email",
+    "/reset-password",
+    "/forgot-password",
+    "/setup",
+  ]) {
     expect(lines).toContain(`Disallow: ${path}`);
+  }
+  // Already indexed or linked site-wide, and `noindex` or redirecting to /login; crawlable so engines can drop them.
+  for (const path of ["/login", "/register", "/compose", "/admin"]) {
+    expect(lines).not.toContain(`Disallow: ${path}`);
   }
   // The media exceptions sit right under the /api/ block they carve out of.
   const api = lines.indexOf("Disallow: /api/");

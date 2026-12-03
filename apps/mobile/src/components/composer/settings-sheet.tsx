@@ -1,7 +1,6 @@
-import type { BottomSheetModal } from "@gorhom/bottom-sheet";
 import { useQuery } from "@tanstack/react-query";
 import { Image } from "expo-image";
-import { useState, type RefObject } from "react";
+import { useState } from "react";
 import { Pressable, View } from "react-native";
 import { useApi, useInstance } from "@/components/instance-provider";
 import { Button } from "@/components/ui/button";
@@ -9,7 +8,7 @@ import { Card } from "@/components/ui/card";
 import { Icon } from "@/components/ui/icon";
 import { Field, inputClass, SheetInput } from "@/components/ui/input";
 import { PressableScale } from "@/components/ui/pressable";
-import { Sheet } from "@/components/ui/sheet";
+import { Sheet, type SheetRef } from "@/components/ui/sheet";
 import { Switch } from "@/components/ui/switch";
 import { Text } from "@/components/ui/text";
 import { useDebounced } from "@/hooks/use-debounced";
@@ -168,7 +167,7 @@ export function SettingsSheet({
   fields,
   update,
 }: {
-  sheetRef: RefObject<BottomSheetModal | null>;
+  sheetRef: SheetRef;
   fields: ComposerFields;
   update: <K extends keyof ComposerFields>(key: K, value: ComposerFields[K]) => void;
 }) {

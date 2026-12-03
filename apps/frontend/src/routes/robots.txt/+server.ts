@@ -8,8 +8,8 @@ import type { RequestHandler } from "./$types";
 // out and point at the sitemap; when disabled, disallow everything. The Anubis
 // scraper shield never challenges this path (see botPolicy.yaml).
 
-// Authed or write-side surfaces that should never be indexed even when the site
-// is public. These mirror the private routes the layout marks `noindex`.
+// Authed or write-side surfaces crawlers should not spend fetches on. Indexing
+// itself is kept off by `noindex` (#lib/noindex.ts), which a crawler must fetch to read.
 //
 // `/search` is here for a different reason than the rest. It is public and
 // harmless to a reader, but every distinct `?q=` is a distinct URL, so a
@@ -60,30 +60,27 @@ import type { RequestHandler } from "./$types";
 // `Disallow`.
 const ALLOW = ["/api/uploads/", "/api/og/"];
 
-// This list is also the AI-scraper shield's challenge list: the `app-challenge`
-// rule in botPolicy.yaml walls exactly these routes (bar `/api/`, which the
-// frontend's own XHR needs). Adding a route here means adding it there too.
-// Kept in step with that rule so robots.txt (crawl budget) and Anubis (live
-// traffic) tell the same story about what is private. They differ only where
-// they must: `/api/` is Disallow here (crawlers should not crawl JSON) but
-// Allow in botPolicy.yaml (the browser needs XHR), and `/lists` is absent
-// here because a prefix would swallow public lists while Anubis can match it
-// exactly.
+// Left crawlable on purpose: a disallowed URL that is linked or already known is
+// indexed bare ("Indexed, though blocked by robots.txt") because the crawler can
+// never read the `noindex` that would drop it. `/login` and `/register` are linked
+// from every page and are `noindex`; `/compose` (the nav's "Write") and `/admin`
+// (Search Console listed both on omicron.blog) redirect an anonymous crawler to
+// `/login`. Anubis still challenges all four and lets verified crawlers through.
+//
+// The rest mirrors the `app-challenge` rule in botPolicy.yaml, except `/api/`
+// (Disallow here, Allow there for the browser's XHR) and `/lists` (a prefix here
+// would swallow public lists; Anubis matches it exactly).
 const DISALLOW = [
-  "/compose",
   // Kept alongside its replacement: the old address still redirects, and a
   // crawler that has it should not follow the redirect to find out.
   "/drafts",
   "/posts/manage",
   "/dashboard",
   "/settings",
-  "/admin",
   "/api/",
   "/search",
   "/notifications",
   "/follow-requests",
-  "/login",
-  "/register",
   "/verify-email",
   "/reset-password",
   "/forgot-password",

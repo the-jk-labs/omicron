@@ -3,6 +3,7 @@ import process from "node:process";
 import type { Handle } from "@sveltejs/kit/hooks";
 import { canonicalOrigin, instanceDomain, isNonCanonicalHost } from "#lib/canonical.js";
 import { instanceSnapshot } from "#lib/instance.js";
+import { isNoindexPath } from "#lib/noindex.js";
 
 // Page loads asked for on a non-canonical hostname (`www.` when the instance is
 // the apex, or vice versa) are sent to the canonical one, so every article has
@@ -200,6 +201,8 @@ export const handle: Handle = async ({ event, resolve }) => {
   );
   // Isolate our browsing context from cross-origin openers.
   response.headers.set("Cross-Origin-Opener-Policy", "same-origin");
+  // On every private response, the login redirect included, so a crawler is told without rendering the page.
+  if (isNoindexPath(event.url.pathname)) response.headers.set("X-Robots-Tag", "noindex, nofollow");
 
   // HSTS only when the request actually arrived over HTTPS (Caddy terminates TLS
   // and forwards x-forwarded-proto). Sent over plain HTTP it would be ignored by

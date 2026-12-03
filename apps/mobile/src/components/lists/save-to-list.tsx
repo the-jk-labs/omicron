@@ -60,7 +60,7 @@ export function SaveToListHost() {
   const postId = useStore(target);
   const { ref } = useSheet();
   useEffect(() => {
-    if (postId) ref.current?.present();
+    if (postId) void ref.current?.present().catch(() => undefined);
   }, [postId, ref]);
 
   return (
