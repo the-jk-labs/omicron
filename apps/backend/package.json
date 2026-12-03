@@ -26,8 +26,8 @@
     "reset-two-factor": "deno run -A scripts/reset_two_factor.ts"
   },
   "dependencies": {
-    "@better-auth/expo": "1.7.28",
-    "@better-auth/passkey": "1.7.28",
+    "@better-auth/expo": "1.7.29",
+    "@better-auth/passkey": "1.7.29",
     "@fedify/fedify": "2.4.6",
     "@fedify/redis": "2.4.6",
     "@hono/zod-validator": "0.9.1",
@@ -35,17 +35,17 @@
     "@omicron/contract": "link:../../packages/contract",
     "@vscode/markdown-it-katex": "1.1.2",
     "bcryptjs": "3.0.3",
-    "better-auth": "1.7.28",
+    "better-auth": "1.7.29",
     "cheerio": "1.2.0",
     "csv-parse": "7.0.3",
     "dotenv": "18.0.10",
     "drizzle-orm": "0.45.4",
     "fflate": "0.8.3",
     "hono": "4.13.23",
-    "ioredis": "6.1.0",
+    "ioredis": "6.1.1",
     "katex": "0.19.1",
     "markdown-it": "15.0.3",
-    "postgres": "4.1.1",
+    "postgres": "4.2.0",
     "sanitize-html": "2.18.2",
     "srvx": "1.0.8",
     "zod": "4.6.7"
@@ -56,8 +56,8 @@
     "@vitest/coverage-v8": "5.1.2",
     "drizzle-kit": "0.31.11",
     "greenly": "1.4.0",
-    "oxfmt": "0.80.0",
-    "oxlint": "1.95.0",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
     "oxlint-tsgolint": "7.0.2009",
     "typescript": "7.0.2",
     "vitest": "5.1.2"
@@ -72,6 +72,5 @@
   "engines": {
     "node": ">=24",
     "pnpm": ">=12.23.0"
-  },
-  "packageManager": "pnpm@12.23.0"
+  }
 }
