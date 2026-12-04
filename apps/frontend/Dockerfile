@@ -28,6 +28,7 @@ COPY --from=build /app/build ./build
 COPY --from=deps /app/node_modules ./node_modules
 COPY --from=build /app/package.json ./
 COPY --from=build /app/server.js ./
+USER node
 EXPOSE 3000
 # Custom server wraps adapter-node's handler with on-the-fly compression for the
 # dynamically rendered SSR HTML (precompress only covers static assets).

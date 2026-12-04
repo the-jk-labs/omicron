@@ -28,6 +28,9 @@ fi
 restore_dir() {
   if [ -d "$STAGE/$1" ]; then
     cp -a "$STAGE/$1/." "/$1/"
+    # Snapshots taken before the backend switched to uid 1993 (`deno`) hold
+    # root-owned files; hand them to the backend user before `restore.sh` restarts it.
+    find "/$1" \( ! -user 1993 -o ! -group 1993 \) -exec chown -h 1993:1993 {} +
     echo "restore-from: restored $1"
   else
     echo "restore-from: not in snapshot, skipping: $1"

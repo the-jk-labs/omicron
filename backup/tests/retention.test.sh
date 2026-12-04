@@ -160,6 +160,32 @@ else
 fi
 unset BACKUP_MAINTENANCE_DAYS BACKUP_KEEP_MANUAL BACKUP_MAINTENANCE_STAMP
 
+# ── restore-from ownership handoff ──
+# Snapshots from pre-hardening root backends hold 0:0 files; restore-from must
+# hand restored uploads and state to uid/gid 1993 (`deno`) without following symlinks.
+cat > "$work/bin/pg_restore" <<'EOF'
+#!/bin/sh
+exit 0
+EOF
+chmod +x "$work/bin/pg_restore"
+mkdir -p "$work/restore/tmp/omicron-backup" "$work/restore/data/uploads/sub" "$work/restore/data/state" \
+  /data/uploads /data/state
+printf 'dump' > "$work/restore/tmp/omicron-backup/db.dump"
+printf 'img' > "$work/restore/data/uploads/sub/photo.jpg"
+printf 'secret' > "$work/restore/data/state/session_secret"
+chmod 600 "$work/restore/data/state/session_secret"
+printf 'outside' > "$work/outside"
+ln -s "$work/outside" "$work/restore/data/uploads/link"
+/usr/local/bin/restore-from "$work/restore" > "$work/last.log" 2>&1 || { cat "$work/last.log"; exit 1; }
+if [ "$(stat -c %u:%g /data/uploads/sub/photo.jpg)" = "1993:1993" ] \
+  && [ "$(stat -c %u:%g /data/state/session_secret)" = "1993:1993" ] \
+  && [ "$(stat -c %u:%g "$work/outside")" = "0:0" ]; then
+  pass "restore-from hands restored uploads and state to uid/gid 1993 without following symlinks"
+else
+  fail "restore-from left unexpected ownership on restored files"
+fi
+rm -rf /data/uploads /data/state
+
 if [ "$failures" != 0 ]; then
   echo "$failures retention test(s) failed"
   exit 1

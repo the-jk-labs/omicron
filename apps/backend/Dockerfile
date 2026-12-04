@@ -39,6 +39,15 @@ COPY apps/backend/assets ./assets
 # never started by the container itself.
 COPY apps/backend/scripts ./scripts
 
+# App-owned writable data dirs; /app stays root-owned so the runtime cannot
+# modify its own code. `deno` is uid/gid 1993 (distinct from Anubis's 1000).
+RUN mkdir -p /data/uploads /data/state \
+ && chown deno:deno /data/uploads /data/state
+ENV UPLOADS_DIR=/data/uploads
+ENV STATE_DIR=/data/state
+
+USER deno
+
 # Pre-compile / cache modules, the scripts included — a backfill run inside a
 # container should not have to reach the network for its dependencies.
 RUN deno cache src/main.ts scripts/*.ts
