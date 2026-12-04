@@ -10,7 +10,8 @@
 # no certificate dance, so `docker compose up` works out of the box.
 {
 	# Only the backend shares this socket; other containers cannot reload Caddy.
-	admin unix//run/caddy-admin/admin.sock
+	# Mode 0222 lets the unprivileged backend (uid 1993) connect over the private volume.
+	admin unix//run/caddy-admin/admin.sock|0222
 	# Only obtain certificates for hostnames the backend approves, so pointing a
 	# stray domain at this host can't trigger unbounded issuance.
 	on_demand_tls {

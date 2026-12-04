@@ -12,4 +12,7 @@ RUN chmod +x /usr/local/bin/db-env.sh /usr/local/bin/backup \
       /usr/local/bin/entrypoint /usr/local/bin/restore-from \
  && ln -sf backup /usr/local/bin/backup-now \
  && mkdir -p /backups /etc/backup
+# Intentionally runs as root (internal-only, no exposed ports): BusyBox crond
+# needs root to execute jobs, backups read per-service 0600 secrets and state,
+# and restore-from restores backend (uid 1993) ownership on uploads and state.
 ENTRYPOINT ["entrypoint"]

@@ -13,10 +13,27 @@ import { routeThroughAnubis } from "@/lib/caddyfile.ts";
 const CADDYFILE = readFileSync(new URL("../../../../Caddyfile", import.meta.url), "utf8");
 
 test("Caddy's admin API is a socket shared only with the backend", () => {
-  expect(CADDYFILE).toContain("admin unix//run/caddy-admin/admin.sock");
+  expect(CADDYFILE).toContain("admin unix//run/caddy-admin/admin.sock|0222");
   expect(CADDYFILE).not.toMatch(/admin\s+:2019/);
   const compose = readFileSync(new URL("../../../../docker-compose.yml", import.meta.url), "utf8");
   expect(compose.match(/- caddy_admin:\/run\/caddy-admin(?::ro)?/g)).toHaveLength(2);
+});
+
+test("internet-facing app images run unprivileged and isolate secrets per service", () => {
+  const backendDockerfile = readFileSync(new URL("../../Dockerfile", import.meta.url), "utf8");
+  const frontendDockerfile = readFileSync(new URL("../../../frontend/Dockerfile", import.meta.url), "utf8");
+  const compose = readFileSync(new URL("../../../../docker-compose.yml", import.meta.url), "utf8");
+
+  expect(backendDockerfile).toMatch(/^USER deno$/m);
+  expect(backendDockerfile).toContain("chown deno:deno /data/uploads /data/state");
+  expect(frontendDockerfile).toMatch(/^USER node$/m);
+
+  expect(compose).toContain("chown 1000:1000 /secrets/anubis_ed25519_key");
+  expect(compose).toContain("chown 1993:1993 /secrets/db_password /secrets/session_secret");
+  expect(compose).toContain("chown 0:0 /secrets/backup_password");
+  expect(compose).toContain(
+    "find /data/uploads /data/state \\( ! -user 1993 -o ! -group 1993 \\) -exec chown -h 1993:1993 {} +",
+  );
 });
 
 test("the public edge blocks Caddy's TLS approval endpoint", () => {

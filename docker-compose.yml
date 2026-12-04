@@ -48,11 +48,18 @@ services:
             echo "generated $$name"
           fi
         done
-        # Anubis runs unprivileged (uid 1000) from a distroless image and cannot
-        # read a root-owned 0600 file, so hand it ownership of its own key —
-        # only that one, and every boot rather than only at generation, so an
-        # instance upgrading into this also gets fixed.
-        chown 1000 /secrets/anubis_ed25519_key
+        # Hand each secret only to the service that needs it (mode 0600): Anubis
+        # (uid 1000) gets its signing key, backend (uid 1993, `deno`) gets the
+        # DB password and session secret, and backup (uid 0) keeps its own key
+        # and can read all four (postgres also reads db_password before dropping
+        # to uid 70). Done every boot so upgrading instances get repaired too.
+        chown 1000:1000 /secrets/anubis_ed25519_key
+        chown 1993:1993 /secrets/db_password /secrets/session_secret
+        chown 0:0 /secrets/backup_password
+        chmod 600 /secrets/anubis_ed25519_key /secrets/db_password /secrets/session_secret /secrets/backup_password
+        # Backend runs as uid/gid 1993 (`deno`); repair any root-owned uploads
+        # or state entries left behind by upgrades from older images.
+        find /data/uploads /data/state \( ! -user 1993 -o ! -group 1993 \) -exec chown -h 1993:1993 {} +
         touch /tmp/ready
         trap 'exit 0' TERM INT
         while :; do sleep 3600 & wait $$!; done
@@ -64,6 +71,8 @@ services:
       retries: 30
     volumes:
       - secrets:/secrets
+      - uploads:/data/uploads
+      - state:/data/state
 
   postgres:
     image: postgres:16.16-alpine3.24
