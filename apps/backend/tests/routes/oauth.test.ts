@@ -43,6 +43,7 @@ beforeEach(() => {
     },
     clientSecret: "s",
   });
+  vi.mocked(oauth.exchange).mockResolvedValue({} as never);
 });
 
 test("creating an application accepts JSON and form bodies", async () => {
