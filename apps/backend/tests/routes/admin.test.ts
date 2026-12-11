@@ -22,7 +22,7 @@ vi.mock(import("@/services/umami.ts"));
 import { adminRoutes } from "@/routes/admin.ts";
 import * as anubis from "@/services/anubisProtection.ts";
 import { sendTestEmail } from "@/services/email.ts";
-import { verifyRecords } from "@/services/emailDns.ts";
+import { checkOutboundPort25, verifyRecords } from "@/services/emailDns.ts";
 import * as emailSettings from "@/services/emailSettings.ts";
 import * as federationAdmin from "@/services/federationAdmin.ts";
 import * as setup from "@/services/instanceSetup.ts";
@@ -149,6 +149,14 @@ beforeEach(() => {
   } as never);
   vi.mocked(mediaService.saveImage).mockResolvedValue("/api/uploads/b.png");
   vi.mocked(seo.getSeoSettings).mockResolvedValue({} as never);
+  vi.mocked(umami.getSettings).mockResolvedValue({ enabled: false, websiteId: "" });
+  vi.mocked(umami.setSettings).mockResolvedValue({ enabled: true, websiteId: UUID });
+  vi.mocked(anubis.previewAccessRules).mockResolvedValue({} as never);
+  vi.mocked(emailSettings.redactedConfig).mockResolvedValue({} as never);
+  vi.mocked(checkOutboundPort25).mockResolvedValue({} as never);
+  vi.mocked(federationAdmin.overview).mockResolvedValue({} as never);
+  vi.mocked(federationAdmin.updateSettings).mockResolvedValue({} as never);
+  vi.mocked(federationAdmin.discoverNow).mockResolvedValue({} as never);
 });
 
 describe("role boundary", () => {
