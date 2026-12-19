@@ -130,13 +130,12 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": ">=12.15.0 <13",
+      "version": ">=12.30.1 <13",
       "onFail": "download"
     }
   },
   "engines": {
     "node": ">=24.22.1",
-    "pnpm": ">=12.15.0 <13"
-  },
-  "packageManager": "pnpm@12.16.1"
+    "pnpm": ">=12.30.1 <13"
+  }
 }

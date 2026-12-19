@@ -5,8 +5,8 @@
 
 # --- deps: resolve node_modules from the lockfiles ---------------------------
 FROM node:24.22.3-alpine3.24 AS deps
-# Corepack pins pnpm to the version in package.json's "packageManager" field.
-RUN corepack enable
+# Only a bootstrap: pnpm then downloads the version package.json's devEngines asks for.
+RUN npm install -g pnpm@12
 WORKDIR /app/packages/contract
 COPY packages/contract/package.json packages/contract/pnpm-lock.yaml packages/contract/pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile --prod

@@ -1,8 +1,8 @@
 # Frontend: SvelteKit (adapter-node). Multi-stage for a small runtime image.
 FROM node:24.22.3-alpine3.24 AS build
 WORKDIR /app
-# Corepack pins pnpm to the version in package.json's "packageManager" field.
-RUN corepack enable
+# Only a bootstrap: pnpm then downloads the version package.json's devEngines asks for.
+RUN npm install -g pnpm@12
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 # pnpm-workspace.yaml's patchedDependencies point here; install fails without it.
 COPY patches ./patches
@@ -15,7 +15,7 @@ RUN pnpm run build
 # browsers and test runners stay out of the image.
 FROM node:24.22.3-alpine3.24 AS deps
 WORKDIR /app
-RUN corepack enable
+RUN npm install -g pnpm@12
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY patches ./patches
 RUN pnpm install --frozen-lockfile --prod
