@@ -47,7 +47,7 @@ describe("publicJsonFetcher", () => {
       if (req.url === "/escape") return send(302, "", { location: "file:///etc/passwd" });
       if (req.url === "/html") return send(200, "<html>");
       if (req.url === "/big") return send(200, `"${"x".repeat(MAX_JSON_BYTES + 10)}"`);
-      send(503, "{}");
+      return send(503, "{}");
     });
     await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
     base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;

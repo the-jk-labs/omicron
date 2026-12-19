@@ -44,7 +44,10 @@ export function imageDescriptions(root: HTMLElement) {
   return {
     update(next: boolean) {
       hidden = next;
-      if (!hidden) return clear();
+      if (!hidden) {
+        clear();
+        return;
+      }
       refresh();
       observer.observe(root, {
         subtree: true,

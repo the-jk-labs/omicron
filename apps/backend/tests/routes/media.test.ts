@@ -61,7 +61,10 @@ describe("upload", () => {
     let sent = 0;
     const body = new ReadableStream<Uint8Array>({
       pull(ctl) {
-        if (sent >= 50 * chunk.length) return ctl.close();
+        if (sent >= 50 * chunk.length) {
+          ctl.close();
+          return;
+        }
         sent += chunk.length;
         ctl.enqueue(chunk);
       },
