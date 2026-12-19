@@ -27,6 +27,8 @@ pnpm react-native-doctor  # React Doctor; keep it at 100
 by hand. Dev builds use id `blog.omicron.app.dev` and scheme `omicron-dev`; release uses `blog.omicron.app` and
 `omicron`. The backend trusts both schemes (`apps/backend/src/auth/auth.ts`).
 
+**Never, ever add a `packageManager` field to `package.json`** (such as `"packageManager": "pnpm@12.16.1"`).
+
 ## Layout
 
 ```
