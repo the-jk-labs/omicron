@@ -59,9 +59,9 @@
         <Dialog.Description class="mt-3 text-sm text-foreground-alt">{description}</Dialog.Description>
 
         <div class="mt-4 flex flex-col gap-1.5">
-          <Label.Root for="reauth-password" class="text-sm leading-none font-medium text-foreground"
-            >Password</Label.Root
-          >
+          <Label.Root for="reauth-password" class="text-sm leading-none font-medium text-foreground">
+            Password
+          </Label.Root>
           <input
             id="reauth-password"
             type="password"

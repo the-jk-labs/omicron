@@ -154,9 +154,9 @@
             <span class="flex flex-wrap items-center gap-2">
               <span class="truncate text-sm font-medium text-foreground">{deviceLabel(device)}</span>
               {#if current}
-                <span class="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-foreground"
-                  >Current session</span
-                >
+                <span class="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-foreground">
+                  Current session
+                </span>
               {/if}
             </span>
             <span class="block truncate text-xs text-muted-foreground">

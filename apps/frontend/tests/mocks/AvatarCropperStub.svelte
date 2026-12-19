@@ -20,7 +20,9 @@
       } catch (err) {
         error = (err as Error).message;
       }
-    }}>Save crop</button
+    }}
   >
+    Save crop
+  </button>
   {#if error}<p>{error}</p>{/if}
 {/if}

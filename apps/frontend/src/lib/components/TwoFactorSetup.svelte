@@ -137,8 +137,10 @@
         <div class="flex max-w-full items-center gap-1">
           <code
             class="truncate rounded-input bg-muted px-2 py-1 font-mono text-xs text-foreground"
-            data-testid="totp-key">{key}</code
+            data-testid="totp-key"
           >
+            {key}
+          </code>
           <Button
             type="button"
             variant="ghost"

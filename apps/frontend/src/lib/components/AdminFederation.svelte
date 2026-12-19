@@ -405,8 +405,10 @@
                     href="https://{instance.domain}"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="truncate font-medium text-foreground hover:underline">{instance.domain}</a
+                    class="truncate font-medium text-foreground hover:underline"
                   >
+                    {instance.domain}
+                  </a>
                   <span
                     class="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium {toneClass[
                       b.tone

@@ -107,8 +107,9 @@
 
 <Dialog.Root {open} onOpenChange={setOpen}>
   <Dialog.Trigger {disabled}>
-    {#snippet child({ props })}<Button {...props} variant="solid"><Icon name="plus" size={16} /> Add rule</Button
-      >{/snippet}
+    {#snippet child({ props })}<Button {...props} variant="solid">
+        <Icon name="plus" size={16} /> Add rule
+      </Button>{/snippet}
   </Dialog.Trigger>
   <Dialog.Portal>
     <Dialog.Overlay
@@ -124,15 +125,16 @@
       interactOutsideBehavior={saving ? "ignore" : "close"}
     >
       <Dialog.Title class="text-lg font-semibold tracking-tight">Add IP rule</Dialog.Title>
-      <Dialog.Description class="mt-1 pr-6 text-sm text-muted-foreground"
-        >A temporary exception for web-page traffic. Changes apply immediately.</Dialog.Description
-      >
+      <Dialog.Description class="mt-1 pr-6 text-sm text-muted-foreground">
+        A temporary exception for web-page traffic. Changes apply immediately.
+      </Dialog.Description>
       <Dialog.Close
         disabled={saving}
         aria-label="Close add rule"
         class="absolute top-5 right-5 rounded-button focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-hidden active:scale-[0.98] disabled:opacity-50"
-        ><Icon name="close" size={18} /></Dialog.Close
       >
+        <Icon name="close" size={18} />
+      </Dialog.Close>
       <Separator.Root class="-mx-5 my-5 block h-px bg-muted" />
 
       <form
@@ -188,21 +190,17 @@
 
       <Collapsible.Root bind:open={previewOpen} class="mt-5">
         <Collapsible.Trigger disabled={saving}>
-          {#snippet child({ props })}<Button {...props} variant="ghost" size="sm"
-              ><Icon name="search" size={15} /> Preview this rule <Icon
+          {#snippet child({ props })}<Button {...props} variant="ghost" size="sm">
+              <Icon name="search" size={15} /> Preview this rule <Icon
                 name="chevronDown"
                 size={15}
                 class={previewOpen ? "rotate-180" : ""}
-              /></Button
-            >{/snippet}
+              />
+            </Button>{/snippet}
         </Collapsible.Trigger>
-        <Collapsible.Content class="mt-3 overflow-hidden"
-          ><AccessRulePreview
-            draft={{ network: network.trim(), action }}
-            disabled={saving}
-            bind:testing
-          /></Collapsible.Content
-        >
+        <Collapsible.Content class="mt-3 overflow-hidden">
+          <AccessRulePreview draft={{ network: network.trim(), action }} disabled={saving} bind:testing />
+        </Collapsible.Content>
       </Collapsible.Root>
 
       <div class="mt-5 flex justify-end gap-2 border-t border-border pt-4">
@@ -214,10 +212,9 @@
           type="submit"
           variant="solid"
           disabled={disabled || saving || testing || !network.trim()}
-          >{#if saving}<Icon name="spinner" size={15} class="animate-spin" />{/if}{saving
-            ? "Applying…"
-            : "Apply rule"}</Button
         >
+          {#if saving}<Icon name="spinner" size={15} class="animate-spin" />{/if}{saving ? "Applying…" : "Apply rule"}
+        </Button>
       </div>
     </Dialog.Content>
   </Dialog.Portal>

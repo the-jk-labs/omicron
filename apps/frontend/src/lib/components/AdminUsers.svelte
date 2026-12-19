@@ -1237,9 +1237,9 @@
                 {@const d = details[u.id]}
                 <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted-foreground">
                   <span><strong class="text-foreground">{d.postCounts.published}</strong> published</span>
-                  <span
-                    ><strong class="text-foreground">{d.postCounts.draft + d.postCounts.scheduled}</strong> drafts</span
-                  >
+                  <span>
+                    <strong class="text-foreground">{d.postCounts.draft + d.postCounts.scheduled}</strong> drafts
+                  </span>
                   <span><strong class="text-foreground">{d.followCounts.followers}</strong> followers</span>
                   <span><strong class="text-foreground">{d.followCounts.following}</strong> following</span>
                   <span>{d.user.twoFactorEnabled ? "Two-factor on" : "Two-factor off"}</span>

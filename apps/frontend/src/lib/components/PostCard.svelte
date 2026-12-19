@@ -64,9 +64,9 @@
       title={post.author.displayName}
     >
       <Avatar name={post.author.displayName} src={post.author.avatarUrl ?? undefined} size={24} class="shrink-0" />
-      <span class="min-w-0 truncate font-medium text-foreground" title={post.author.displayName}
-        >{post.author.displayName}</span
-      >
+      <span class="min-w-0 truncate font-medium text-foreground" title={post.author.displayName}>
+        {post.author.displayName}
+      </span>
     </Button>
     {#if post.remote && originInstance}
       <span class="flex shrink-0 items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">
@@ -132,9 +132,10 @@
     <!-- The date alone: the clock time of publishing is noise on a card. -->
     <Time iso={post.createdAt} kind="date" />
     <!-- The clock says "read time" on screen; screen readers still hear the word. -->
-    <span class="flex items-center gap-1"
-      ><Icon name="clock" size={13} /> {minutes} min <span class="sr-only">read</span></span
-    >
+    <span class="flex items-center gap-1">
+      <Icon name="clock" size={13} />
+      {minutes} min <span class="sr-only">read</span>
+    </span>
     {#if post.aiAssisted}<AiAssistedBadge />{/if}
     <ReactionCount icon="heart" count={post.likeCount} singular="like" size={13} />
     <ReactionCount icon="comment" count={post.commentCount} singular="comment" size={13} />

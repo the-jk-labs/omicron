@@ -123,8 +123,10 @@
       <p class="max-w-prose text-sm text-muted-foreground">
         Tells participating engines the moment a post is published or edited, instead of waiting for them to crawl.
         Supported by Bing, Yandex, Seznam and Naver, which share submissions between them; <strong
-          class="text-foreground-alt">Google does not participate</strong
-        > and is unaffected.
+          class="text-foreground-alt"
+        >
+          Google does not participate
+        </strong> and is unaffected.
       </p>
       <p class="max-w-prose text-sm text-muted-foreground">
         Off by default because it sends this instance's post URLs to those companies' servers on every publish. Nothing
@@ -138,8 +140,10 @@
             href={`/indexnow-${indexNowKey}.txt`}
             target="_blank"
             rel="noreferrer"
-            class="text-foreground underline underline-offset-2">/indexnow-{indexNowKey}.txt</a
-          >, generated when you first switched this on.
+            class="text-foreground underline underline-offset-2"
+          >
+            /indexnow-{indexNowKey}.txt
+          </a>, generated when you first switched this on.
         </p>
       {/if}
     </div>
@@ -161,9 +165,11 @@
       <h3 class="text-sm font-semibold text-foreground">Search-engine verification</h3>
       <p class="mt-0.5 max-w-prose text-sm text-muted-foreground">
         Paste the verification token from each search console to claim this site. We add the matching <code
-          class="text-foreground-alt">&lt;meta&gt;</code
-        > tag to every page's head. Pick the “HTML meta tag” method in the console, then copy just the token. For a site behind
-        the AI-scraper shield, the console's DNS/CNAME method is the most reliable and needs nothing here.
+          class="text-foreground-alt"
+        >
+          &lt;meta&gt;
+        </code> tag to every page's head. Pick the “HTML meta tag” method in the console, then copy just the token. For a
+        site behind the AI-scraper shield, the console's DNS/CNAME method is the most reliable and needs nothing here.
       </p>
     </div>
 
@@ -202,14 +208,18 @@
       href="/robots.txt"
       target="_blank"
       rel="noreferrer"
-      class="text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground">robots.txt</a
+      class="text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground"
     >
+      robots.txt
+    </a>
     <a
       href="/sitemap.xml"
       target="_blank"
       rel="noreferrer"
-      class="text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground">sitemap.xml</a
+      class="text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground"
     >
+      sitemap.xml
+    </a>
   </div>
   {#if error}<p class="text-sm text-destructive">{error}</p>{/if}
 </div>

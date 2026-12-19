@@ -187,8 +187,10 @@
                 <span
                   class="rounded-full border px-2 py-0.5 text-xs font-medium {d.severity === 'suspend'
                     ? 'border-destructive/30 text-destructive'
-                    : 'border-border text-muted-foreground'}">{d.severity === "suspend" ? "Suspended" : "Limited"}</span
+                    : 'border-border text-muted-foreground'}"
                 >
+                  {d.severity === "suspend" ? "Suspended" : "Limited"}
+                </span>
               </p>
               <p class="truncate text-xs text-muted-foreground">
                 {d.reason ? d.reason : "No reason given"} · <Time iso={d.createdAt} kind="date" />

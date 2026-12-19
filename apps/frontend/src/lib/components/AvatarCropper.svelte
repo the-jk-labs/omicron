@@ -200,8 +200,10 @@
               size="sm"
               aria-label={`Move photo ${direction.toLowerCase()}`}
               disabled={busy || !img}
-              onclick={() => nudge(`Arrow${direction}`)}>{direction}</Button
+              onclick={() => nudge(`Arrow${direction}`)}
             >
+              {direction}
+            </Button>
           {/each}
         </div>
 

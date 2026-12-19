@@ -265,9 +265,9 @@
 
   <form onsubmit={submit} class="flex flex-col gap-4" novalidate>
     <div class="flex flex-col gap-1.5">
-      <Label.Root for="displayName" class={labelClass}
-        >Display name <span class="font-normal text-muted-foreground">(optional)</span></Label.Root
-      >
+      <Label.Root for="displayName" class={labelClass}>
+        Display name <span class="font-normal text-muted-foreground">(optional)</span>
+      </Label.Root>
       <input
         id="displayName"
         bind:value={displayName}
@@ -444,9 +444,9 @@
         {/snippet}
       </Checkbox.Root>
       <span class="text-sm leading-snug text-foreground">
-        I agree to the <a href="/privacy" class="underline underline-offset-4 hover:text-muted-foreground"
-          >Privacy Policy</a
-        >
+        I agree to the <a href="/privacy" class="underline underline-offset-4 hover:text-muted-foreground">
+          Privacy Policy
+        </a>
         and <a href="/contact" class="underline underline-offset-4 hover:text-muted-foreground">Terms</a>.
       </span>
     </label>

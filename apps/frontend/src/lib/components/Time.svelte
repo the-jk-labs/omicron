@@ -58,6 +58,6 @@
   });
 </script>
 
-<time datetime={iso} title={tooltip} class={klass}
-  >{display}{#if withZone}{" "}{zoneLabel(timeZone.current, locale.current)}{/if}</time
->
+<time datetime={iso} title={tooltip} class={klass}>
+  {display}{#if withZone}{" "}{zoneLabel(timeZone.current, locale.current)}{/if}
+</time>

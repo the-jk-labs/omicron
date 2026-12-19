@@ -260,8 +260,9 @@
           <p class="py-10 text-center text-muted-foreground">
             No articles match “{data.query}”{#if (data as { tag?: string }).tag}
               {" "}with tag
-              <span class="font-medium">#{(data as { tag?: string }).tag}</span
-              >{/if}{#if (data as { author?: string }).author}
+              <span class="font-medium">
+                #{(data as { tag?: string }).tag}
+              </span>{/if}{#if (data as { author?: string }).author}
               {" "}by
               <span class="font-medium">{(data as { author?: string }).author}</span>{/if}.
             {#if (data as { tag?: string }).tag || (data as { author?: string }).author}
@@ -271,8 +272,10 @@
                   tagFilter = "";
                   authorFilter = "";
                 }}
-                class="ml-1 font-medium text-foreground underline underline-offset-2">Clear filters</button
+                class="ml-1 font-medium text-foreground underline underline-offset-2"
               >
+                Clear filters
+              </button>
             {/if}
           </p>
         {:else}

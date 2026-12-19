@@ -270,27 +270,31 @@
     <Tabs.Trigger
       value="articles"
       class="-mb-px inline-flex items-center border-b border-transparent py-3 text-muted-foreground data-[state=active]:border-foreground data-[state=active]:text-foreground"
-      >Articles</Tabs.Trigger
     >
+      Articles
+    </Tabs.Trigger>
     {#if !data.remote && !locked}
       <Tabs.Trigger
         value="lists"
         class="-mb-px inline-flex items-center border-b border-transparent py-3 text-muted-foreground data-[state=active]:border-foreground data-[state=active]:text-foreground"
-        >Lists</Tabs.Trigger
       >
+        Lists
+      </Tabs.Trigger>
     {/if}
     {#if !locked}
       <Tabs.Trigger
         value="recommendations"
         class="-mb-px inline-flex items-center border-b border-transparent py-3 text-muted-foreground data-[state=active]:border-foreground data-[state=active]:text-foreground"
-        >Recommendations</Tabs.Trigger
       >
+        Recommendations
+      </Tabs.Trigger>
     {/if}
     <Tabs.Trigger
       value="about"
       class="-mb-px inline-flex items-center border-b border-transparent py-3 text-muted-foreground data-[state=active]:border-foreground data-[state=active]:text-foreground"
-      >About</Tabs.Trigger
     >
+      About
+    </Tabs.Trigger>
   </Tabs.List>
 
   <Tabs.Content value="articles" class="pt-3 select-none">
@@ -415,8 +419,9 @@
               <a
                 href={`mailto:${data.profile.user.publicEmail}`}
                 class="truncate text-sm text-foreground underline-offset-4 hover:underline"
-                >{data.profile.user.publicEmail}</a
               >
+                {data.profile.user.publicEmail}
+              </a>
             </dd>
           </div>
         {/if}
@@ -454,8 +459,9 @@
               target="_blank"
               rel="noreferrer"
               class="truncate text-sm text-foreground underline-offset-4 hover:underline"
-              >View on {data.profile.user.host}</a
             >
+              View on {data.profile.user.host}
+            </a>
           </dd>
         </div>
       {/if}

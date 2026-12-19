@@ -176,9 +176,9 @@
       <p class="text-xs text-muted-foreground">The name shown across the site.</p>
     </div>
     <div class="flex flex-col gap-1.5">
-      <Label.Root for="appDomain" class={labelClass}
-        >Public domain <span class="text-muted-foreground">(optional)</span></Label.Root
-      >
+      <Label.Root for="appDomain" class={labelClass}>
+        Public domain <span class="text-muted-foreground">(optional)</span>
+      </Label.Root>
       <input id="appDomain" bind:value={appDomain} placeholder="blog.example.com" class={field} />
       <p class="text-xs text-muted-foreground">
         Leave blank for local use. Set it to go public and federate over ActivityPub.

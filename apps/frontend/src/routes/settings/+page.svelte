@@ -501,9 +501,9 @@
 
           <!-- Public email -->
           <div class="flex flex-col gap-1.5">
-            <Label.Root for="publicEmail" class={labelClass}
-              >Public email <span class="font-normal text-muted-foreground">· optional</span></Label.Root
-            >
+            <Label.Root for="publicEmail" class={labelClass}>
+              Public email <span class="font-normal text-muted-foreground">· optional</span>
+            </Label.Root>
             <input
               id="publicEmail"
               type="email"
@@ -530,9 +530,9 @@
 
           <!-- Custom section -->
           <div class="flex flex-col gap-1.5">
-            <Label.Root class={labelClass}
-              >Custom section <span class="font-normal text-muted-foreground">· optional</span></Label.Root
-            >
+            <Label.Root class={labelClass}>
+              Custom section <span class="font-normal text-muted-foreground">· optional</span>
+            </Label.Root>
             <p class="text-xs text-muted-foreground">Shown at the top of your About tab. Markdown works.</p>
             <div class="mt-1">
               <CustomSectionEditor bind:value={customSection} maxLength={MAX_CUSTOM_SECTION_LEN} />
@@ -710,9 +710,9 @@
                       <Icon name="check" size={12} /> Verified
                     </span>
                   {:else}
-                    <span class="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-destructive"
-                      >Unverified</span
-                    >
+                    <span class="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-destructive">
+                      Unverified
+                    </span>
                     {#if resendDone}
                       <span class="text-xs">Verification link sent.</span>
                     {:else}
@@ -823,8 +823,10 @@
             href="https://docs.omicron.blog/reference/content-webhook/"
             target="_blank"
             rel="noopener noreferrer"
-            class="underline underline-offset-4 hover:text-foreground">Learn more</a
+            class="underline underline-offset-4 hover:text-foreground"
           >
+            Learn more
+          </a>
         </p>
 
         <div class="mt-4">

@@ -61,10 +61,10 @@
       class="fixed top-1/2 left-1/2 z-50 w-full max-w-[94%] -translate-x-1/2 -translate-y-1/2 rounded-card border border-border bg-background p-6 shadow-popover sm:max-w-[420px]"
     >
       <Dialog.Title class="text-lg font-semibold tracking-tight text-foreground">Text language</Dialog.Title>
-      <Dialog.Description class="mt-1 text-sm text-muted-foreground"
-        >Select a passage before opening this control. Mark its language when it differs from the article, so assistive
-        technology can pronounce it correctly. Leave the tag empty to inherit.</Dialog.Description
-      >
+      <Dialog.Description class="mt-1 text-sm text-muted-foreground">
+        Select a passage before opening this control. Mark its language when it differs from the article, so assistive
+        technology can pronounce it correctly. Leave the tag empty to inherit.
+      </Dialog.Description>
       <form onsubmit={save} class="mt-4 flex flex-col gap-4">
         <div class="flex flex-col gap-1.5">
           <Label.Root for={`${id}-language`} class="text-sm leading-none font-medium">Language tag</Label.Root>
@@ -95,8 +95,9 @@
                   <Select.Item
                     {...item}
                     class="flex h-9 w-full items-center gap-2 rounded-button px-2 text-sm outline-hidden select-none data-highlighted:bg-muted"
-                    >{item.label}</Select.Item
                   >
+                    {item.label}
+                  </Select.Item>
                 {/each}
               </Select.Viewport>
             </Select.Content>
@@ -106,8 +107,9 @@
         <div class="flex justify-end gap-2">
           <Dialog.Close
             class="inline-flex h-10 items-center justify-center rounded-input px-4 text-sm font-medium text-foreground hover:bg-muted active:scale-[0.98]"
-            >Cancel</Dialog.Close
           >
+            Cancel
+          </Dialog.Close>
           <Button type="submit" variant="solid">Save</Button>
         </div>
       </form>
