@@ -1,24 +1,25 @@
+# syntax=docker/dockerfile:1
 # Frontend: SvelteKit (adapter-node). Multi-stage for a small runtime image.
-FROM node:24.22.3-alpine3.24 AS build
+FROM ghcr.io/pnpm/pnpm:12 AS base
+RUN pnpm runtime set node 24.22.3 -g
 WORKDIR /app
-# Corepack pins pnpm to the version in package.json's "packageManager" field.
-RUN corepack enable
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 # pnpm-workspace.yaml's patchedDependencies point here; install fails without it.
 COPY patches ./patches
-RUN pnpm install --frozen-lockfile
+
+FROM base AS build
+# Store lives outside /pnpm/store so the mount doesn't hide the Node runtime
+RUN --mount=type=cache,id=pnpm,target=/var/cache/pnpm \
+    pnpm install --store-dir /var/cache/pnpm --frozen-lockfile
 COPY . .
 RUN pnpm run build
 
 # Runtime dependencies only. adapter-node bundles devDependencies (Kit, Svelte)
 # into build/ and imports only `dependencies` at runtime, so the build toolchain,
 # browsers and test runners stay out of the image.
-FROM node:24.22.3-alpine3.24 AS deps
-WORKDIR /app
-RUN corepack enable
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-COPY patches ./patches
-RUN pnpm install --frozen-lockfile --prod
+FROM base AS deps
+RUN --mount=type=cache,id=pnpm,target=/var/cache/pnpm \
+    pnpm install --store-dir /var/cache/pnpm --frozen-lockfile --prod
 
 FROM node:24.22.3-alpine3.24
 WORKDIR /app

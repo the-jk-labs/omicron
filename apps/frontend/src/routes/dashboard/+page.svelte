@@ -317,8 +317,9 @@
                   {#if i === 0 && reach(p) > 0}
                     <span
                       class="rounded-9px bg-accent px-1.5 py-0.5 text-xxs font-semibold tracking-wide text-accent-foreground uppercase dark:bg-dark-10"
-                      >Top</span
                     >
+                      Top
+                    </span>
                   {/if}
                   <!-- Link straight to the post's canonical /@author/<slug> URL.
                        Going through the legacy id permalink would add a server

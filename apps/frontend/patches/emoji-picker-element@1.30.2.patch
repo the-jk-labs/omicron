@@ -1,8 +1,8 @@
 diff --git a/picker.js b/picker.js
-index f3d231d3e312966bc6b9739c862f3fde12f031b7..1fda50b527dc70166b5524a180f3b306c29aa2c8 100644
+index 9bb8ecdcd983748a66ccafda0cb3ca650495250f..61f1951a79cbbb79e0a349fc8834dfa9aabc5f4f 100644
 --- a/picker.js
 +++ b/picker.js
-@@ -482,7 +482,12 @@ function patch (expressions, instanceBindings) {
+@@ -485,7 +485,12 @@ function patch (expressions, instanceBindings) {
        } else {
          // attribute value is not null; set a new attribute
          const newValue = attributeValuePre + toString(expression) + attributeValuePost;
@@ -16,7 +16,7 @@ index f3d231d3e312966bc6b9739c862f3fde12f031b7..1fda50b527dc70166b5524a180f3b306
        }
      } else { // text node / child element / children replacement
        let newNode;
-@@ -1704,9 +1709,10 @@ class PickerElement extends HTMLElement {
+@@ -1730,9 +1735,10 @@ class PickerElement extends HTMLElement {
    constructor (props) {
      super();
      this.attachShadow({ mode: 'open' });

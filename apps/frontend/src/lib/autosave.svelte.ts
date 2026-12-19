@@ -111,7 +111,10 @@ export class Autosave {
     if (this.#stopped) return;
     // One request at a time: two overlapping PATCHes of the same post can land
     // out of order and resurrect the older body.
-    if (this.#inFlight) return this.#inFlight;
+    if (this.#inFlight) {
+      await this.#inFlight;
+      return;
+    }
     if (!this.dirty || !this.#opts.canSave()) return;
 
     const generation = this.#generation;

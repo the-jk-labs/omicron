@@ -174,8 +174,9 @@
     <div class="mt-3 flex items-center gap-2">
       <code
         class="min-w-0 flex-1 overflow-x-auto rounded-input border border-input bg-background px-3 py-2 font-mono text-xs text-foreground"
-        >{freshSecret.secret}</code
       >
+        {freshSecret.secret}
+      </code>
       <Button variant="outline" size="sm" onclick={() => copy(freshSecret!.secret)}>
         <Icon name={copied === freshSecret.secret ? "check" : "copy"} size={15} />
         {copied === freshSecret.secret ? "Copied" : "Copy"}
@@ -307,8 +308,9 @@
             <dd class="flex items-center gap-2">
               <code
                 class="min-w-0 flex-1 overflow-x-auto rounded-input border border-input bg-background px-3 py-2 font-mono text-foreground"
-                >{app.id}</code
               >
+                {app.id}
+              </code>
               <Button
                 variant="outline"
                 size="sm"
@@ -331,9 +333,9 @@
             <dt class="font-medium text-muted-foreground">Permissions</dt>
             <dd class="flex flex-wrap gap-1.5">
               {#each app.scopes as scope (scope)}
-                <span class="rounded-full border border-border bg-background px-2 py-0.5 font-mono text-foreground"
-                  >{scope}</span
-                >
+                <span class="rounded-full border border-border bg-background px-2 py-0.5 font-mono text-foreground">
+                  {scope}
+                </span>
               {/each}
             </dd>
           </div>

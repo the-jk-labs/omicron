@@ -120,8 +120,9 @@
       <Label.Root
         for="content-archive"
         class="text-sm leading-none font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-        >Export file</Label.Root
       >
+        Export file
+      </Label.Root>
       <input
         id="content-archive"
         type="file"
@@ -152,10 +153,8 @@
             <li class="text-sm text-foreground">
               <span class="font-medium">{item.title}</span>
               <span class="text-muted-foreground">
-                — {item.status}, {item.createdAt.slice(0, 10)}{item.duplicate
-                  ? " · Already imported; skipped"
-                  : ""}</span
-              >
+                — {item.status}, {item.createdAt.slice(0, 10)}{item.duplicate ? " · Already imported; skipped" : ""}
+              </span>
               {#each item.warnings as warning (warning)}<p class="text-xs text-muted-foreground">{warning}</p>{/each}
             </li>
           {/each}
@@ -176,8 +175,9 @@
             id="preserve-published-label"
             for="preserve-published"
             class="text-sm leading-none font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-            >Keep previously public posts published</Label.Root
           >
+            Keep previously public posts published
+          </Label.Root>
         </div>
         {#if preservePublished}<p class="text-sm text-muted-foreground">
             Previously public posts will go live immediately and may be delivered to followers. Review the preview

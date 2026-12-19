@@ -49,8 +49,13 @@ describe("highlightCodeBlocks", () => {
     expect(out).toBe(wrap(src));
   });
 
+  it("colors a command whose only shell signal is an option flag", () => {
+    const out = highlightCodeBlocks(wrap("hostname -I"));
+    expect(out).toContain('class="hljs language-bash"');
+  });
+
   it("leaves a block with no shell signal plain", () => {
-    const src = "hostname -I";
+    const src = "hostname";
     const out = highlightCodeBlocks(wrap(src));
     expect(out).toBe(wrap(src));
   });

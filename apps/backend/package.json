@@ -26,8 +26,8 @@
     "reset-two-factor": "deno run -A scripts/reset_two_factor.ts"
   },
   "dependencies": {
-    "@better-auth/expo": "1.7.30",
-    "@better-auth/passkey": "1.7.30",
+    "@better-auth/expo": "1.7.31",
+    "@better-auth/passkey": "1.7.31",
     "@fedify/fedify": "2.4.6",
     "@fedify/redis": "2.4.6",
     "@hono/zod-validator": "0.9.1",
@@ -35,19 +35,19 @@
     "@omicron/contract": "link:../../packages/contract",
     "@vscode/markdown-it-katex": "1.1.2",
     "bcryptjs": "3.0.3",
-    "better-auth": "1.7.30",
+    "better-auth": "1.7.31",
     "cheerio": "1.2.0",
     "csv-parse": "7.0.3",
     "dotenv": "18.0.10",
     "drizzle-orm": "0.45.4",
     "fflate": "0.8.4",
-    "hono": "5.0.1",
-    "ioredis": "6.1.1",
+    "hono": "5.0.3",
+    "ioredis": "6.2.0",
     "katex": "0.19.1",
-    "markdown-it": "15.0.3",
+    "markdown-it": "15.1.1",
     "postgres": "4.3.0",
-    "sanitize-html": "2.18.2",
-    "srvx": "1.0.9",
+    "sanitize-html": "2.19.0",
+    "srvx": "1.0.11",
     "zod": "4.6.7"
   },
   "devDependencies": {
@@ -55,22 +55,22 @@
     "@types/sanitize-html": "2.16.2",
     "@vitest/coverage-v8": "5.1.2",
     "drizzle-kit": "0.31.11",
-    "greenly": "1.4.0",
-    "oxfmt": "0.82.0",
-    "oxlint": "1.97.0",
-    "oxlint-tsgolint": "7.0.2009",
-    "typescript": "7.0.2",
+    "greenly": "1.6.0",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "oxlint-tsgolint": "7.1.2000",
+    "typescript": "7.1.2",
     "vitest": "5.1.2"
   },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": ">=12.23.0",
-      "onFail": "error"
+      "version": ">=12.30.1 <13",
+      "onFail": "download"
     }
   },
   "engines": {
     "node": ">=24",
-    "pnpm": ">=12.23.0"
+    "pnpm": ">=12.30.1 <13"
   }
 }

@@ -37,32 +37,36 @@
         <a
           href="/about"
           class="inline-flex min-h-6 items-center hover:text-foreground hover:underline hover:underline-offset-2"
-          >About</a
         >
+          About
+        </a>
         <span aria-hidden="true" class="opacity-60">·</span>
       </span>
       <span class="inline-flex items-center gap-1 whitespace-nowrap">
         <a
           href={statusUrl}
           class="inline-flex min-h-6 items-center hover:text-foreground hover:underline hover:underline-offset-2"
-          >Status</a
         >
+          Status
+        </a>
         <span aria-hidden="true" class="opacity-60">·</span>
       </span>
       <span class="inline-flex items-center gap-1 whitespace-nowrap">
         <a
           href="/about#rules"
           class="inline-flex min-h-6 items-center hover:text-foreground hover:underline hover:underline-offset-2"
-          >Instance rules</a
         >
+          Instance rules
+        </a>
         <span aria-hidden="true" class="opacity-60">·</span>
       </span>
       <span class="inline-flex items-center gap-1 whitespace-nowrap">
         <a
           href="/privacy"
           class="inline-flex min-h-6 items-center hover:text-foreground hover:underline hover:underline-offset-2"
-          >Privacy</a
         >
+          Privacy
+        </a>
         <span aria-hidden="true" class="opacity-60">·</span>
       </span>
       {#if fediverseDomain}
@@ -70,8 +74,9 @@
           <a
             href={contactHref}
             class="inline-flex min-h-6 items-center hover:text-foreground hover:underline hover:underline-offset-2"
-            >Contact</a
           >
+            Contact
+          </a>
           <span aria-hidden="true" class="opacity-60">·</span>
         </span>
         <a
@@ -79,14 +84,16 @@
           target="_blank"
           rel="me noopener noreferrer"
           class="inline-flex min-h-6 items-center hover:text-foreground hover:underline hover:underline-offset-2"
-          >@{fediverseDomain}</a
         >
+          @{fediverseDomain}
+        </a>
       {:else}
         <a
           href={contactHref}
           class="inline-flex min-h-6 items-center hover:text-foreground hover:underline hover:underline-offset-2"
-          >Contact</a
         >
+          Contact
+        </a>
       {/if}
     </p>
 
@@ -99,8 +106,9 @@
           target="_blank"
           rel="noopener noreferrer"
           class="inline-flex min-h-6 items-center hover:text-foreground hover:underline hover:underline-offset-2"
-          >Source</a
         >
+          Source
+        </a>
         <span aria-hidden="true" class="opacity-60">·</span>
       </span>
       <span class="inline-flex items-center gap-1 whitespace-nowrap">

@@ -196,6 +196,8 @@ that choice must stay swappable.
 ## Tooling and verification
 
 - **pnpm only** (`pnpm <bin>`, never `npm`/`npx`).
+- **Never, ever add a `packageManager` field to a `package.json`** (such as
+  `"packageManager": "pnpm@12.16.1"`).
 - Before finishing, in every app you touched: run `pnpm fmt`, then
   `pnpm check`. `check` runs greenly:
   - backend: `tsc --noEmit` (TypeScript 7), oxfmt, oxlint, Vitest unit tests

@@ -763,8 +763,10 @@
       onclick={() => {
         importAcknowledged = true;
         editor.setEditable(true, false);
-      }}>Edit simplified content</Button
+      }}
     >
+      Edit simplified content
+    </Button>
   </div>
 {/if}
 
@@ -1001,17 +1003,17 @@
       }}
       class="fixed top-1/2 left-1/2 z-50 w-full max-w-[94%] -translate-x-1/2 -translate-y-1/2 rounded-card border border-border bg-background p-6 shadow-popover sm:max-w-[480px]"
     >
-      <Dialog.Title class="text-lg font-semibold tracking-tight text-foreground"
-        >Review {reviewKind === "drop" ? "dropped" : "pasted"} content</Dialog.Title
-      >
-      <Dialog.Description class="mt-2 text-sm text-muted-foreground"
-        >{#if transferReview?.referenceProblems.length}
+      <Dialog.Title class="text-lg font-semibold tracking-tight text-foreground">
+        Review {reviewKind === "drop" ? "dropped" : "pasted"} content
+      </Dialog.Title>
+      <Dialog.Description class="mt-2 text-sm text-muted-foreground">
+        {#if transferReview?.referenceProblems.length}
           Some references have missing or ambiguous targets. The content has not been inserted. Cancel and include the
           referenced descriptions or headers, resolve duplicate IDs, or paste as plain text.
         {:else}Rich editing will simplify this content and may remove structure or accessibility information. Cancel to
           keep the article unchanged, or {reviewKind === "drop" ? "insert" : "paste"} the simplified content and review its
-          descriptions, languages, and relationships.{/if}</Dialog.Description
-      >
+          descriptions, languages, and relationships.{/if}
+      </Dialog.Description>
       <p class="mt-3 text-sm break-words text-muted-foreground">
         Affected information: {[...(transferReview?.referenceProblems ?? []), ...(transferReview?.losses ?? [])]
           .slice(0, 8)
@@ -1020,12 +1022,13 @@
       <div class="mt-5 flex flex-wrap justify-end gap-2">
         <Dialog.Close
           class="inline-flex h-10 items-center justify-center rounded-input px-4 text-sm font-medium text-foreground hover:bg-muted active:scale-[0.98]"
-          >Cancel</Dialog.Close
         >
+          Cancel
+        </Dialog.Close>
         {#if !transferReview?.referenceProblems.length}
-          <Button variant="solid" onclick={acceptTransfer}
-            >{reviewKind === "drop" ? "Insert" : "Paste"} simplified content</Button
-          >
+          <Button variant="solid" onclick={acceptTransfer}>
+            {reviewKind === "drop" ? "Insert" : "Paste"} simplified content
+          </Button>
         {/if}
       </div>
     </Dialog.Content>
@@ -1195,9 +1198,9 @@
       class="fixed top-1/2 left-1/2 z-50 w-full max-w-[94%] -translate-x-1/2 -translate-y-1/2 rounded-card border border-border bg-background p-6 shadow-popover sm:max-w-[420px]"
     >
       <Dialog.Title class="text-lg font-semibold tracking-tight text-foreground">Table accessibility</Dialog.Title>
-      <Dialog.Description class="mt-1 text-sm text-muted-foreground"
-        >Describe the table and identify its data headers. Review complex relationships manually.</Dialog.Description
-      >
+      <Dialog.Description class="mt-1 text-sm text-muted-foreground">
+        Describe the table and identify its data headers. Review complex relationships manually.
+      </Dialog.Description>
       <form onsubmit={applyTableSettings} class="mt-4 flex flex-col gap-4">
         <Label.Root for="table-caption" class="text-sm leading-none font-medium">Table caption</Label.Root>
         <input
@@ -1225,15 +1228,17 @@
             <Label.Root
               for={`table-header-${axis}`}
               class="text-sm leading-none font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-              >Header {axis}</Label.Root
             >
+              Header {axis}
+            </Label.Root>
           </div>
         {/each}
         <div class="flex justify-end gap-2">
           <Dialog.Close
             class="inline-flex h-10 items-center justify-center rounded-input px-4 text-sm font-medium text-foreground hover:bg-muted active:scale-[0.98]"
-            >Cancel</Dialog.Close
           >
+            Cancel
+          </Dialog.Close>
           <Button type="submit" variant="solid">Save</Button>
         </div>
       </form>

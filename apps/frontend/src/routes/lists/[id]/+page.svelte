@@ -96,10 +96,9 @@
           {list.visibility === "private" ? "Private" : "Public"}
         </span>
         {#if !data.isOwner}
-          <span
-            >by <a href={`/@${data.owner.username}`} class="text-foreground hover:underline">{data.owner.displayName}</a
-            ></span
-          >
+          <span>
+            by <a href={`/@${data.owner.username}`} class="text-foreground hover:underline">{data.owner.displayName}</a>
+          </span>
         {/if}
       </div>
     </div>

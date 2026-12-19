@@ -94,8 +94,9 @@
       </Label.Root>
       <span
         class="rounded-full border border-border bg-background px-2 py-0.5 text-xs font-medium text-muted-foreground"
-        >{loading ? "Loading…" : savingStaff ? "Saving…" : staffTwoFactor ? "Required" : "Optional"}</span
       >
+        {loading ? "Loading…" : savingStaff ? "Saving…" : staffTwoFactor ? "Required" : "Optional"}
+      </span>
     </div>
     <p class="mt-1 max-w-prose text-sm leading-relaxed text-muted-foreground">
       Moderators and admins can act on every account, so a stolen password shouldn't be enough. While this is on, they
@@ -132,7 +133,8 @@
       <Label.Root for="anubis-protection" class="text-sm font-medium text-foreground">AI-scraper protection</Label.Root>
       <span
         class="rounded-full border border-border bg-background px-2 py-0.5 text-xs font-medium text-muted-foreground"
-        >{loading
+      >
+        {loading
           ? "Loading…"
           : saving
             ? "Applying…"
@@ -140,8 +142,8 @@
               ? "Unavailable"
               : enabled
                 ? "Enabled · Anubis"
-                : "Disabled"}</span
-      >
+                : "Disabled"}
+      </span>
     </div>
     <p class="mt-1 max-w-prose text-sm leading-relaxed text-muted-foreground">
       A JavaScript challenge for sign-in, writing, search and account pages. Public reading, feeds and the API stay

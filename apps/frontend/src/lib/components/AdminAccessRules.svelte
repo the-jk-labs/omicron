@@ -76,9 +76,9 @@
     <div>
       <div class="flex items-center gap-2">
         <h3 id="ip-rules-heading" class="text-base font-semibold text-foreground">IP access rules</h3>
-        {#if loaded}<span class="rounded-button bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground"
-            >{activeCount} active</span
-          >{/if}
+        {#if loaded}<span class="rounded-button bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
+            {activeCount} active
+          </span>{/if}
       </div>
       <p class="mt-1 text-sm text-muted-foreground">
         Temporary allow and block rules, separate from the challenge switch.
@@ -87,9 +87,9 @@
     <div class="flex shrink-0 items-center gap-2">
       <Dialog.Root>
         <Dialog.Trigger disabled={!loaded || busy}>
-          {#snippet child({ props })}<Button {...props} variant="outline"
-              ><Icon name="search" size={15} /> Test rules</Button
-            >{/snippet}
+          {#snippet child({ props })}<Button {...props} variant="outline">
+              <Icon name="search" size={15} /> Test rules
+            </Button>{/snippet}
         </Dialog.Trigger>
         <Dialog.Portal>
           <Dialog.Overlay
@@ -103,14 +103,15 @@
             }}
           >
             <Dialog.Title class="text-lg font-semibold tracking-tight">Test saved rules</Dialog.Title>
-            <Dialog.Description class="mt-1 pr-6 text-sm text-muted-foreground"
-              >See how an IP address and path match your current rules, without changing anything.</Dialog.Description
-            >
+            <Dialog.Description class="mt-1 pr-6 text-sm text-muted-foreground">
+              See how an IP address and path match your current rules, without changing anything.
+            </Dialog.Description>
             <Dialog.Close
               aria-label="Close rule tester"
               class="absolute top-5 right-5 rounded-button focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-hidden active:scale-[0.98]"
-              ><Icon name="close" size={18} /></Dialog.Close
             >
+              <Icon name="close" size={18} />
+            </Dialog.Close>
             <Separator.Root class="-mx-5 my-5 block h-px bg-muted" />
             <AccessRulePreview bind:inputRef={previewInput} />
           </Dialog.Content>
@@ -151,9 +152,9 @@
       <div
         class="flex items-center justify-between border-b border-border bg-background-alt px-4 py-2.5 text-xs text-muted-foreground"
       >
-        <span>{rules.length} {rules.length === 1 ? "rule" : "rules"}</span><span
-          >First active match wins · Newest first</span
-        >
+        <span>{rules.length} {rules.length === 1 ? "rule" : "rules"}</span><span>
+          First active match wins · Newest first
+        </span>
       </div>
       <ul class="divide-y divide-border">
         {#each rules as rule (rule.id)}
@@ -168,13 +169,13 @@
             </div>
             <div class="min-w-0 flex-1">
               <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-                <span class="text-xs font-medium text-muted-foreground"
-                  >{rule.action === "allow" ? "Allow" : "Block"}</span
-                >
+                <span class="text-xs font-medium text-muted-foreground">
+                  {rule.action === "allow" ? "Allow" : "Block"}
+                </span>
                 <code class="text-sm font-medium break-all text-foreground">{rule.network}</code>
-                <span class="rounded-button border border-border px-1.5 py-0.5 text-xs text-muted-foreground"
-                  >{expired ? "Expired" : rule.enabled ? "Active" : "Disabled"}</span
-                >
+                <span class="rounded-button border border-border px-1.5 py-0.5 text-xs text-muted-foreground">
+                  {expired ? "Expired" : rule.enabled ? "Active" : "Disabled"}
+                </span>
               </div>
               {#if rule.reason}<p class="mt-1 text-sm break-words text-muted-foreground">{rule.reason}</p>{/if}
               <p class="mt-1 flex flex-wrap items-center gap-1 text-xs text-muted-foreground">
@@ -187,23 +188,24 @@
                 disabled={!managed || busy}
                 aria-label={`Actions for ${rule.network}`}
                 class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-input text-sm font-medium text-foreground shadow-btn select-none hover:bg-muted active:scale-[0.98] disabled:opacity-50"
-                ><Icon name="more" size={18} /></DropdownMenu.Trigger
               >
+                <Icon name="more" size={18} />
+              </DropdownMenu.Trigger>
               <DropdownMenu.Portal>
                 <DropdownMenu.Content
                   class="z-50 w-[229px] rounded-xl border border-muted bg-background px-1 py-1.5 shadow-popover outline-hidden focus-visible:outline-hidden"
                   sideOffset={8}
                   align="end"
                 >
-                  <DropdownMenu.Item class={itemClass} disabled={expired} onSelect={() => change(rule)}
-                    ><Icon name={rule.enabled ? "shieldOff" : "admin"} size={16} class="mr-2" />{rule.enabled
+                  <DropdownMenu.Item class={itemClass} disabled={expired} onSelect={() => change(rule)}>
+                    <Icon name={rule.enabled ? "shieldOff" : "admin"} size={16} class="mr-2" />{rule.enabled
                       ? "Disable rule"
-                      : "Enable rule"}</DropdownMenu.Item
-                  >
+                      : "Enable rule"}
+                  </DropdownMenu.Item>
                   <DropdownMenu.Separator class="-mx-1 my-1 block h-px bg-muted" />
-                  <DropdownMenu.Item class={`${itemClass} text-destructive`} onSelect={() => change(rule, true)}
-                    ><Icon name="trash" size={16} class="mr-2" />Remove rule</DropdownMenu.Item
-                  >
+                  <DropdownMenu.Item class={`${itemClass} text-destructive`} onSelect={() => change(rule, true)}>
+                    <Icon name="trash" size={16} class="mr-2" />Remove rule
+                  </DropdownMenu.Item>
                 </DropdownMenu.Content>
               </DropdownMenu.Portal>
             </DropdownMenu.Root>
@@ -222,9 +224,9 @@
   </div>
   <Collapsible.Root bind:open={safeguardsOpen}>
     <Collapsible.Trigger>
-      {#snippet child({ props })}<Button {...props} variant="ghost" size="sm"
-          >Scope & safeguards <Icon name="chevronDown" size={14} class={safeguardsOpen ? "rotate-180" : ""} /></Button
-        >{/snippet}
+      {#snippet child({ props })}<Button {...props} variant="ghost" size="sm">
+          Scope & safeguards <Icon name="chevronDown" size={14} class={safeguardsOpen ? "rotate-180" : ""} />
+        </Button>{/snippet}
     </Collapsible.Trigger>
     <Collapsible.Content class="mt-2 overflow-hidden">
       <div class="space-y-2 rounded-input bg-muted p-4 text-sm leading-relaxed text-muted-foreground">

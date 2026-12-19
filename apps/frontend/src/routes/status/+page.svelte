@@ -47,8 +47,10 @@
       Source code per AGPL-3.0 §13: <a
         href={PUBLIC_SOURCE_URL || "https://github.com/the-jk-labs/omicron"}
         target="_blank"
-        rel="noopener noreferrer">Source</a
-      >.
+        rel="noopener noreferrer"
+      >
+        Source
+      </a>.
     </p>
   </div>
 </article>

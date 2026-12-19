@@ -55,14 +55,18 @@
         variant="outline"
         size="sm"
         disabled={!matches.length}
-        onclick={() => (index = (index - 1 + matches.length) % matches.length)}>Previous result</Button
+        onclick={() => (index = (index - 1 + matches.length) % matches.length)}
       >
+        Previous result
+      </Button>
       <Button
         variant="outline"
         size="sm"
         disabled={!matches.length}
-        onclick={() => (index = (index + 1) % matches.length)}>Next result</Button
+        onclick={() => (index = (index + 1) % matches.length)}
       >
+        Next result
+      </Button>
       <Button variant="outline" size="sm" disabled={!current} onclick={openResult}>Edit result</Button>
     </div>
     <Select.Root type="single" value="" onValueChange={(value) => focusElement(editor, Number(value))}>

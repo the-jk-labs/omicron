@@ -59,7 +59,7 @@ for (const failure of ["unavailable", "offline", "expired session"] as const) {
       const authenticated = route.request().headers().cookie?.includes("a11y-user=1");
       if (available && (failure !== "expired session" || authenticated)) return acknowledge(route);
       if (failure === "offline") return route.abort("internetdisconnected");
-      await route.fulfill({
+      return route.fulfill({
         status: failure === "expired session" ? 401 : 503,
         json: { error: failure === "expired session" ? "Sign in required" : "Temporarily unavailable" },
       });
@@ -106,7 +106,7 @@ test("failed autosave retries without another edit", async ({ page }) => {
     if (route.request().method() !== "PATCH") return route.fallback();
     writes.push(route.request().postDataJSON());
     if (writes.length > 1) return acknowledge(route);
-    await route.fulfill({ status: 503, json: { error: "Temporarily unavailable" } });
+    return route.fulfill({ status: 503, json: { error: "Temporarily unavailable" } });
   });
   await append(page, " retry unchanged");
   await expect(saveStatus(page)).toHaveText("Couldn't save");
@@ -126,15 +126,14 @@ test("a recovered new draft updates its acknowledged ID instead of creating agai
     if (route.request().method() !== "POST") return route.fallback();
     writes.push({ method: "POST", body: route.request().postDataJSON() });
     if (writes.length === 1) {
-      await route.fulfill({ status: 503, json: { error: "Temporarily unavailable" } });
-      return;
+      return route.fulfill({ status: 503, json: { error: "Temporarily unavailable" } });
     }
-    await route.fulfill({ json: { post: { id: createdId } } });
+    return route.fulfill({ json: { post: { id: createdId } } });
   });
   await page.route(`**/api/posts/${createdId}`, async (route) => {
     if (route.request().method() !== "PATCH") return route.fallback();
     writes.push({ method: "PATCH", body: route.request().postDataJSON() });
-    await route.fulfill({ json: { post: { id: createdId } } });
+    return route.fulfill({ json: { post: { id: createdId } } });
   });
   await title(page).fill("New draft recovery");
   await append(page, "Fresh words");

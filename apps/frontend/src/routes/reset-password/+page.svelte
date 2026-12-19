@@ -131,8 +131,9 @@
           <li class={`flex items-center gap-1.5 ${r.ok ? "text-foreground" : "text-muted-foreground"}`}>
             <span
               class={`inline-flex size-4 items-center justify-center rounded-full border text-[10px] ${r.ok ? "border-foreground bg-foreground text-background" : "border-border bg-background"}`}
-              >{#if r.ok}<Icon name="check" size={10} />{/if}</span
             >
+              {#if r.ok}<Icon name="check" size={10} />{/if}
+            </span>
             {r.label}
           </li>
         {/each}

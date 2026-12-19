@@ -10,11 +10,11 @@ overrides:
   "@opentelemetry/core@<2.8.0": ^2.8.0
   esbuild@<=0.24.2: 0.25.12
   katex@>=0.11.0 <0.18.2: 0.19.0
-  vite@>=8.2.0 <=8.2.3: 8.2.4
+  vite@>=8.2.0 <8.2.6: 8.2.6
 permissions:
   "@fedify/fedify":
     skills: true
-auditConfig:
-  ignoreGhsas:
+audit:
+  ignore:
     # picomatch ReDoS with no patched release; it only matches build/test tooling globs. Drop once fixed.
     - GHSA-fc5q-39xc-vjpf

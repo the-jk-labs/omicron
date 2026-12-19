@@ -90,6 +90,6 @@ export function rateLimit(opts: RateLimitOptions) {
       c.header("Retry-After", String(resetSecs));
       return c.json({ error: "Too many requests. Please slow down and try again." }, 429);
     }
-    await next();
+    return await next();
   });
 }

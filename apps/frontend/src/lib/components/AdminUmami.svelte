@@ -58,15 +58,19 @@
       href="https://cloud.umami.is"
       target="_blank"
       rel="noopener noreferrer"
-      class="text-foreground underline">Umami Cloud</a
-    >, then paste its website ID or tracking code below. Only the ID is saved; pasted code is never executed. Both the
-    script and pageviews use this instance's domain, following
+      class="text-foreground underline"
+    >
+      Umami Cloud
+    </a>, then paste its website ID or tracking code below. Only the ID is saved; pasted code is never executed. Both
+    the script and pageviews use this instance's domain, following
     <a
       href="https://docs.umami.is/docs/bypass-ad-blockers"
       target="_blank"
       rel="noopener noreferrer"
-      class="text-foreground underline">Umami's proxy guidance</a
-    >. No server configuration or restart is needed.
+      class="text-foreground underline"
+    >
+      Umami's proxy guidance
+    </a>. No server configuration or restart is needed.
   </p>
   <p class="max-w-prose text-sm text-muted-foreground">
     Optional and off by default. Public reading pages only; no account IDs, custom events, query strings or fragments.
@@ -91,9 +95,9 @@
       <Label.Root for="umami-enabled" class="text-sm font-medium">Enable Umami Cloud</Label.Root>
     </div>
     <div class="flex flex-col gap-1.5">
-      <Label.Root for="umami-website" class="text-sm leading-none font-medium text-foreground"
-        >Website ID or tracking code</Label.Root
-      >
+      <Label.Root for="umami-website" class="text-sm leading-none font-medium text-foreground">
+        Website ID or tracking code
+      </Label.Root>
       <textarea
         id="umami-website"
         bind:value={websiteId}
@@ -111,9 +115,9 @@
       </p>
     </div>
     <div>
-      <Button type="submit" variant="solid" size="sm" disabled={saving || loadFailed || (enabled && !websiteId.trim())}
-        >{saving ? "Saving…" : "Save Umami settings"}</Button
-      >
+      <Button type="submit" variant="solid" size="sm" disabled={saving || loadFailed || (enabled && !websiteId.trim())}>
+        {saving ? "Saving…" : "Save Umami settings"}
+      </Button>
     </div>
   {/if}
   {#if error}<p role="alert" class="text-sm text-destructive">{error}</p>{/if}

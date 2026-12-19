@@ -68,8 +68,10 @@
       href="https://unsplash.com/oauth/applications"
       target="_blank"
       rel="noopener noreferrer"
-      class="text-foreground underline">unsplash.com/oauth/applications</a
+      class="text-foreground underline"
     >
+      unsplash.com/oauth/applications
+    </a>
     and paste its <em>Access Key</em> below. Their demo tier allows 50 searches an hour across the whole instance.
   </p>
 

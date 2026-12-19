@@ -459,9 +459,9 @@
                   {#if report}
                     <td class="px-3 py-2">
                       {#if row.c?.ok}
-                        <span class="inline-flex items-center gap-1 text-foreground"
-                          ><Icon name="check" size={14} /> ok</span
-                        >
+                        <span class="inline-flex items-center gap-1 text-foreground">
+                          <Icon name="check" size={14} /> ok
+                        </span>
                       {:else}
                         <span class="text-destructive">missing</span>
                       {/if}

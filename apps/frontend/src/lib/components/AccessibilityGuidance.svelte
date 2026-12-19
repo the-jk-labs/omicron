@@ -59,7 +59,8 @@
       target="_blank"
       rel="noopener noreferrer"
       class="font-medium text-foreground underline underline-offset-4"
-      >Complete WCAG 2.2 reference (opens in a new tab)</a
     >
+      Complete WCAG 2.2 reference (opens in a new tab)
+    </a>
   </Collapsible.Content>
 </Collapsible.Root>

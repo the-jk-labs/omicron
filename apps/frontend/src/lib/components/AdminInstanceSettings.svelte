@@ -363,11 +363,11 @@
         Publish and receive posts across the fediverse. Turning this off runs the instance as a standalone blog. Applies
         on the next restart.
         {#if federationRestartPending}
-          <span class="text-foreground"
-            >Saved as {federationEnabled ? "on" : "off"}. Restart to apply (currently {federationRunning
+          <span class="text-foreground">
+            Saved as {federationEnabled ? "on" : "off"}. Restart to apply (currently {federationRunning
               ? "on"
-              : "off"}).</span
-          >
+              : "off"}).
+          </span>
         {/if}
       </p>
     </div>
