@@ -1,21 +1,24 @@
+# syntax=docker/dockerfile:1
 # Backend: Deno + Hono + Fedify + Drizzle.
 # Built from the repository root (see docker-compose.yml), so the API contract in packages/contract is in reach:
 #   docker build -f apps/backend/Dockerfile .
 # The image keeps the repository's layout, which the app's `link:../../packages/contract` dependency relies on.
 
 # --- deps: resolve node_modules from the lockfiles ---------------------------
-FROM node:24.22.3-alpine3.24 AS deps
-# Only a bootstrap: pnpm then downloads the version package.json's devEngines asks for.
-RUN npm install -g pnpm@12
+FROM ghcr.io/pnpm/pnpm:12 AS deps
+RUN pnpm runtime set node 24.22.3 -g
 WORKDIR /app/packages/contract
 COPY packages/contract/package.json packages/contract/pnpm-lock.yaml packages/contract/pnpm-workspace.yaml ./
-RUN pnpm install --frozen-lockfile --prod
+# Store lives outside /pnpm/store so the mount doesn't hide the Node runtime
+RUN --mount=type=cache,id=pnpm,target=/var/cache/pnpm \
+    pnpm install --store-dir /var/cache/pnpm --frozen-lockfile --prod
 WORKDIR /app/apps/backend
 COPY apps/backend/package.json apps/backend/pnpm-lock.yaml apps/backend/pnpm-workspace.yaml ./
 # Runtime dependencies only: Deno runs the TypeScript itself, and migrations go
 # through drizzle-orm, so the type checker, linters, test runner and drizzle-kit
 # have no place in the image.
-RUN pnpm install --frozen-lockfile --prod
+RUN --mount=type=cache,id=pnpm,target=/var/cache/pnpm \
+    pnpm install --store-dir /var/cache/pnpm --frozen-lockfile --prod
 
 # --- runtime: Deno with the installed dependencies --------------------------
 FROM denoland/deno:2.9.8
