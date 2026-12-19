@@ -21,14 +21,26 @@ export default function ChangePassword() {
   const [error, setError] = useState<string | null>(null);
 
   const submit = async () => {
-    if (next.length < MIN_PASSWORD_LEN) return setError(`Password must be at least ${MIN_PASSWORD_LEN} characters.`);
-    if (next.length > MAX_PASSWORD_LEN) return setError(`Password must be at most ${MAX_PASSWORD_LEN} characters.`);
-    if (next !== repeat) return setError("Passwords do not match.");
+    if (next.length < MIN_PASSWORD_LEN) {
+      setError(`Password must be at least ${MIN_PASSWORD_LEN} characters.`);
+      return;
+    }
+    if (next.length > MAX_PASSWORD_LEN) {
+      setError(`Password must be at most ${MAX_PASSWORD_LEN} characters.`);
+      return;
+    }
+    if (next !== repeat) {
+      setError("Passwords do not match.");
+      return;
+    }
     setError(null);
     setBusy(true);
     const problem = await change().catch(() => "Something went wrong.");
     setBusy(false);
-    if (problem) return setError(problem);
+    if (problem) {
+      setError(problem);
+      return;
+    }
     toast("Password changed. Your other devices were signed out.");
     goBack();
   };

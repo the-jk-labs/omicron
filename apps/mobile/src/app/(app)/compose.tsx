@@ -96,13 +96,19 @@ function Composer({ post }: { post: Post | undefined }) {
   // Ask before throwing away unsaved work; for a draft, try saving it first.
   const leaving = useRef(false);
   usePreventRemove(composer.unsaved, ({ repeat }) => {
-    if (leaving.current) return repeat();
+    if (leaving.current) {
+      repeat();
+      return;
+    }
     void (async () => {
       const flushed = await composer.flush().then(
         () => true,
         () => false,
       );
-      if (!published && flushed) return repeat();
+      if (!published && flushed) {
+        repeat();
+        return;
+      }
       const discard = await confirm({
         title: published ? "Discard your changes?" : "Leave without saving?",
         description: "Your latest changes haven't been saved.",

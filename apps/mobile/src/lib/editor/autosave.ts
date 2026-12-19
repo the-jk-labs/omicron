@@ -83,7 +83,10 @@ export class Autosave {
     this.clearTimers();
     if (this.stopped) return;
     // One request at a time: overlapping PATCHes can land out of order and resurrect an older body.
-    if (this.inFlight) return this.inFlight;
+    if (this.inFlight) {
+      await this.inFlight;
+      return;
+    }
     if (!this.dirty || !this.opts.canSave()) return;
 
     const generation = this.generation;
