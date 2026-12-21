@@ -330,6 +330,8 @@ jobs:
           - name: Run Checks
             env:
               EXPO_OFFLINE: "1"
+              # The Hermes lint-rule test lists sources through api.github.com, whose anonymous limit runners share.
+              GITHUB_TOKEN: ${{ github.token }}
             run: pnpm check --parallel
 
           - name: Audit dependencies
