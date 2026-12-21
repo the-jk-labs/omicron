@@ -85,6 +85,9 @@ jobs:
 
       - name: Setup EAS
         uses: expo/expo-github-action@v9
+        env:
+          # pnpm fails on build scripts nobody approved; eas-cli runs without them, so skip them instead.
+          pnpm_config_strict_dep_builds: "false"
         with:
           eas-version: 28.5.0
           packager: pnpm
