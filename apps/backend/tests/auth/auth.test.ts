@@ -8,6 +8,7 @@ const {
   store,
   addMail,
   settings,
+  hashCosts,
   notifyPasskeyChanged,
   notifyEmailChangeCode,
   notifyEmailChangedBySelf,
@@ -23,7 +24,18 @@ const {
   >,
   addMail: vi.fn<(name: string, payload: unknown) => void>(),
   settings: {} as Record<string, unknown>,
+  hashCosts: [] as (number | string | undefined)[],
 }));
+
+// Real bcrypt at its lowest cost: the production one takes ~250 ms per sign-up and sign-in here.
+vi.mock(import("bcryptjs"), async (importOriginal) => {
+  const { default: bcrypt } = await importOriginal();
+  const hash = (password: string, cost?: number | string) => {
+    hashCosts.push(cost);
+    return bcrypt.hash(password, 4);
+  };
+  return { default: { ...bcrypt, hash } };
+});
 
 vi.mock("@/db/client.ts", () => ({ db: {} }));
 vi.mock("better-auth/adapters/drizzle", async () => {
@@ -133,6 +145,13 @@ describe.each([true, false])("registration (email verification required: %s)", (
       to: "new@example.com",
       url: expect.stringContaining("http://localhost:3000/verify-email?token="),
     });
+  });
+
+  it("hashes the password with bcrypt at cost 12", async () => {
+    hashCosts.length = 0;
+    await signUp("NEW@example.com");
+    expect(hashCosts).toEqual([12]);
+    expect(store.account[0]?.password).toMatch(/^\$2b\$/);
   });
 
   it("the verification link uses the domain set in the setup wizard", async () => {
