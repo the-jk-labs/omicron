@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="298" height="28" viewBox="0 0 213 20" role="img" aria-label="Member of Open Source Europe">
+  <title>Member of Open Source Europe</title>
+  <rect width="213" height="20" rx="3" fill="#0a242b"/>
+  <!-- Official white icon from https://www.opensourceeurope.org/brand/ose-icon-white.svg -->
+  <g fill="#fff" transform="translate(2.5 2.5) scale(.06)">
+    <circle cx="67.87" cy="65" r="24.04"/>
+    <circle cx="125" cy="65" r="24.04"/>
+    <circle cx="182.13" cy="65" r="24.04"/>
+    <circle cx="125" cy="125" r="24.04"/>
+    <circle cx="67.87" cy="125" r="24.04"/>
+    <circle cx="67.87" cy="185" r="24.04"/>
+    <circle cx="125" cy="185" r="24.04"/>
+    <circle cx="182.13" cy="185" r="24.04"/>
+  </g>
+  <g font-family="ui-monospace,SFMono-Regular,SF Mono,Menlo,Consolas,DejaVu Sans Mono,Liberation Mono,monospace" font-size="11" fill="#fff">
+    <text x="21" y="14" fill-opacity=".75" textLength="59.4" lengthAdjust="spacingAndGlyphs">member of</text>
+    <text x="87" y="14" font-weight="700" textLength="118.8" lengthAdjust="spacingAndGlyphs">Open Source Europe</text>
+  </g>
+</svg>
