@@ -32,8 +32,8 @@ export class Instances {
     const token = randomUUID();
     const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith("VITEST")));
     const child = spawn(
-      "pnpm",
-      ["exec", "vitest", "run", "--config", "tests/integration/federation/instance.config.ts"],
+      process.execPath,
+      ["node_modules/vitest/vitest.mjs", "run", "--config", "tests/integration/federation/instance.config.ts"],
       {
         cwd: backend,
         detached: process.platform !== "win32",

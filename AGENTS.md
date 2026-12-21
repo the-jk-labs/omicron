@@ -206,8 +206,10 @@ that choice must stay swappable.
   `pnpm test:unit` / `pnpm test:integration` run one. `pnpm check` runs only the
   unit project, so it needs no database. Vitest runs on Node, which must be
   26+ for the built-in `Temporal` the federation code uses (Deno has it).
-- The integration project needs Postgres and runs its files one at a time. It
-  defaults to `postgres://omicron:omicron@localhost:5432/omicron_test`
+- The integration project needs Postgres and a role with `CREATEDB`: each worker
+  creates and reuses its own database beside the configured one
+  (`omicron_test_1`, …), so files run in parallel. It defaults to
+  `postgres://omicron:omicron@localhost:5432/omicron_test`
   (`tests/test.env`); any local Postgres with that role and database works, or
   set `DATABASE_URL` (e.g. to a throwaway `postgres:16-alpine` container).
 
