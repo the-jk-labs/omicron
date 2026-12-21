@@ -1,25 +1,25 @@
-# Releases the Android app when apps/mobile/package.json has a version with no release yet. Starts once CI has passed
-# on main, on the commit CI tested: EAS builds and signs the APK, a GitHub Release (mobile-v<version>) holds it, and
-# the F-Droid repository at fdroid.omicron.blog (GitHub Pages) is rebuilt from the latest releases.
+# Releases the Android app when apps/mobile/package.json has a version with no release yet. CI calls it on main once
+# every check has passed: EAS builds and signs the APK, a GitHub Release (mobile-v<version>) holds it, and the F-Droid
+# repository at fdroid.omicron.blog (GitHub Pages) is rebuilt from the latest releases.
 # If only that last part failed, the next push retries it. Run it by hand after changing the repository's description
 # or landing page.
 name: Mobile release
 
 on:
-  workflow_run:
-    workflows: [CI]
-    types: [completed]
-    branches: [main]
+  workflow_call:
+    secrets:
+      EXPO_TOKEN:
+        required: true
+      FDROID_KEYSTORE_BASE64:
+        required: true
+      FDROID_KEYSTORE_PASSWORD:
+        required: true
   workflow_dispatch:
 
-# One at a time, or two quick merges could both build the same version.
+# One at a time, so a run by hand never overlaps a release.
 concurrency:
   group: mobile-release
   cancel-in-progress: false
-
-env:
-  # main may have moved on since CI ran.
-  COMMIT: ${{ github.event.workflow_run.head_sha || github.sha }}
 
 permissions:
   contents: read
@@ -27,11 +27,7 @@ permissions:
 jobs:
   version:
     name: Version
-    # A completed run may have failed, and a fork's pull request can come from a branch called main too.
-    if: >-
-      github.repository == 'the-jk-labs/omicron' && github.ref == 'refs/heads/main' &&
-      (github.event_name == 'workflow_dispatch' ||
-      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'))
+    if: github.repository == 'the-jk-labs/omicron' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.check.outputs.version }}
@@ -39,8 +35,6 @@ jobs:
       publish: ${{ steps.check.outputs.publish }}
     steps:
       - uses: actions/checkout@v7
-        with:
-          ref: ${{ env.COMMIT }}
       # Compared with the releases, not the last commit: a version whose build failed is picked up by the next push.
       - id: check
         env:
@@ -79,8 +73,6 @@ jobs:
       VERSION: ${{ needs.version.outputs.version }}
     steps:
       - uses: actions/checkout@v7
-        with:
-          ref: ${{ env.COMMIT }}
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
@@ -139,7 +131,7 @@ jobs:
         run: |
           previous="$(gh release list --limit 100 --json tagName \
             --jq '[.[].tagName | select(startswith("mobile-v"))][0] // empty')"
-          flags=(--latest=false --target "$COMMIT" --title "Omicron for Android $VERSION")
+          flags=(--latest=false --target "$GITHUB_SHA" --title "Omicron for Android $VERSION")
           if [ -n "$previous" ]; then flags+=(--generate-notes --notes-start-tag "$previous"); fi
           cat > notes.md <<'EOF'
           Get it with automatic updates from the [Omicron F-Droid repository](https://fdroid.omicron.blog), or install
@@ -158,8 +150,6 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
-        with:
-          ref: ${{ env.COMMIT }}
 
       # Pages holds about 1 GB, so only the newest versions are served; older ones stay on GitHub Releases.
       - name: Fetch the latest APKs

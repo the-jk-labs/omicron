@@ -1,7 +1,7 @@
 # Continuous integration. Runs the checks that already exist as local tasks on
 # every push and PR. On main and on release tags, a green run then publishes the
 # images (images.yml): main becomes the edge channel, a v* tag a release.
-# A green run on main also starts mobile-release.yml, which releases the Android app when its version changed.
+# On main it also releases the Android app when its version changed (mobile-release.yml).
 name: CI
 
 on:
@@ -269,6 +269,21 @@ jobs:
       packages: write
     uses: ./.github/workflows/images.yml
     secrets: inherit
+
+  mobile-release:
+    name: Mobile release
+    # Main only. It builds nothing unless apps/mobile/package.json has a version that isn't released yet.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'the-jk-labs/omicron'
+    needs: [backend, frontend, frontend-browser, docker-build, stack, mobile, mobile-react-doctor]
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/mobile-release.yml
+    secrets:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      FDROID_KEYSTORE_BASE64: ${{ secrets.FDROID_KEYSTORE_BASE64 }}
+      FDROID_KEYSTORE_PASSWORD: ${{ secrets.FDROID_KEYSTORE_PASSWORD }}
 
   mobile:
     name: Mobile (typecheck · lint · test)
