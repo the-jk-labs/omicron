@@ -297,7 +297,7 @@
               {:else}
                 <div class="max-h-[60vh] overflow-y-auto">
                   {#each notifItems as n (n.id)}
-                    {@const href = notificationHref(n)}
+                    {const href = $derived(notificationHref(n))}
                     <DropdownMenu.Item
                       onSelect={() => href && goto(href)}
                       class="flex w-full cursor-pointer items-start gap-3 rounded-button px-3 py-2.5 ring-0! ring-transparent! select-none focus-visible:outline-hidden data-highlighted:bg-muted {n.read

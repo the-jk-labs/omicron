@@ -28,6 +28,8 @@ export default defineConfig({
         extends: true,
         test: {
           name: "unit",
+          // Starts faster than the default child processes, which adds up over 150 files.
+          pool: "threads",
           include: ["tests/**/*.test.ts"],
           exclude: [...configDefaults.exclude, "tests/integration/**"],
         },
@@ -37,8 +39,11 @@ export default defineConfig({
         test: {
           name: "integration",
           include: ["tests/integration/**/*.test.ts"],
-          // Every file truncates the same database, so they must not overlap.
-          fileParallelism: false,
+          // Gives each worker its own database, so files can truncate tables side by side.
+          setupFiles: ["./tests/integration/setup.ts"],
+          maxWorkers: process.env.CI ? undefined : 8,
+          // After the unit project: Vitest needs this when worker counts differ.
+          sequence: { groupOrder: 1 },
         },
       },
     ],

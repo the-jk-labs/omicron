@@ -213,7 +213,7 @@
       <p role="alert" class="text-sm text-destructive">{previewError}</p>
     {:else if previewHtml}
       <!-- Rendered and sanitized server-side; see backend lib/markdown.ts. -->
-      <div use:fitPre class="prose-omicron prose-compact min-w-0">{@html proxyImageHtml(previewHtml)}</div>
+      <div {@attach fitPre} class="prose-omicron prose-compact min-w-0">{@html proxyImageHtml(previewHtml)}</div>
     {:else}
       <p class="text-sm text-muted-foreground">Nothing to preview yet.</p>
     {/if}

@@ -43,7 +43,7 @@ function fitOne(pre: HTMLElement) {
 }
 
 /**
- * Svelte action: fits every `<pre>` inside `node` to the available width, and
+ * Svelte attachment: fits every `<pre>` inside `node` to the available width, and
  * refits when the container resizes or the content changes.
  */
 export function fitPre(node: HTMLElement) {
@@ -71,10 +71,8 @@ export function fitPre(node: HTMLElement) {
 
   fitAll();
 
-  return {
-    destroy() {
-      resize.disconnect();
-      mutation.disconnect();
-    },
+  return () => {
+    resize.disconnect();
+    mutation.disconnect();
   };
 }

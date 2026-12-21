@@ -11,7 +11,7 @@
 
 <ul class="divide-y divide-border overflow-hidden rounded-card border border-border bg-background-alt">
   {#each links as link (link.platform + link.url)}
-    {@const meta = platformMeta(link.platform)}
+    {const meta = $derived(platformMeta(link.platform))}
     <li>
       <a
         href={link.url}

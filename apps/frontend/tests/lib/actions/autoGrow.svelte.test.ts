@@ -28,7 +28,7 @@ function textarea(scrollHeight: () => number) {
   el.style.borderTopWidth = "1px";
   el.style.borderBottomWidth = "1px";
   el.style.borderStyle = "solid";
-  // In the document, as a mounted action's node is: a detached element has no computed styles.
+  // In the document, as a mounted attachment's node is: a detached element has no computed styles.
   document.body.append(el);
   vi.spyOn(el, "offsetHeight", "get").mockReturnValue(40);
   vi.spyOn(el, "scrollHeight", "get").mockImplementation(scrollHeight);
@@ -39,7 +39,7 @@ test("grows with its content between its initial height and a cap, then scrolls"
   let content = 20;
   let value = $state("");
   const el = textarea(() => content);
-  const cleanup = $effect.root(() => autoGrow(el, () => value));
+  const cleanup = $effect.root(() => autoGrow(() => value)(el));
   flushSync();
   // Never below the height it was laid out with.
   expect(el.style.height).toBe("40px");
@@ -65,7 +65,7 @@ test("re-measures when the width changes, not on height-only resizes", () => {
   const el = textarea(() => content);
   let width = 300;
   vi.spyOn(el, "clientWidth", "get").mockImplementation(() => width);
-  const cleanup = $effect.root(() => autoGrow(el, () => ""));
+  const cleanup = $effect.root(() => autoGrow(() => "")(el));
   flushSync();
   content = 200;
   resized!();

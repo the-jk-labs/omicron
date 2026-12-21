@@ -4,10 +4,16 @@
 // signed in". The routes' own guards (requireUser/requireModerator/requireAdmin)
 // still run, so auth is exercised, not assumed.
 import { Hono } from "hono";
+import { vi } from "vitest";
 import type { User } from "@/db/schema.ts";
 import { handleError } from "@/lib/http.ts";
 import type { AppEnv } from "@/routes/types.ts";
 import { userRow } from "../fixtures.ts";
+
+// `mount` signs people in itself, so the real Better Auth (~2 s to import) would load only to go unused.
+vi.mock(import("@/auth/auth.ts"), () => ({
+  auth: { api: { signUpEmail: vi.fn<(...args: unknown[]) => Promise<Response>>() } } as never,
+}));
 
 export type Session = { user: User | null };
 

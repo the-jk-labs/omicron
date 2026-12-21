@@ -1234,7 +1234,7 @@
               {:else if detailErrors[u.id] && !details[u.id]}
                 <p class="text-sm text-destructive">{detailErrors[u.id]}</p>
               {:else if details[u.id]}
-                {@const d = details[u.id]}
+                {const d = $derived(details[u.id])}
                 <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted-foreground">
                   <span><strong class="text-foreground">{d.postCounts.published}</strong> published</span>
                   <span>

@@ -10,7 +10,7 @@ export default defineConfig({
     { name: "Oxlint", command: "pnpm lint" },
     { name: "Tests", command: "pnpm test" },
     { name: "Assets", command: runAssetCheck },
-    // { name: "Expo Install", command: "pnpm expo install --check", optional: true },
-    // { name: "Expo Doctor", command: "pnpm expo-doctor", optional: true },
+    { name: "Expo Install", command: "pnpm expo install --check", when: ["ci"] },
+    { name: "Expo Doctor", command: "pnpm expo-doctor", when: ["ci"] },
   ],
 });

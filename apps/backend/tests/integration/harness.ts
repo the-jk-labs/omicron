@@ -6,8 +6,8 @@
 // reach.
 //
 // Requires DATABASE_URL (default in tests/test.env) to point at a THROWAWAY
-// database — `resetDb()` truncates every table it touches. The `integration`
-// project in vitest.config.ts runs these files one at a time for that reason.
+// database — `resetDb()` truncates every table it touches. setup.ts gives each
+// Vitest worker its own copy for that reason.
 import { sql } from "@/db/client.ts";
 import { db } from "@/db/client.ts";
 import { runMigrations } from "@/db/migrate.ts";

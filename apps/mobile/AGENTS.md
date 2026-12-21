@@ -117,6 +117,8 @@ Logic lives in `src/lib` so it can be tested on Node.
   native layer; its presets cover Reanimated, Worklets, Screens, SVG, safe-area-context and the
   keyboard controller. Other native modules (Nitro, expo-updates, …) are mocked in `tests/setup.ts`, and
   `react-native-mmkv` runs its own in-memory test mode, wiped after each test.
+  Locally its hot runtime keeps React Native loaded across test files; CI runs each file isolated. If a test fails
+  only in a full local run, try `CI=true pnpm test`.
 - **Testing Library:** use `@testing-library/react-native` 14, where `render`, `renderHook`, `act`, `fireEvent`
   (and `rerender`/`unmount`) return promises — always `await` them. Its matchers (`toBeDisabled`,
   `toHaveTextContent`, …) are registered in `tests/setup.ts`. Query by role/text/label/`testID`; bare strings must

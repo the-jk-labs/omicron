@@ -252,7 +252,7 @@
 />
 
 {#snippet lane(tab: Tab)}
-  {@const pane = lanes[tab.value]}
+  {const pane = $derived(lanes[tab.value])}
   {#if !pane.loaded}
     <!-- Not an empty state: a tab that has not been fetched knows nothing about
          whether it is empty, and saying it is would be a guess that is wrong as

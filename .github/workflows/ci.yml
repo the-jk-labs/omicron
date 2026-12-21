@@ -74,18 +74,9 @@ jobs:
         working-directory: packages/contract
         run: pnpm install --frozen-lockfile
 
-      # Independent of each other once installed; one failing still fails the job. greenly runs its checks one
-      # after another, so each runs here as its own step by its id (`pnpm check nope` lists them). A check added
-      # to greenly.config.ts must be added here too.
       - parallel:
-          - name: Type check
-            run: pnpm check type-check --no-hints
-
-          - name: Format and lint
-            run: pnpm check oxfmt oxlint --no-hints
-
-          - name: Unit tests
-            run: pnpm check vitest --no-hints
+          - name: Run Checks
+            run: pnpm check --parallel
 
           # Runs the committed migrations against the service container above, then
           # asserts on who can see what. Every case is a leak that shipped.
@@ -143,17 +134,9 @@ jobs:
       - name: Generate SvelteKit types
         run: pnpm svelte-kit sync
 
-      # greenly runs its checks one after another, so each runs here as its own step by its id
-      # (`pnpm check nope` lists them). A check added to greenly.config.ts must be added here too.
       - parallel:
-          - name: Svelte check
-            run: pnpm check svelte-check --no-hints
-
-          - name: Format and lint
-            run: pnpm check oxfmt oxlint --no-hints
-
-          - name: Tests
-            run: pnpm check vitest --no-hints
+          - name: Run Checks
+            run: pnpm check --parallel
 
           - name: Audit dependencies
             # Same policy as the backend: print all advisories, fail only on
@@ -164,8 +147,13 @@ jobs:
               pnpm audit --prod --audit-level high
 
   frontend-browser:
-    name: Frontend (browser accessibility)
+    name: Frontend (browser accessibility ${{ matrix.shard }}/3)
     runs-on: ubuntu-latest
+    # About 11 minutes of browser tests, split over three runners.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     defaults:
       run:
         working-directory: apps/frontend
@@ -192,12 +180,12 @@ jobs:
       - name: Install Chromium
         run: pnpm playwright install --with-deps chromium
       - name: Browser accessibility checks
-        run: pnpm test:browser
+        run: pnpm test:browser --shard=${{ matrix.shard }}/3
       - name: Save browser evidence
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: browser-accessibility
+          name: browser-accessibility-${{ matrix.shard }}
           path: |
             apps/frontend/playwright-report/
             apps/frontend/test-results/
@@ -208,12 +196,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # Runs the real backup script in its image against a throwaway repository.
-      - name: Backup retention tests
-        run: |
-          docker build -t omicron-backup ./backup
-          docker run --rm -v "$PWD/backup/tests:/tests:ro" --entrypoint sh omicron-backup /tests/retention.test.sh
-
       # Every pull request builds the images, so a broken Dockerfile shows up
       # before it reaches edge (the published build happens in images.yml).
       - parallel:
@@ -221,6 +203,15 @@ jobs:
             run: docker build -t omicron-backend -f apps/backend/Dockerfile .
           - name: Build frontend image
             run: docker build -t omicron-frontend ./apps/frontend
+
+          # Runs the real backup script in its image against a throwaway repository, one that restic opens
+          # without its deliberately slow key derivation.
+          - name: Backup retention tests
+            run: |
+              docker build -t omicron-backup ./backup
+              node backup/tests/fast-repository.mjs "$RUNNER_TEMP/repository"
+              docker run --rm -v "$PWD/backup/tests:/tests:ro" -v "$RUNNER_TEMP/repository:/repository:ro" \
+                --entrypoint sh omicron-backup /tests/retention.test.sh
 
           # The README's `curl … | sh`, with a docker that reads stdin: the pipe must not lose the script.
           - name: Piped installer runs to the end
@@ -319,35 +310,11 @@ jobs:
             working-directory: apps/frontend
             run: pnpm install --frozen-lockfile
 
-      # greenly runs its checks one after another, so each runs here as its own step by its id
-      # (`pnpm check nope` lists them). A check added to greenly.config.ts must be added here too.
       - parallel:
-          - name: TypeScript
-            run: pnpm check typescript --no-hints
-
-          - name: Editor bundle types
-            run: pnpm check editor-bundle-types --no-hints
-
-          - name: Format and lint
-            run: pnpm check oxfmt oxlint --no-hints
-
-          - name: Tests
-            # The Hermes lint-rule test lists Hermes sources through api.github.com, whose anonymous limit runners share.
-            env:
-              GITHUB_TOKEN: ${{ github.token }}
-            run: pnpm check tests --no-hints
-
-          - name: Assets
-            run: pnpm check assets --no-hints
-
-          # Native modules must match the Expo SDK, or a dev build breaks in ways no unit test sees. Offline, it
-          # checks against the version map of the installed `expo` (expo/bundledNativeModules.json): whether what we
-          # have is compatible. Online it would compare with the newest patches Expo has published since, failing
-          # on every release until we upgrade. ("unreliable in offline-mode" in the log refers to exactly that.)
-          - name: Expo dependency check
+          - name: Run Checks
             env:
               EXPO_OFFLINE: "1"
-            run: pnpm expo install --check
+            run: pnpm check --parallel
 
           - name: Audit dependencies
             # Same policy as the other apps: print all advisories, fail only on

@@ -77,13 +77,13 @@ test("a container resize refits, but only when the width actually changed", () =
   expect(p.style.fontSize).toBe("1px");
 });
 
-test("new code blocks are fitted as they appear; destroy stops observing", async () => {
+test("new code blocks are fitted as they appear; detaching stops observing", async () => {
   const node = host();
-  const action = fitPre(node);
+  const detach = fitPre(node);
   const p = pre(416, 816);
   node.append(p);
   await vi.waitFor(() => expect(p.style.fontSize).not.toBe(""));
-  action.destroy();
+  detach();
   const late = pre(416, 816);
   node.append(late);
   await new Promise((r) => setTimeout(r, 0));

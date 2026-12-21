@@ -3,9 +3,6 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 import { userRow } from "../fixtures.ts";
 import { mount } from "./harness.ts";
 
-vi.mock(import("@/auth/auth.ts"), () => ({
-  auth: { api: { signUpEmail: vi.fn<(...args: unknown[]) => Promise<Response>>() } } as never,
-}));
 vi.mock(import("@/db/repositories/users.ts"));
 vi.mock(import("@/services/email.ts"));
 vi.mock(import("@/services/emailSettings.ts"));

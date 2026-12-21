@@ -486,11 +486,11 @@
     >
       <!-- Left rail: primary navigation. Pinned under the nav (sticky + self-start
            on the grid item itself) with no scroll of its own — only the center
-           column scrolls with the page. `use:noPageScroll` stops wheel/touch
+           column scrolls with the page. `noPageScroll` stops wheel/touch
            gestures that start here from bubbling into page scroll, so hovering
            the rail and scrolling moves nothing at all. -->
       <aside
-        use:noPageScroll
+        {@attach noPageScroll}
         class="hidden lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-hidden"
       >
         <SideNav user={data.user} {appName} instance={data.instance} />

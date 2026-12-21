@@ -211,7 +211,7 @@
       <!-- Compact icon-only links; the About tab carries the labelled detail. -->
       <div class="mt-3 flex flex-wrap items-center gap-0.5">
         {#each profileLinks as link (link.platform + link.url)}
-          {@const meta = platformMeta(link.platform)}
+          {const meta = $derived(platformMeta(link.platform))}
           <a
             href={link.url}
             target="_blank"
@@ -377,7 +377,7 @@
            the tab uses: this is a layout surface the author controls (badges,
            tables, ASCII art), and the narrower measure forced it to scroll. -->
       <div
-        use:fitPre
+        {@attach fitPre}
         class="prose-omicron prose-compact mb-3 w-full min-w-0 rounded-card border border-border bg-background-alt px-5 py-4"
       >
         {@html proxyImageHtml(customSectionHtml)}
