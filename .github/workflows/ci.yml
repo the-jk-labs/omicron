@@ -323,31 +323,9 @@ jobs:
       # (`pnpm check nope` lists them). A check added to greenly.config.ts must be added here too.
       - parallel:
           - name: TypeScript
-            run: pnpm check typescript --no-hints
-
-          - name: Editor bundle types
-            run: pnpm check editor-bundle-types --no-hints
-
-          - name: Format and lint
-            run: pnpm check oxfmt oxlint --no-hints
-
-          - name: Tests
-            # The Hermes lint-rule test lists Hermes sources through api.github.com, whose anonymous limit runners share.
-            env:
-              GITHUB_TOKEN: ${{ github.token }}
-            run: pnpm check tests --no-hints
-
-          - name: Assets
-            run: pnpm check assets --no-hints
-
-          # Native modules must match the Expo SDK, or a dev build breaks in ways no unit test sees. Offline, it
-          # checks against the version map of the installed `expo` (expo/bundledNativeModules.json): whether what we
-          # have is compatible. Online it would compare with the newest patches Expo has published since, failing
-          # on every release until we upgrade. ("unreliable in offline-mode" in the log refers to exactly that.)
-          - name: Expo dependency check
             env:
               EXPO_OFFLINE: "1"
-            run: pnpm expo install --check
+            run: pnpm check --parallel
 
           - name: Audit dependencies
             # Same policy as the other apps: print all advisories, fail only on
