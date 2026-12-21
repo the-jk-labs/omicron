@@ -1,8 +1,8 @@
 # Releases the Android app when apps/mobile/package.json has a version with no release yet. CI calls it on main once
 # every check has passed: EAS builds and signs the APK, a GitHub Release (mobile-v<version>) holds it, and the F-Droid
 # repository at fdroid.omicron.blog (GitHub Pages) is rebuilt from the latest releases.
-# If only that last part failed, the next push retries it. Run it by hand after changing the repository's description
-# or landing page.
+# Without a new version, that last part still runs when fdroid/ changed or its last deployment failed. Running this by
+# hand always rebuilds the repository.
 name: Mobile release
 
 on:
@@ -33,6 +33,7 @@ jobs:
       version: ${{ steps.check.outputs.version }}
       release: ${{ steps.check.outputs.release }}
       publish: ${{ steps.check.outputs.publish }}
+      source: ${{ steps.check.outputs.source }}
     steps:
       - uses: actions/checkout@v7
       # Compared with the releases, not the last commit: a version whose build failed is picked up by the next push.
@@ -46,10 +47,14 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || grep -qxF "mobile-v$version" <<< "$tags"; then
             release=false
           fi
-          # A released version missing from the live repository means its deployment failed: publish it, don't rebuild it.
+          # Git's hashes of what the site is built from; the site carries them in source.txt.
+          source="$(git rev-parse HEAD:fdroid HEAD:apps/mobile/assets/images/icon.png | paste -sd ' ')"
+          # Publish unless the live site already has both this version and these files.
+          site=https://fdroid.omicron.blog
           publish=true
           if [ "$GITHUB_EVENT_NAME" != workflow_dispatch ] && [ "$release" = false ] &&
-            curl -fsSL https://fdroid.omicron.blog/repo/index-v2.json |
+            [ "$(curl -fsSL "$site/source.txt")" = "$source" ] &&
+            curl -fsSL "$site/repo/index-v2.json" |
               jq -e --arg v "$version" 'any(.packages[].versions[]; .manifest.versionName == $v)' > /dev/null; then
             publish=false
           fi
@@ -57,6 +62,7 @@ jobs:
             echo "version=$version"
             echo "release=$release"
             echo "publish=$publish"
+            echo "source=$source"
           } >> "$GITHUB_OUTPUT"
           echo "mobile $version: release = $release, publish = $publish"
 
@@ -174,10 +180,12 @@ jobs:
         env:
           FDROID_KEYSTORE_BASE64: ${{ secrets.FDROID_KEYSTORE_BASE64 }}
           FDROID_KEYSTORE_PASSWORD: ${{ secrets.FDROID_KEYSTORE_PASSWORD }}
+          SOURCE: ${{ needs.version.outputs.source }}
         run: |
           trap 'rm -f fdroid/keystore.p12' EXIT
           base64 -d <<< "$FDROID_KEYSTORE_BASE64" > fdroid/keystore.p12
           fdroid/build.sh
+          echo "$SOURCE" > fdroid/public/source.txt
 
       - uses: actions/upload-pages-artifact@v5
         with:
