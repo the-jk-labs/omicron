@@ -22,7 +22,11 @@
       .icon { display: block; border-radius: 14px; }
       .button { display: inline-block; margin: 1rem 0; padding: 0.75rem 1.25rem; border-radius: 10px; background: var(--btn); color: var(--btn-fg); font-weight: 600; text-decoration: none; }
       .qr { display: block; width: 12rem; height: auto; padding: 0.75rem; border-radius: 10px; background: #fff; }
-      code { display: block; padding: 0.75rem; border-radius: 10px; background: var(--card); font-size: 0.875rem; overflow-wrap: anywhere; }
+      .address { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0.5rem 0.5rem 0.75rem; border-radius: 10px; background: var(--card); }
+      code { flex: 1; min-width: 0; font-size: 0.875rem; overflow-wrap: anywhere; }
+      .copy { flex: none; min-width: 5.5rem; min-height: 2.75rem; padding: 0 1rem; border: 0; border-radius: 8px; background: var(--btn); color: var(--btn-fg); font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer; }
+      a:focus-visible, .copy:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
       @media (min-width: 48rem) {
         main { grid-template-columns: 1fr auto; gap: 2.5rem 4rem; align-content: center; align-items: center; min-height: 100vh; }
         h1 { font-size: 2.25rem; }
@@ -50,8 +54,36 @@
       <section class="manual">
         <h2>Add it by hand</h2>
         <p>In F-Droid, open Settings, then Repositories, and add a new one with this address:</p>
-        <code>https://fdroid.omicron.blog/repo?fingerprint=__FINGERPRINT__</code>
+        <div class="address">
+          <code id="address">https://fdroid.omicron.blog/repo?fingerprint=__FINGERPRINT__</code>
+          <button class="copy" type="button" aria-label="Copy the address" hidden>Copy</button>
+        </div>
+        <p class="sr-only" role="status"></p>
       </section>
     </main>
+    <script>
+      const button = document.querySelector(".copy");
+      const address = document.querySelector("#address");
+      const status = document.querySelector("[role=status]");
+      let reset;
+      button.hidden = false;
+      button.addEventListener("click", async () => {
+        let copied = true;
+        try {
+          await navigator.clipboard.writeText(address.textContent);
+        } catch {
+          // Blocked by the browser: select it, so it can be copied by hand.
+          copied = false;
+          getSelection().selectAllChildren(address);
+        }
+        button.textContent = copied ? "Copied" : "Selected";
+        status.textContent = copied ? "Address copied" : "Couldn't copy. The address is selected.";
+        clearTimeout(reset);
+        reset = setTimeout(() => {
+          button.textContent = "Copy";
+          status.textContent = "";
+        }, 2000);
+      });
+    </script>
   </body>
 </html>
