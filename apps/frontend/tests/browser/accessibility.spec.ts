@@ -685,7 +685,17 @@ test("internal pointer moves retain image metadata without uploading a second co
   page.on("request", (request) => {
     if (request.method() === "POST" && request.url().endsWith("/api/uploads")) uploads.push(request.url());
   });
-  await body.locator("img").dragTo(body.locator("p").last());
+  // Not dragTo: it can scroll the target into view with the button already down, and the drag then never starts.
+  const source = body.locator("img");
+  const target = body.locator("p").last();
+  await expect.poll(() => source.evaluate((element: HTMLImageElement) => element.complete)).toBe(true);
+  await target.evaluate((element) => element.scrollIntoView({ block: "center" }));
+  const from = (await source.boundingBox())!;
+  const to = (await target.boundingBox())!;
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 5 });
+  await page.mouse.up();
   await expect
     .poll(() =>
       body.evaluate((element) => {
