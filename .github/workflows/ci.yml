@@ -74,18 +74,9 @@ jobs:
         working-directory: packages/contract
         run: pnpm install --frozen-lockfile
 
-      # Independent of each other once installed; one failing still fails the job. greenly runs its checks one
-      # after another, so each runs here as its own step by its id (`pnpm check nope` lists them). A check added
-      # to greenly.config.ts must be added here too.
       - parallel:
-          - name: Type check
-            run: pnpm check type-check --no-hints
-
-          - name: Format and lint
-            run: pnpm check oxfmt oxlint --no-hints
-
-          - name: Unit tests
-            run: pnpm check vitest --no-hints
+          - name: Run Checks
+            run: pnpm check --parallel
 
           # Runs the committed migrations against the service container above, then
           # asserts on who can see what. Every case is a leak that shipped.
@@ -143,17 +134,9 @@ jobs:
       - name: Generate SvelteKit types
         run: pnpm svelte-kit sync
 
-      # greenly runs its checks one after another, so each runs here as its own step by its id
-      # (`pnpm check nope` lists them). A check added to greenly.config.ts must be added here too.
       - parallel:
-          - name: Svelte check
-            run: pnpm check svelte-check --no-hints
-
-          - name: Format and lint
-            run: pnpm check oxfmt oxlint --no-hints
-
-          - name: Tests
-            run: pnpm check vitest --no-hints
+          - name: Run Checks
+            run: pnpm check --parallel
 
           - name: Audit dependencies
             # Same policy as the backend: print all advisories, fail only on
@@ -319,10 +302,8 @@ jobs:
             working-directory: apps/frontend
             run: pnpm install --frozen-lockfile
 
-      # greenly runs its checks one after another, so each runs here as its own step by its id
-      # (`pnpm check nope` lists them). A check added to greenly.config.ts must be added here too.
       - parallel:
-          - name: TypeScript
+          - name: Run Checks
             env:
               EXPO_OFFLINE: "1"
             run: pnpm check --parallel
