@@ -23,6 +23,8 @@ export default defineConfig({
     environment: "jsdom",
     // One jsdom per worker instead of per file (still isolated per file): ~2x faster.
     pool: "vmThreads",
+    // One worker per core takes twice the memory (7 GB) and is no faster. CI uses Vitest's default.
+    maxWorkers: process.env.CI ? undefined : 4,
     setupFiles: ["./tests/setup.ts"],
     fsModuleCache: true,
     include: ["tests/**/*.test.ts"],
