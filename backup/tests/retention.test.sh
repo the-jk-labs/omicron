@@ -5,6 +5,8 @@
 # throwaway local restic repository, with a stand-in pg_dump:
 #   docker build -t omicron-backup ./backup
 #   docker run --rm -v "$PWD/backup/tests:/tests:ro" --entrypoint sh omicron-backup /tests/retention.test.sh
+# That takes minutes, as restic derives the key slowly on every command. To skip it, also mount a fast repository:
+#   node backup/tests/fast-repository.mjs /tmp/fast-repository    # then add: -v /tmp/fast-repository:/repository:ro
 set -eu
 
 work="$(mktemp -d)"
@@ -37,7 +39,7 @@ ids() { restic snapshots --json --tag "$1" | grep -o '"short_id":"[0-9a-f]*"' | 
 # while there are fewer days than --keep-daily asks for, which hides pruning.
 fresh() {
   rm -rf "$work/repo"
-  restic init > /dev/null
+  if [ -d /repository ]; then cp -r /repository "$work/repo"; else restic init > /dev/null; fi
   mkdir -p /tmp/omicron-backup
   date > /tmp/omicron-backup/db.dump
   paths=/tmp/omicron-backup/db.dump
