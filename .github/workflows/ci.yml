@@ -147,8 +147,13 @@ jobs:
               pnpm audit --prod --audit-level high
 
   frontend-browser:
-    name: Frontend (browser accessibility)
+    name: Frontend (browser accessibility ${{ matrix.shard }}/3)
     runs-on: ubuntu-latest
+    # About 11 minutes of browser tests, split over three runners.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     defaults:
       run:
         working-directory: apps/frontend
@@ -175,12 +180,12 @@ jobs:
       - name: Install Chromium
         run: pnpm playwright install --with-deps chromium
       - name: Browser accessibility checks
-        run: pnpm test:browser
+        run: pnpm test:browser --shard=${{ matrix.shard }}/3
       - name: Save browser evidence
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: browser-accessibility
+          name: browser-accessibility-${{ matrix.shard }}
           path: |
             apps/frontend/playwright-report/
             apps/frontend/test-results/
