@@ -1,0 +1,8 @@
+Omicron is a federated, self-hostable blogging platform. This is its official app, and it connects to any Omicron instance.
+
+* Read posts, follow writers and save what you like to lists
+* Write with the same editor as the web
+* Get notifications, reply and manage your account
+* Sign in with a password or, where your instance supports it, a passkey
+
+The app sends performance diagnostics (startup and screen loading times) to Expo. Turn this off in Settings, under Preferences.

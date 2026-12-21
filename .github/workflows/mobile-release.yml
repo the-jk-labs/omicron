@@ -1,0 +1,176 @@
+# Releases the Android app when apps/mobile/package.json has a version with no release yet. CI calls it on main once
+# every check has passed: EAS builds and signs the APK, a GitHub Release (mobile-v<version>) holds it, and the F-Droid
+# repository at fdroid.omicron.blog (GitHub Pages) is rebuilt from the latest releases.
+# Run it by hand to rebuild only the repository, after changing its description or landing page.
+name: Mobile release
+
+on:
+  workflow_call:
+    secrets:
+      EXPO_TOKEN:
+        required: true
+      FDROID_KEYSTORE_BASE64:
+        required: true
+      FDROID_KEYSTORE_PASSWORD:
+        required: true
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    name: Version
+    if: github.repository == 'the-jk-labs/omicron' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+      release: ${{ steps.check.outputs.release }}
+    steps:
+      - uses: actions/checkout@v7
+      # Compared with the releases, not the last commit: a version whose build failed is picked up by the next push.
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(jq -er .version apps/mobile/package.json)"
+          tags="$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name')"
+          release=true
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || grep -qxF "mobile-v$version" <<< "$tags"; then
+            release=false
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "release=$release" >> "$GITHUB_OUTPUT"
+          echo "mobile $version: release = $release"
+
+  build:
+    name: Build the APK (EAS)
+    needs: version
+    if: needs.version.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    # Mostly waiting: EAS queues the build before it runs it.
+    timeout-minutes: 180
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          package_json_file: apps/mobile/package.json
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          # Matches the Node that eas.json builds with.
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: apps/mobile/pnpm-lock.yaml
+
+      - name: Setup EAS
+        uses: expo/expo-github-action@v9
+        with:
+          eas-version: 28.5.0
+          packager: pnpm
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      # EAS reads app.config.ts here, and that imports the config plugins.
+      - name: Install
+        working-directory: apps/mobile
+        run: pnpm install --frozen-lockfile
+
+      # --wait keeps the step open until EAS is done, and fails it if the build does.
+      - name: Build
+        working-directory: apps/mobile
+        run: |
+          eas build --platform android --profile production-apk --non-interactive --wait --json > "$RUNNER_TEMP/build.json"
+          jq -e '.[0].status == "FINISHED"' "$RUNNER_TEMP/build.json"
+
+      - name: Download the APK
+        run: |
+          mkdir dist
+          curl -fsSL --retry 3 -o "dist/omicron-$VERSION.apk" \
+            "$(jq -er '.[0].artifacts.applicationArchiveUrl' "$RUNNER_TEMP/build.json")"
+
+      - name: Check the APK
+        run: |
+          tools="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)"
+          "$tools/apksigner" verify --print-certs "dist/omicron-$VERSION.apk"
+          badging="$("$tools/aapt2" dump badging "dist/omicron-$VERSION.apk")"
+          grep -E "^(package|native-code):" <<< "$badging"
+          grep -q "^package: name='blog.omicron.app' .*versionName='$VERSION'" <<< "$badging"
+          (cd dist && sha256sum "omicron-$VERSION.apk" > SHA256SUMS)
+
+      # Never "latest": that stays with the server's own releases.
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          previous="$(gh release list --limit 100 --json tagName \
+            --jq '[.[].tagName | select(startswith("mobile-v"))][0] // empty')"
+          flags=(--latest=false --target "$GITHUB_SHA" --title "Omicron for Android $VERSION")
+          if [ -n "$previous" ]; then flags+=(--generate-notes --notes-start-tag "$previous"); fi
+          cat > notes.md <<'EOF'
+          Get it with automatic updates from the [Omicron F-Droid repository](https://fdroid.omicron.blog), or install
+          the attached APK. It runs on ARM phones and tablets, 64-bit and 32-bit.
+          EOF
+          gh release create "mobile-v$VERSION" "dist/omicron-$VERSION.apk" dist/SHA256SUMS \
+            "${flags[@]}" --notes-file notes.md
+
+  repository:
+    name: F-Droid repository
+    needs: [version, build]
+    if: >-
+      !cancelled() && needs.version.result == 'success' &&
+      (needs.build.result == 'success' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: https://fdroid.omicron.blog
+    concurrency:
+      group: fdroid-repository
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+
+      # Pages holds about 1 GB, so only the newest versions are served; older ones stay on GitHub Releases.
+      - name: Fetch the latest APKs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p fdroid/repo
+          gh release list --limit 100 --json tagName,isDraft \
+            --jq '[.[] | select(.isDraft | not) | .tagName | select(startswith("mobile-v"))][:3][]' |
+            while read -r tag; do
+              gh release download "$tag" --pattern '*.apk' --dir fdroid/repo
+            done
+          # The live index remembers when each version was added; without it they would all look new today.
+          curl -fsSL -o fdroid/repo/index-v2.json https://fdroid.omicron.blog/repo/index-v2.json ||
+            rm -f fdroid/repo/index-v2.json
+          ls -lh fdroid/repo
+
+      - name: Install fdroidserver
+        run: pipx install fdroidserver==2.4.6
+
+      - name: Build the repository
+        env:
+          FDROID_KEYSTORE_BASE64: ${{ secrets.FDROID_KEYSTORE_BASE64 }}
+          FDROID_KEYSTORE_PASSWORD: ${{ secrets.FDROID_KEYSTORE_PASSWORD }}
+        run: |
+          trap 'rm -f fdroid/keystore.p12' EXIT
+          base64 -d <<< "$FDROID_KEYSTORE_BASE64" > fdroid/keystore.p12
+          fdroid/build.sh
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: fdroid/public
+      - uses: actions/deploy-pages@v5

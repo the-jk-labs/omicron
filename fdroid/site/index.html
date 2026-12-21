@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Install the Omicron Android app from its official F-Droid repository." />
+    <title>Omicron on F-Droid</title>
+    <link rel="icon" href="/icon.png" />
+    <style>
+      :root { --fg: #17171a; --muted: #5c5c63; --bg: #fff; --card: #f5f5f6; --btn: #18181b; --btn-fg: #fff; }
+      @media (prefers-color-scheme: dark) {
+        :root { --fg: #f2f2f3; --muted: #a8a8b0; --bg: #0d0d0d; --card: #1b1b1e; --btn: #f2f2f3; --btn-fg: #17171a; }
+      }
+      body { margin: 0; background: var(--bg); color: var(--fg); font: 1rem/1.6 system-ui, sans-serif; }
+      main { max-width: 34rem; margin: 0 auto; padding: 3rem 1.25rem; }
+      h1 { margin: 1rem 0 0.25rem; font-size: 1.75rem; line-height: 1.2; }
+      h2 { margin: 2rem 0 0.5rem; font-size: 1.125rem; }
+      p, ol { margin: 0.5rem 0; }
+      ol { padding-left: 1.25rem; }
+      a { color: inherit; }
+      .muted { color: var(--muted); }
+      .icon { display: block; border-radius: 14px; }
+      .button { display: inline-block; margin: 1rem 0; padding: 0.75rem 1.25rem; border-radius: 10px; background: var(--btn); color: var(--btn-fg); font-weight: 600; text-decoration: none; }
+      .qr { display: block; width: 12rem; height: auto; padding: 0.75rem; border-radius: 10px; background: #fff; }
+      code { display: block; padding: 0.75rem; border-radius: 10px; background: var(--card); font-size: 0.875rem; overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img class="icon" src="/icon.png" alt="" width="64" height="64" />
+      <h1>Omicron on F-Droid</h1>
+      <p class="muted">The official repository of the Omicron Android app. Add it once and F-Droid keeps the app up to date.</p>
+
+      <a class="button" href="fdroidrepos://fdroid.omicron.blog/repo?fingerprint=__FINGERPRINT__">Add to F-Droid</a>
+
+      <h2>On a computer?</h2>
+      <p>Scan this with your phone:</p>
+      <img class="qr" src="/repo/index.png" alt="QR code that adds the Omicron repository to F-Droid" />
+
+      <h2>Add it by hand</h2>
+      <ol>
+        <li>In F-Droid, open Settings, then Repositories, and add a new one.</li>
+        <li>Enter this address:</li>
+      </ol>
+      <code>https://fdroid.omicron.blog/repo?fingerprint=__FINGERPRINT__</code>
+
+      <p class="muted">Don't use F-Droid? Download the APK from <a href="https://github.com/the-jk-labs/omicron/releases">GitHub Releases</a>.</p>
+    </main>
+  </body>
+</html>
