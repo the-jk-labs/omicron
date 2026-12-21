@@ -51,7 +51,7 @@
 
 <div class="flex flex-col gap-2.5">
   {#each links as link, i (i)}
-    {@const meta = platformMeta(link.platform)}
+    {const meta = $derived(platformMeta(link.platform))}
     <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
       <Select.Root type="single" value={link.platform} onValueChange={(v) => setPlatform(i, v)}>
         <Select.Trigger class={triggerClass} aria-label="Link type">

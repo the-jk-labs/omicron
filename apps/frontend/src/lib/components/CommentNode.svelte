@@ -76,7 +76,7 @@
           <textarea
             bind:this={editEl}
             bind:value={ui.editDraft}
-            use:autoGrow={() => ui.editDraft}
+            {@attach autoGrow(() => ui.editDraft)}
             rows={2}
             maxlength={2000}
             placeholder="Edit your comment…"
@@ -163,7 +163,7 @@
             <textarea
               bind:this={replyEl}
               bind:value={ui.replyDraft}
-              use:autoGrow={() => ui.replyDraft}
+              {@attach autoGrow(() => ui.replyDraft)}
               rows={2}
               maxlength={2000}
               placeholder={`Reply to ${comment.author.displayName}…`}

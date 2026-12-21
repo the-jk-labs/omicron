@@ -392,7 +392,7 @@
       {:else}
         <ul class="mt-4 flex flex-col divide-y divide-border rounded-card border border-border">
           {#each shown as instance (instance.domain)}
-            {@const b = badge(instance)}
+            {const b = $derived(badge(instance))}
             <li class="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:gap-4">
               <div
                 class="hidden size-10 shrink-0 place-items-center rounded-input border border-border bg-background-alt text-muted-foreground sm:grid"

@@ -7,7 +7,7 @@ const touch = () => new Event("touchmove", { cancelable: true });
 
 test("swallows wheel and touch scrolling over the node, but not pinch-zoom", () => {
   const node = document.createElement("div");
-  const action = noPageScroll(node);
+  const detach = noPageScroll(node);
   const w = wheel();
   node.dispatchEvent(w);
   expect(w.defaultPrevented).toBe(true);
@@ -18,7 +18,7 @@ test("swallows wheel and touch scrolling over the node, but not pinch-zoom", () 
   node.dispatchEvent(zoom);
   expect(zoom.defaultPrevented).toBe(false);
 
-  action.destroy();
+  detach();
   const after = wheel();
   node.dispatchEvent(after);
   expect(after.defaultPrevented).toBe(false);

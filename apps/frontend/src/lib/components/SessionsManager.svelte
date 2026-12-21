@@ -143,8 +143,8 @@
 
   <ul class="mt-4 divide-y divide-border">
     {#each sessions as session (session.token)}
-      {@const device = parseUserAgent(session.userAgent)}
-      {@const current = session.token === currentToken}
+      {const device = $derived(parseUserAgent(session.userAgent))}
+      {const current = $derived(session.token === currentToken)}
       <li class="flex items-center justify-between gap-3 py-3">
         <span class="flex min-w-0 items-center gap-3">
           <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted text-foreground-alt">

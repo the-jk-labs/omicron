@@ -72,7 +72,7 @@
 {:else}
   <ul class="space-y-1">
     {#each items as n (n.id)}
-      {@const href = notificationHref(n)}
+      {const href = $derived(notificationHref(n))}
       <li>
         <Button
           href={href ?? undefined}

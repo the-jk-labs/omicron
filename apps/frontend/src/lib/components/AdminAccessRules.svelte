@@ -158,7 +158,7 @@
       </div>
       <ul class="divide-y divide-border">
         {#each rules as rule (rule.id)}
-          {@const expired = Date.parse(rule.expiresAt) <= now}
+          {const expired = $derived(Date.parse(rule.expiresAt) <= now)}
           <li class="flex items-start gap-3 p-4 sm:items-center">
             <div class="mt-0.5 shrink-0 rounded-input bg-muted p-2 sm:mt-0">
               <Icon

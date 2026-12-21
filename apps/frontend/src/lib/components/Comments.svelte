@@ -265,7 +265,7 @@
           <textarea
             bind:this={draftEl}
             bind:value={draft}
-            use:autoGrow={() => draft}
+            {@attach autoGrow(() => draft)}
             rows={2}
             maxlength={2000}
             placeholder="What are your thoughts?"

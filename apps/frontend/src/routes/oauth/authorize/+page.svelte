@@ -1,6 +1,7 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 <script lang="ts">
   import { enhance } from "$app/forms";
+  import { fromAction } from "svelte/attachments";
   import PageTitle from "#lib/components/PageTitle.svelte";
   import Button from "#lib/components/ui/Button.svelte";
   import type { PageData, ActionData } from "./$types";
@@ -57,14 +58,14 @@
   <form
     method="POST"
     class="mt-6 flex justify-end gap-3"
-    use:enhance={() => {
+    {@attach fromAction(enhance, () => () => {
       deciding = true;
       return async ({ result, update }) => {
         if (result.type === "redirect") return window.location.assign(result.location);
         deciding = false;
         await update();
       };
-    }}
+    })}
   >
     <input type="hidden" name="ticket" value={data.consent.ticket} />
     <Button type="submit" name="decision" value="deny" variant="outline" disabled={deciding}>Deny</Button>

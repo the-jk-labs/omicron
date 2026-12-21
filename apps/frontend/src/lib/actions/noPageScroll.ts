@@ -15,11 +15,9 @@
 export function noPageScroll(node: HTMLElement) {
   node.addEventListener("wheel", onWheel, { passive: false });
   node.addEventListener("touchmove", onTouchMove, { passive: false });
-  return {
-    destroy() {
-      node.removeEventListener("wheel", onWheel);
-      node.removeEventListener("touchmove", onTouchMove);
-    },
+  return () => {
+    node.removeEventListener("wheel", onWheel);
+    node.removeEventListener("touchmove", onTouchMove);
   };
 }
 
