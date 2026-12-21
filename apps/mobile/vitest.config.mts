@@ -15,7 +15,12 @@ export default defineConfig({
     react(),
     babel({ presets: [reactCompiler] }),
     // Real React Native JS with only the native layer mocked; Android because the app ships Android only.
-    reactNative({ engine: "native", platform: "android" }),
+    reactNative({
+      engine: "native",
+      platform: "android",
+      // Keeps React Native loaded across files, over twice as fast. Experimental, so CI still isolates every file.
+      hotRuntime: process.env.CI ? false : { mode: "auto", freshRuntime: true },
+    }),
   ],
   resolve: {
     alias: [{ find: /^@\//, replacement: fromRoot("./src/") }],
