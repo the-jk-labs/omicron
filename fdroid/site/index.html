@@ -13,39 +13,45 @@
         :root { --fg: #f2f2f3; --muted: #a8a8b0; --bg: #0d0d0d; --card: #1b1b1e; --btn: #f2f2f3; --btn-fg: #17171a; }
       }
       body { margin: 0; background: var(--bg); color: var(--fg); font: 1rem/1.6 system-ui, sans-serif; }
-      main { max-width: 34rem; margin: 0 auto; padding: 3rem 1.25rem; }
+      main { display: grid; gap: 2rem; max-width: 60rem; margin: 0 auto; padding: 2.5rem 1.25rem; box-sizing: border-box; }
       h1 { margin: 1rem 0 0.25rem; font-size: 1.75rem; line-height: 1.2; }
-      h2 { margin: 2rem 0 0.5rem; font-size: 1.125rem; }
-      p, ol { margin: 0.5rem 0; }
-      ol { padding-left: 1.25rem; }
+      h2 { margin: 0 0 0.5rem; font-size: 1.125rem; }
+      p { margin: 0.5rem 0; }
       a { color: inherit; }
       .muted { color: var(--muted); }
       .icon { display: block; border-radius: 14px; }
       .button { display: inline-block; margin: 1rem 0; padding: 0.75rem 1.25rem; border-radius: 10px; background: var(--btn); color: var(--btn-fg); font-weight: 600; text-decoration: none; }
       .qr { display: block; width: 12rem; height: auto; padding: 0.75rem; border-radius: 10px; background: #fff; }
       code { display: block; padding: 0.75rem; border-radius: 10px; background: var(--card); font-size: 0.875rem; overflow-wrap: anywhere; }
+      @media (min-width: 48rem) {
+        main { grid-template-columns: 1fr auto; gap: 2.5rem 4rem; align-content: center; align-items: center; min-height: 100vh; }
+        h1 { font-size: 2.25rem; }
+        .qr { width: 14rem; }
+        .manual { grid-column: 1 / -1; }
+      }
     </style>
   </head>
   <body>
     <main>
-      <img class="icon" src="/icon.png" alt="" width="64" height="64" />
-      <h1>Omicron on F-Droid</h1>
-      <p class="muted">The official repository of the Omicron Android app. Add it once and F-Droid keeps the app up to date.</p>
+      <section>
+        <img class="icon" src="/icon.png" alt="" width="64" height="64" />
+        <h1>Omicron on F-Droid</h1>
+        <p class="muted">The official repository of the Omicron Android app. Add it once and F-Droid keeps the app up to date.</p>
+        <a class="button" href="fdroidrepos://fdroid.omicron.blog/repo?fingerprint=__FINGERPRINT__">Add to F-Droid</a>
+        <p class="muted">Don't use F-Droid? Download the APK from <a href="https://github.com/the-jk-labs/omicron/releases">GitHub Releases</a>.</p>
+      </section>
 
-      <a class="button" href="fdroidrepos://fdroid.omicron.blog/repo?fingerprint=__FINGERPRINT__">Add to F-Droid</a>
+      <section>
+        <h2>On a computer?</h2>
+        <p>Scan this with your phone:</p>
+        <img class="qr" src="/repo/index.png" alt="QR code that adds the Omicron repository to F-Droid" />
+      </section>
 
-      <h2>On a computer?</h2>
-      <p>Scan this with your phone:</p>
-      <img class="qr" src="/repo/index.png" alt="QR code that adds the Omicron repository to F-Droid" />
-
-      <h2>Add it by hand</h2>
-      <ol>
-        <li>In F-Droid, open Settings, then Repositories, and add a new one.</li>
-        <li>Enter this address:</li>
-      </ol>
-      <code>https://fdroid.omicron.blog/repo?fingerprint=__FINGERPRINT__</code>
-
-      <p class="muted">Don't use F-Droid? Download the APK from <a href="https://github.com/the-jk-labs/omicron/releases">GitHub Releases</a>.</p>
+      <section class="manual">
+        <h2>Add it by hand</h2>
+        <p>In F-Droid, open Settings, then Repositories, and add a new one with this address:</p>
+        <code>https://fdroid.omicron.blog/repo?fingerprint=__FINGERPRINT__</code>
+      </section>
     </main>
   </body>
 </html>
