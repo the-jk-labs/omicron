@@ -1,7 +1,8 @@
 # Releases the Android app when apps/mobile/package.json has a version with no release yet. Starts once CI has passed
 # on main, on the commit CI tested: EAS builds and signs the APK, a GitHub Release (mobile-v<version>) holds it, and
 # the F-Droid repository at fdroid.omicron.blog (GitHub Pages) is rebuilt from the latest releases.
-# Run it by hand to rebuild only the repository, after changing its description or landing page.
+# If only that last part failed, the next push retries it. Run it by hand after changing the repository's description
+# or landing page.
 name: Mobile release
 
 on:
@@ -35,6 +36,7 @@ jobs:
     outputs:
       version: ${{ steps.check.outputs.version }}
       release: ${{ steps.check.outputs.release }}
+      publish: ${{ steps.check.outputs.publish }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -50,9 +52,19 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || grep -qxF "mobile-v$version" <<< "$tags"; then
             release=false
           fi
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "release=$release" >> "$GITHUB_OUTPUT"
-          echo "mobile $version: release = $release"
+          # A released version missing from the live repository means its deployment failed: publish it, don't rebuild it.
+          publish=true
+          if [ "$GITHUB_EVENT_NAME" != workflow_dispatch ] && [ "$release" = false ] &&
+            curl -fsSL https://fdroid.omicron.blog/repo/index-v2.json |
+              jq -e --arg v "$version" 'any(.packages[].versions[]; .manifest.versionName == $v)' > /dev/null; then
+            publish=false
+          fi
+          {
+            echo "version=$version"
+            echo "release=$release"
+            echo "publish=$publish"
+          } >> "$GITHUB_OUTPUT"
+          echo "mobile $version: release = $release, publish = $publish"
 
   build:
     name: Build the APK (EAS)
@@ -140,17 +152,10 @@ jobs:
     name: F-Droid repository
     needs: [version, build]
     if: >-
-      !cancelled() && needs.version.result == 'success' &&
-      (needs.build.result == 'success' || github.event_name == 'workflow_dispatch')
+      !cancelled() && needs.version.outputs.publish == 'true' &&
+      (needs.build.result == 'success' || needs.build.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: https://fdroid.omicron.blog
     steps:
       - uses: actions/checkout@v7
         with:
@@ -184,8 +189,24 @@ jobs:
           base64 -d <<< "$FDROID_KEYSTORE_BASE64" > fdroid/keystore.p12
           fdroid/build.sh
 
-      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
           path: fdroid/public
+
+  # Its own job: right after the upload, GitHub may not list the artifact yet. It can also be re-run by itself.
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: repository
+    # Spelled out because a skipped build would skip this job too.
+    if: ${{ !cancelled() && needs.repository.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: https://fdroid.omicron.blog
+    steps:
+      - uses: actions/configure-pages@v6
       - uses: actions/deploy-pages@v5
