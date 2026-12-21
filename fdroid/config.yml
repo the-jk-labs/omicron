@@ -1,0 +1,13 @@
+---
+# fdroidserver config for https://fdroid.omicron.blog/repo, built by .github/workflows/mobile-release.yml.
+# Never change repo_url or the key: everyone who added the repo would have to add it again.
+repo_url: https://fdroid.omicron.blog/repo
+repo_name: Omicron
+repo_description: The official repository of Omicron, the federated, self-hostable blogging platform.
+repo_icon: icon.png
+archive_older: 0
+
+repo_keyalias: omicron-fdroid
+keystore: keystore.p12
+keystorepass: {env: FDROID_KEYSTORE_PASSWORD}
+keypass: {env: FDROID_KEYSTORE_PASSWORD}

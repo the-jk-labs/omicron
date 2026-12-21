@@ -85,6 +85,13 @@ CI publishes images to `ghcr.io/the-jk-labs` and Docker Hub
 To release: bump the versions in a `chore/release-X.Y.Z` PR, merge it, then
 `git tag -s vX.Y.Z && git push origin vX.Y.Z` from the merged `main`.
 
+The Android app has its own version. Bump `version` in `apps/mobile/package.json`
+and merge: once every check passes on `main`, `mobile-release.yml` builds the APK
+on EAS (profile `production-apk`), publishes a `mobile-vX.Y.Z` release and
+rebuilds the F-Droid repository (`fdroid/`, served by GitHub Pages at
+`https://fdroid.omicron.blog/repo`). Never change that address or its signing
+key: everyone who added the repository would have to add it again.
+
 ---
 
 ## API contract (STRICT)

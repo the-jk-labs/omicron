@@ -201,6 +201,10 @@ jobs:
         run: |
           version="${GITHUB_REF_NAME#v}"
           flags=(--verify-tag --generate-notes --title "Omicron $version")
+          # The previous server release, or GitHub could start the notes at a mobile-v* one.
+          previous="$(git ls-remote --tags --refs origin 'v*' | sed 's#.*refs/tags/##' | grep -v -- - |
+            sort -V | sed "/^$GITHUB_REF_NAME\$/,\$d" | tail -n 1)"
+          if [ -n "$previous" ]; then flags+=(--notes-start-tag "$previous"); fi
           if [[ "$version" == *-* ]]; then flags+=(--prerelease --latest=false)
           elif [ "$NEWEST_STABLE" != true ]; then flags+=(--latest=false); fi
           cat > notes.md <<EOF

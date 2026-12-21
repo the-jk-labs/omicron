@@ -1,0 +1,9 @@
+/repo/
+/archive/
+/public/
+/keystore.p12
+/icon.png
+/metadata/*/en-US/images/icon.png
+/tmp/
+/stats/
+/unsigned/
