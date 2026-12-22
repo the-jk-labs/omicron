@@ -3,6 +3,10 @@
 What changed for the people who use the app. Every version needs a section, written for them in at most 500
 characters: it becomes the notes of its GitHub release and "What's new" in F-Droid.
 
+## 1.1.0
+
+- The app tells you when a new version is out, and what changed in it
+
 ## 1.0.1
 
 - Security updates
