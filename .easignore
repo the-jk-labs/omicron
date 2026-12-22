@@ -4,9 +4,10 @@
 # bundle is built from on install.
 /apps/backend/
 /apps/frontend/*
-!/apps/frontend/src/
+# No trailing slash on the exceptions: EAS tests a folder's path without one, and would skip it.
+!/apps/frontend/src
 /apps/frontend/src/*
-!/apps/frontend/src/lib/
+!/apps/frontend/src/lib
 
 # Generated native projects: the build server makes its own from app.config.ts.
 /apps/mobile/android/
