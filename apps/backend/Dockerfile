@@ -21,7 +21,7 @@ RUN --mount=type=cache,id=pnpm,target=/var/cache/pnpm \
     pnpm install --store-dir /var/cache/pnpm --frozen-lockfile --prod
 
 # --- runtime: Deno with the installed dependencies --------------------------
-FROM denoland/deno:2.9.8
+FROM denoland/deno:2.9.10
 
 WORKDIR /app/packages/contract
 COPY packages/contract/package.json ./
