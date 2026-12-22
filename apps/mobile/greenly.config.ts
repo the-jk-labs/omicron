@@ -1,5 +1,5 @@
 import { defineConfig } from "greenly";
-import { runAssetCheck } from "./scripts/checks";
+import { runAssetCheck, runReleaseNotesCheck } from "./scripts/checks";
 
 export default defineConfig({
   name: "Omicron Mobile",
@@ -10,6 +10,7 @@ export default defineConfig({
     { name: "Oxlint", command: "pnpm lint" },
     { name: "Tests", command: "pnpm test" },
     { name: "Assets", command: runAssetCheck },
+    { name: "Release notes", command: runReleaseNotesCheck },
     { name: "Expo Install", command: "pnpm expo install --check", when: ["ci"] },
     { name: "Expo Doctor", command: "pnpm expo-doctor", when: ["ci"] },
   ],
