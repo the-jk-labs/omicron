@@ -1,8 +1,8 @@
 # Releases the Android app when apps/mobile/package.json has a version with no release yet. CI calls it on main once
 # every check has passed: EAS builds and signs the APK, a GitHub Release (mobile-v<version>) holds it, and the F-Droid
 # repository at fdroid.omicron.blog (GitHub Pages) is rebuilt from the latest releases.
-# Without a new version, that last part still runs when fdroid/ changed or its last deployment failed. Running this by
-# hand always rebuilds the repository.
+# Without a new version, that last part still runs when fdroid/ or the changelog changed, or when its last deployment
+# failed. Running this by hand always rebuilds the repository.
 name: Mobile release
 
 on:
@@ -48,7 +48,8 @@ jobs:
             release=false
           fi
           # Git's hashes of what the site is built from; the site carries them in source.txt.
-          source="$(git rev-parse HEAD:fdroid HEAD:apps/mobile/assets/images/icon.png | paste -sd ' ')"
+          source="$(git rev-parse HEAD:fdroid HEAD:apps/mobile/assets/images/icon.png \
+            HEAD:apps/mobile/CHANGELOG.md | paste -sd ' ')"
           # Publish unless the live site already has both this version and these files.
           site=https://fdroid.omicron.blog
           publish=true
@@ -108,6 +109,19 @@ jobs:
         working-directory: apps/mobile
         run: pnpm install --frozen-lockfile
 
+      # Before the build, so a version without notes fails in seconds.
+      - name: Read the release notes
+        working-directory: apps/mobile
+        run: |
+          node scripts/release-notes.ts "$VERSION" > "$RUNNER_TEMP/notes.md"
+          cat >> "$RUNNER_TEMP/notes.md" <<'EOF'
+
+          ---
+
+          Get it with automatic updates from the [Omicron F-Droid repository](https://fdroid.omicron.blog), or install
+          the attached APK. It runs on ARM phones and tablets, 64-bit and 32-bit.
+          EOF
+
       # --wait keeps the step open until EAS is done, and fails it if the build does.
       - name: Build
         working-directory: apps/mobile
@@ -135,16 +149,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          previous="$(gh release list --limit 100 --json tagName \
-            --jq '[.[].tagName | select(startswith("mobile-v"))][0] // empty')"
-          flags=(--latest=false --target "$GITHUB_SHA" --title "Omicron for Android $VERSION")
-          if [ -n "$previous" ]; then flags+=(--generate-notes --notes-start-tag "$previous"); fi
-          cat > notes.md <<'EOF'
-          Get it with automatic updates from the [Omicron F-Droid repository](https://fdroid.omicron.blog), or install
-          the attached APK. It runs on ARM phones and tablets, 64-bit and 32-bit.
-          EOF
-          gh release create "mobile-v$VERSION" "dist/omicron-$VERSION.apk" dist/SHA256SUMS \
-            "${flags[@]}" --notes-file notes.md
+          gh release create "mobile-v$VERSION" "dist/omicron-$VERSION.apk" dist/SHA256SUMS --latest=false \
+            --target "$GITHUB_SHA" --title "Omicron for Android $VERSION" --notes-file "$RUNNER_TEMP/notes.md"
 
   repository:
     name: F-Droid repository
@@ -172,6 +178,11 @@ jobs:
           curl -fsSL -o fdroid/repo/index-v2.json https://fdroid.omicron.blog/repo/index-v2.json ||
             rm -f fdroid/repo/index-v2.json
           ls -lh fdroid/repo
+
+      # Runs apps/mobile/scripts/release-notes.ts.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
 
       - name: Install fdroidserver
         run: pipx install fdroidserver==2.4.6
