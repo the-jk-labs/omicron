@@ -4,6 +4,11 @@
   "private": true,
   "main": "expo-router/entry",
   "scripts": {
+    "postinstall": "pnpm editor:build",
+    "prestart": "pnpm editor:build",
+    "preandroid": "pnpm editor:build",
+    "preios": "pnpm editor:build",
+    "preeas-update": "pnpm editor:build",
     "start": "expo start --clear",
     "prebuild": "expo prebuild --platform android",
     "prebuild:dev": "cross-env APP_VARIANT=development expo prebuild --platform android --clean",

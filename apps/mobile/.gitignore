@@ -46,8 +46,8 @@ npm-debug.*
 .vitest/
 coverage/
 
-# editor bundle: only the generated module is committed
-editor-web/build/index.html
+# editor bundle, built on install (`pnpm editor:build`)
+editor-web/build/
 
 # signing keys downloaded from EAS
 credentials.json

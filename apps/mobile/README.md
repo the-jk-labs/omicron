@@ -17,7 +17,7 @@ pnpm start            # Metro for an installed dev client
 pnpm fmt && pnpm check
 ```
 
-The composer's editor is a small web bundle built from `editor-web/`: run `pnpm editor:build` after changing it.
+The composer's editor is a small web bundle built from `editor-web/` and the web app's own editor. It isn't committed: `pnpm install`, `pnpm start` and `pnpm android` build it, and `pnpm editor:build` does it by hand.
 
 Builds and over-the-air updates use EAS (`eas.json`), under the project set in `app.config.ts`. A fork should point `owner` and `EAS_PROJECT_ID` at its own, or its app would fetch this project's updates.
 

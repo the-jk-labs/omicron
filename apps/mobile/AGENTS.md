@@ -17,7 +17,7 @@ pnpm install
 pnpm expo install <pkg>   # native modules: resolves the SDK-compatible version
 pnpm start                # Metro, for a dev client (never Expo Go)
 pnpm android              # build and run the dev client (APP_VARIANT=development)
-pnpm editor:build         # rebuild the composer's WebView bundle (see "Composer")
+pnpm editor:build         # build the composer's WebView bundle; runs by itself (see "Composer")
 pnpm icons                # render icons, splash and Play Store images from apps/frontend/src/lib/assets/omicron.svg
 pnpm fmt && pnpm check    # tsc (app + editor bundle), oxfmt, oxlint, vitest, asset check
 pnpm react-native-doctor  # React Doctor; keep it at 100
@@ -92,9 +92,10 @@ tests/              mirrors src/ (vitest + vitest-native: real react-native JS, 
 
 The editor is the web's own Tiptap setup (`apps/frontend/src/lib/editor/extensions.ts`) running in a TenTap
 WebView, so posts written here have exactly the web's HTML and JSON. `src/lib/editor/omicron-bridge.ts` is shared by
-the app and the bundle (keep it free of native imports); native-only helpers go in `editor-commands.ts`. After
-changing the bridge, the web extensions, or upgrading `@10play/tentap-editor` or Tiptap, run `pnpm editor:build`
-and commit `editor-web/build/editorHtml.js`.
+the app and the bundle (keep it free of native imports); native-only helpers go in `editor-commands.ts`. The
+bundle (`editor-web/build/`) isn't committed: `pnpm install`, `start`, `android`, `ios` and `eas-update` build it
+first. Run `pnpm editor:build` after changing the bridge or the web extensions while Metro is running. EAS uploads only
+`src/lib` of `apps/frontend` (`.easignore`), so the bundle can't import anything else from the web app.
 
 Booting that page is slow, so for signed-in people on Android a composer waits hidden behind the app
 (`src/lib/editor/composer-preload.ts`, `router.prefetch`). A `/compose` screen can therefore be mounted before anyone

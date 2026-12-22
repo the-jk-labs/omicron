@@ -1,8 +1,12 @@
 # What EAS leaves out of a mobile build's upload. It replaces every .gitignore for EAS, so keep their rules here too.
 
-# Not part of the app: mobile only needs itself and packages/contract.
+# Not part of the app: mobile only needs itself, packages/contract and the web's src/lib, whose editor the composer's
+# bundle is built from on install.
 /apps/backend/
-/apps/frontend/
+/apps/frontend/*
+!/apps/frontend/src/
+/apps/frontend/src/*
+!/apps/frontend/src/lib/
 
 # Generated native projects: the build server makes its own from app.config.ts.
 /apps/mobile/android/
@@ -27,7 +31,7 @@ dist/
 web-build/
 expo-env.d.ts
 *.orig.*
-/apps/mobile/editor-web/build/index.html
+/apps/mobile/editor-web/build/
 
 # Secrets: Expo stores the signing keys itself
 .env

@@ -1,2 +1,2 @@
-// The composer WebView bundle, built by `pnpm editor:build` from editor-web/.
+// The composer WebView bundle, built from editor-web/ on install (`pnpm editor:build`).
 export { editorHtml } from "../../../editor-web/build/editorHtml";
