@@ -149,9 +149,7 @@
                     <span class="block truncate text-sm font-medium text-foreground">
                       {actor.displayName}
                     </span>
-                    <span class="block truncate text-xs text-muted-foreground">
-                      @{actor.username}
-                    </span>
+                    <span class="block truncate text-xs text-muted-foreground">@{actor.username}</span>
                   </span>
                 </a>
                 {#if canRemove}

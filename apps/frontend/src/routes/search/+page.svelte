@@ -104,8 +104,8 @@
     <Icon name="search" size={32} class="mx-auto text-muted-foreground" />
     <p class="mt-3 text-sm text-muted-foreground">Search articles and people across the fediverse.</p>
     <p class="mt-1 text-xs text-muted-foreground">
-      Tip: press <kbd class="rounded-5px border border-border bg-muted px-1 py-0.5">/</kbd> to search anywhere, filter by
-      tag or author on the results page.
+      Tip: press <kbd class="rounded-5px border border-border bg-muted px-1 py-0.5">/</kbd> to search anywhere, filter
+      by tag or author on the results page.
     </p>
   </div>
 {:else}
@@ -120,7 +120,7 @@
           by tag <span class="font-medium text-foreground">#{(data as { tag?: string }).tag}</span>
         {/if}
         {#if (data as { tag?: string }).tag && (data as { author?: string }).author}
-          <span class="opacity-60"> · </span>
+          <span class="opacity-60">·</span>
         {/if}
         {#if (data as { author?: string }).author}
           by author <span class="font-medium text-foreground">{(data as { author?: string }).author}</span>
@@ -259,12 +259,10 @@
         {#if posts.length === 0}
           <p class="py-10 text-center text-muted-foreground">
             No articles match “{data.query}”{#if (data as { tag?: string }).tag}
-              {" "}with tag
-              <span class="font-medium">
-                #{(data as { tag?: string }).tag}
-              </span>{/if}{#if (data as { author?: string }).author}
-              {" "}by
-              <span class="font-medium">{(data as { author?: string }).author}</span>{/if}.
+              {" "}with tag <span class="font-medium">#{(data as { tag?: string }).tag}</span>
+            {/if}{#if (data as { author?: string }).author}
+              {" "}by <span class="font-medium">{(data as { author?: string }).author}</span>
+            {/if}.
             {#if (data as { tag?: string }).tag || (data as { author?: string }).author}
               <button
                 type="button"
@@ -302,9 +300,7 @@
                     <Icon name="tag" size={20} />
                   </span>
                   <span class="min-w-0">
-                    <span class="block truncate text-sm font-semibold text-foreground">
-                      #{tag.name}
-                    </span>
+                    <span class="block truncate text-sm font-semibold text-foreground">#{tag.name}</span>
                     <span class="block truncate text-xs text-muted-foreground">
                       {tag.postCount}
                       {tag.postCount === 1 ? "article" : "articles"}
@@ -333,9 +329,7 @@
                     <span class="block truncate text-sm font-semibold text-foreground">
                       {person.displayName}
                     </span>
-                    <span class="block truncate text-xs text-muted-foreground">
-                      @{person.username}
-                    </span>
+                    <span class="block truncate text-xs text-muted-foreground">@{person.username}</span>
                   </span>
                 </a>
               </li>

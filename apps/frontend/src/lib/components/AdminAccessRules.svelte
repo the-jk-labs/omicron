@@ -76,9 +76,11 @@
     <div>
       <div class="flex items-center gap-2">
         <h3 id="ip-rules-heading" class="text-base font-semibold text-foreground">IP access rules</h3>
-        {#if loaded}<span class="rounded-button bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
+        {#if loaded}
+          <span class="rounded-button bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
             {activeCount} active
-          </span>{/if}
+          </span>
+        {/if}
       </div>
       <p class="mt-1 text-sm text-muted-foreground">
         Temporary allow and block rules, separate from the challenge switch.
@@ -87,9 +89,9 @@
     <div class="flex shrink-0 items-center gap-2">
       <Dialog.Root>
         <Dialog.Trigger disabled={!loaded || busy}>
-          {#snippet child({ props })}<Button {...props} variant="outline">
-              <Icon name="search" size={15} /> Test rules
-            </Button>{/snippet}
+          {#snippet child({ props })}
+            <Button {...props} variant="outline"><Icon name="search" size={15} /> Test rules</Button>
+          {/snippet}
         </Dialog.Trigger>
         <Dialog.Portal>
           <Dialog.Overlay
@@ -121,13 +123,15 @@
     </div>
   </div>
 
-  {#if !managed}<p class="rounded-input bg-muted p-3 text-sm text-muted-foreground">
+  {#if !managed}
+    <p class="rounded-input bg-muted p-3 text-sm text-muted-foreground">
       Read-only in this environment. A managed Caddy deployment is required to change IP rules.
-    </p>{/if}
+    </p>
+  {/if}
   {#if error}<p role="alert" class="text-sm text-destructive">{error}</p>{/if}
-  {#if notice}<p role="status" class="flex items-center gap-2 text-sm text-foreground">
-      <Icon name="check" size={15} />{notice}
-    </p>{/if}
+  {#if notice}
+    <p role="status" class="flex items-center gap-2 text-sm text-foreground"><Icon name="check" size={15} />{notice}</p>
+  {/if}
 
   <div class="overflow-hidden rounded-card border border-border">
     {#if loading}
@@ -224,9 +228,11 @@
   </div>
   <Collapsible.Root bind:open={safeguardsOpen}>
     <Collapsible.Trigger>
-      {#snippet child({ props })}<Button {...props} variant="ghost" size="sm">
+      {#snippet child({ props })}
+        <Button {...props} variant="ghost" size="sm">
           Scope & safeguards <Icon name="chevronDown" size={14} class={safeguardsOpen ? "rotate-180" : ""} />
-        </Button>{/snippet}
+        </Button>
+      {/snippet}
     </Collapsible.Trigger>
     <Collapsible.Content class="mt-2 overflow-hidden">
       <div class="space-y-2 rounded-input bg-muted p-4 text-sm leading-relaxed text-muted-foreground">

@@ -143,7 +143,9 @@
     "flex items-start gap-3 rounded-card border border-border bg-background p-4 text-left shadow-btn transition-colors data-[state=checked]:border-foreground hover:border-foreground/60 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-foreground";
 </script>
 
-<svelte:head><title>Set up your instance</title></svelte:head>
+<svelte:head>
+  <title>Set up your instance</title>
+</svelte:head>
 
 <div class="mb-8 text-center">
   <div class="mb-4 flex justify-center"><InstanceLogo class="h-12 w-auto" /></div>

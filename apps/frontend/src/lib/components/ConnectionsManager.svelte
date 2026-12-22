@@ -129,9 +129,7 @@
                   <span class="block truncate text-sm font-medium text-foreground">
                     {actor.displayName}
                   </span>
-                  <span class="block truncate text-xs text-muted-foreground">
-                    @{actor.username}
-                  </span>
+                  <span class="block truncate text-xs text-muted-foreground">@{actor.username}</span>
                 </span>
               </a>
               <Button variant="outline" size="sm" disabled={p.busy === actor.id} onclick={() => applyAction(p, actor)}>

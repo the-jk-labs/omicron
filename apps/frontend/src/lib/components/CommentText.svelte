@@ -8,10 +8,13 @@
 
 <!-- Segments touch with no whitespace between them: pre-wrap would show it. -->
 <p class="mt-1 text-sm wrap-break-word whitespace-pre-wrap text-foreground-alt">
-  {#each splitMentions(content) as segment (segment.start)}{#if segment.mention}<a
-        href={`/@${segment.mention}`}
-        class="font-medium text-foreground hover:underline"
-      >
+  {#each splitMentions(content) as segment (segment.start)}
+    {#if segment.mention}
+      <a href={`/@${segment.mention}`} class="font-medium text-foreground hover:underline">
         {segment.text}
-      </a>{:else}{segment.text}{/if}{/each}
+      </a>
+    {:else}
+      {segment.text}
+    {/if}
+  {/each}
 </p>

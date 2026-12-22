@@ -1010,14 +1010,15 @@
         {#if transferReview?.referenceProblems.length}
           Some references have missing or ambiguous targets. The content has not been inserted. Cancel and include the
           referenced descriptions or headers, resolve duplicate IDs, or paste as plain text.
-        {:else}Rich editing will simplify this content and may remove structure or accessibility information. Cancel to
-          keep the article unchanged, or {reviewKind === "drop" ? "insert" : "paste"} the simplified content and review its
-          descriptions, languages, and relationships.{/if}
+        {:else}
+          Rich editing will simplify this content and may remove structure or accessibility information. Cancel to keep
+          the article unchanged, or {reviewKind === "drop" ? "insert" : "paste"} the simplified content and review its
+          descriptions, languages, and relationships.
+        {/if}
       </Dialog.Description>
       <p class="mt-3 text-sm break-words text-muted-foreground">
-        Affected information: {[...(transferReview?.referenceProblems ?? []), ...(transferReview?.losses ?? [])]
-          .slice(0, 8)
-          .join(", ")}.
+        Affected information:
+        {[...(transferReview?.referenceProblems ?? []), ...(transferReview?.losses ?? [])].slice(0, 8).join(", ")}.
       </p>
       <div class="mt-5 flex flex-wrap justify-end gap-2">
         <Dialog.Close
@@ -1219,11 +1220,9 @@
               }}
               class="peer inline-flex size-[25px] items-center justify-center rounded-md border border-muted bg-foreground transition-all duration-150 ease-in-out active:scale-[0.98] data-[state=unchecked]:border-border-input data-[state=unchecked]:bg-background data-[state=unchecked]:hover:border-dark-40"
             >
-              {#snippet children({ checked })}{#if checked}<Icon
-                    name="check"
-                    size={15}
-                    class="text-background"
-                  />{/if}{/snippet}
+              {#snippet children({ checked })}
+                {#if checked}<Icon name="check" size={15} class="text-background" />{/if}
+              {/snippet}
             </Checkbox.Root>
             <Label.Root
               for={`table-header-${axis}`}

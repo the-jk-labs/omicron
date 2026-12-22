@@ -228,8 +228,8 @@
     <h1 class="text-2xl font-bold tracking-tight text-foreground">Check your inbox</h1>
     <p class="mt-2 max-w-xs text-sm leading-relaxed text-muted-foreground">
       Your account is created. Click the confirmation link we sent to
-      <span class="font-medium text-foreground">{registeredEmail}</span> to activate it, then sign in. The link expires in
-      24 hours.
+      <span class="font-medium text-foreground">{registeredEmail}</span> to activate it, then sign in. The link expires
+      in 24 hours.
     </p>
     {#if resent}
       <p class="mt-3 text-xs text-muted-foreground" aria-live="polite">A fresh link is on its way.</p>
@@ -330,8 +330,11 @@
         {/if}
       {:else}
         <p id="email-hint" class="text-xs text-muted-foreground">
-          {#if verificationRequired}We’ll send a confirmation link to this address.{:else}We’ll send a verification link
-            to this address.{/if}
+          {#if verificationRequired}
+            We’ll send a confirmation link to this address.
+          {:else}
+            We’ll send a verification link to this address.
+          {/if}
         </p>
       {/if}
     </div>
@@ -444,10 +447,9 @@
         {/snippet}
       </Checkbox.Root>
       <span class="text-sm leading-snug text-foreground">
-        I agree to the <a href="/privacy" class="underline underline-offset-4 hover:text-muted-foreground">
-          Privacy Policy
-        </a>
-        and <a href="/contact" class="underline underline-offset-4 hover:text-muted-foreground">Terms</a>.
+        I agree to the
+        <a href="/privacy" class="underline underline-offset-4 hover:text-muted-foreground">Privacy Policy</a> and
+        <a href="/contact" class="underline underline-offset-4 hover:text-muted-foreground">Terms</a>.
       </span>
     </label>
     {#if termsError}<p id="terms-error" class={errClass} aria-live="polite">{termsError}</p>{/if}

@@ -15,7 +15,9 @@
 </script>
 
 <PageTitle text="Authorize application" />
-<svelte:head><meta name="robots" content="noindex, nofollow" /></svelte:head>
+<svelte:head>
+  <meta name="robots" content="noindex, nofollow" />
+</svelte:head>
 
 <section class="w-full rounded-card border border-border bg-background p-6 shadow-card sm:p-8">
   <h1 class="text-2xl font-bold tracking-tight text-foreground">

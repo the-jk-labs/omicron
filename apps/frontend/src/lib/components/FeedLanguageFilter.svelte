@@ -30,9 +30,9 @@
 
 {#if !(compact && dismissed)}
   <div
-    class={compact
-      ? "relative mb-6 rounded-card border border-border bg-background p-4"
-      : "mt-6 border-t border-border pt-6"}
+    class={
+      compact ? "relative mb-6 rounded-card border border-border bg-background p-4" : "mt-6 border-t border-border pt-6"
+    }
   >
     {#if compact}
       <ButtonPrimitive.Root

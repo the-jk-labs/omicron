@@ -158,9 +158,7 @@
         />
       {/if}
       {#if isSelf}
-        <Button href="/settings" variant="outline" size="sm">
-          <Icon name="edit" size={15} /> Edit profile
-        </Button>
+        <Button href="/settings" variant="outline" size="sm"><Icon name="edit" size={15} /> Edit profile</Button>
       {:else if data.user}
         {#if !frozen}
           <FollowButton
@@ -204,9 +202,11 @@
         </a>
       {/if}
     </div>
-    {#if profile.user.bio}<p class="mt-2 max-w-prose whitespace-pre-line text-foreground-alt">
+    {#if profile.user.bio}
+      <p class="mt-2 max-w-prose whitespace-pre-line text-foreground-alt">
         {profile.user.bio}
-      </p>{/if}
+      </p>
+    {/if}
     {#if profileLinks.length}
       <!-- Compact icon-only links; the About tab carries the labelled detail. -->
       <div class="mt-3 flex flex-wrap items-center gap-0.5">
@@ -234,9 +234,7 @@
           <Icon name="users" size={15} />
           <strong class="text-foreground">{profile.counts.followers}</strong> followers
         </span>
-        <span>
-          <strong class="text-foreground">{profile.counts.following}</strong> following
-        </span>
+        <span><strong class="text-foreground">{profile.counts.following}</strong> following</span>
       {:else if locked}
         <!-- Private profile: counts show, but the member lists stay hidden. -->
         <span class="flex items-center gap-1">
@@ -412,9 +410,7 @@
       {#if !data.remote}
         {#if data.profile.user.publicEmail}
           <div class="flex items-center justify-between gap-3 px-4 py-3">
-            <dt class="flex items-center gap-2 text-sm text-muted-foreground">
-              <Icon name="mail" size={15} /> Email
-            </dt>
+            <dt class="flex items-center gap-2 text-sm text-muted-foreground"><Icon name="mail" size={15} /> Email</dt>
             <dd class="min-w-0">
               <a
                 href={`mailto:${data.profile.user.publicEmail}`}
@@ -435,9 +431,7 @@
 
         {#if isAdmin || isModerator}
           <div class="flex items-center justify-between gap-3 px-4 py-3">
-            <dt class="flex items-center gap-2 text-sm text-muted-foreground">
-              <Icon name="admin" size={15} /> Role
-            </dt>
+            <dt class="flex items-center gap-2 text-sm text-muted-foreground"><Icon name="admin" size={15} /> Role</dt>
             <dd>
               <span
                 class="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-foreground"
@@ -450,9 +444,7 @@
         {/if}
       {:else}
         <div class="flex items-center justify-between gap-3 px-4 py-3">
-          <dt class="flex items-center gap-2 text-sm text-muted-foreground">
-            <Icon name="globe" size={15} /> Profile
-          </dt>
+          <dt class="flex items-center gap-2 text-sm text-muted-foreground"><Icon name="globe" size={15} /> Profile</dt>
           <dd class="min-w-0">
             <a
               href={data.profile.user.apId}

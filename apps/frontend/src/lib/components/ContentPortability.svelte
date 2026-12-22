@@ -139,7 +139,8 @@
     {#if preview}
       <div class="mt-5 space-y-4">
         <p class="text-sm font-medium text-foreground">
-          {preview.format} export: {newCount} new posts, {preview.items.length - newCount} duplicates, {preview.imageCount}
+          {preview.format} export: {newCount} new posts, {preview.items.length - newCount} duplicates,
+          {preview.imageCount}
           bundled images.
         </p>
         {#each preview.warnings as warning (warning)}
@@ -167,9 +168,11 @@
             disabled={busy}
             class="peer inline-flex size-[25px] items-center justify-center rounded-md border border-muted bg-foreground transition-all duration-150 ease-in-out active:scale-[0.98] data-[state=unchecked]:border-border-input data-[state=unchecked]:bg-background data-[state=unchecked]:hover:border-dark-40"
           >
-            {#snippet children({ checked })}<div class="inline-flex items-center justify-center text-background">
+            {#snippet children({ checked })}
+              <div class="inline-flex items-center justify-center text-background">
                 {#if checked}<Icon name="check" size={15} />{/if}
-              </div>{/snippet}
+              </div>
+            {/snippet}
           </Checkbox.Root>
           <Label.Root
             id="preserve-published-label"
@@ -179,10 +182,12 @@
             Keep previously public posts published
           </Label.Root>
         </div>
-        {#if preservePublished}<p class="text-sm text-muted-foreground">
+        {#if preservePublished}
+          <p class="text-sm text-muted-foreground">
             Previously public posts will go live immediately and may be delivered to followers. Review the preview
             before continuing.
-          </p>{/if}
+          </p>
+        {/if}
         <Button variant="solid" disabled={busy || newCount === 0} onclick={restore}>Import {newCount} posts</Button>
       </div>
     {/if}
@@ -190,12 +195,14 @@
     {#if result}
       <div class="mt-4 text-sm text-foreground" role="status">
         <p>{result.imported} imported, {result.skipped} skipped, {result.failed.length} failed.</p>
-        {#each result.failed as failure, index (index)}<p class="mt-2 text-destructive">
-            {failure.title}: {failure.error}
-          </p>{/each}
-        {#if result.failed.length}<p class="mt-2 text-muted-foreground">
+        {#each result.failed as failure, index (index)}
+          <p class="mt-2 text-destructive">{failure.title}: {failure.error}</p>
+        {/each}
+        {#if result.failed.length}
+          <p class="mt-2 text-muted-foreground">
             Preview and retry the same file. Posts already imported will be skipped.
-          </p>{/if}
+          </p>
+        {/if}
         <a href="/posts/manage" class="mt-2 inline-block underline underline-offset-4">Manage your posts</a>
       </div>
     {/if}

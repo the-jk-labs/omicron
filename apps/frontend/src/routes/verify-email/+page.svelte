@@ -105,8 +105,8 @@
     </div>
     <h1 class="text-2xl font-bold tracking-tight text-foreground">Check your inbox</h1>
     <p class="mt-2 max-w-xs text-sm leading-relaxed text-muted-foreground">
-      If <span class="font-medium text-foreground">{email}</span> needs verifying, a fresh link is on its way. It expires
-      in 24 hours.
+      If <span class="font-medium text-foreground">{email}</span> needs verifying, a fresh link is on its way. It
+      expires in 24 hours.
     </p>
     <Button href="/login" variant="outline" class="mt-6 h-11 w-full">Back to sign in</Button>
   </div>

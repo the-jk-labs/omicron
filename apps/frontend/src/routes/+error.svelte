@@ -37,9 +37,7 @@
     />
   {/if}
 
-  <p class="text-sm font-semibold tracking-widest text-muted-foreground">
-    ERROR {status}
-  </p>
+  <p class="text-sm font-semibold tracking-widest text-muted-foreground">ERROR {status}</p>
   <h1 class="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
     {heading}
   </h1>
@@ -48,11 +46,7 @@
   </p>
 
   <div class="mt-8 flex flex-wrap items-center justify-center gap-2">
-    <Button href="/" variant="solid">
-      <Icon name="home" size={16} /> Back home
-    </Button>
-    <Button href="/search" variant="outline">
-      <Icon name="search" size={16} /> Search
-    </Button>
+    <Button href="/" variant="solid"><Icon name="home" size={16} /> Back home</Button>
+    <Button href="/search" variant="outline"><Icon name="search" size={16} /> Search</Button>
   </div>
 </section>

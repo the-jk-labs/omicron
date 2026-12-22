@@ -156,9 +156,7 @@
     <Icon name="settings" size={18} /> Settings
   </DropdownMenu.Item>
   <DropdownMenu.Separator class="-mx-1 my-1 h-px bg-muted" />
-  <DropdownMenu.Item onSelect={logout} class={itemClass}>
-    <Icon name="logout" size={18} /> Sign out
-  </DropdownMenu.Item>
+  <DropdownMenu.Item onSelect={logout} class={itemClass}><Icon name="logout" size={18} /> Sign out</DropdownMenu.Item>
 {/snippet}
 
 {#snippet compactMenu(user: User | null)}

@@ -1017,10 +1017,7 @@
     {#if loading}
       <span>Loading accounts…</span>
     {:else if isFiltering}
-      <span>
-        {filteredTotal} of {total}
-        {total === 1 ? "account" : "accounts"} · showing {users.length}
-      </span>
+      <span>{filteredTotal} of {total} {total === 1 ? "account" : "accounts"} · showing {users.length}</span>
     {:else}
       <span>
         {total}
@@ -1320,9 +1317,11 @@
                     {#each d.reports as r (r.id)}
                       <li class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
                         <span
-                          class={r.status === "open"
-                            ? "rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-medium text-destructive"
-                            : "rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground"}
+                          class={
+                            r.status === "open"
+                              ? "rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-medium text-destructive"
+                              : "rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground"
+                          }
                         >
                           {r.status}
                         </span>
@@ -1330,9 +1329,8 @@
                           {r.subjectType === "post" ? `Post “${r.postTitle ?? "untitled"}”` : "Account"}
                         </span>
                         <span class="text-muted-foreground">
-                          - {r.reason || "No reason given"} · by {r.reporter
-                            ? `@${r.reporter.username}`
-                            : "a deleted account"} ·
+                          - {r.reason || "No reason given"} · by
+                          {r.reporter ? `@${r.reporter.username}` : "a deleted account"} ·
                           <Time iso={r.createdAt} kind="date" />
                         </span>
                         {#if r.status === "open"}
@@ -1372,8 +1370,8 @@
         <span>Loading recently deleted…</span>
       {:else if deletedQuery.trim()}
         <span>
-          {deletedFilteredTotal} of {deletedTotal}
-          {deletedTotal === 1 ? "account" : "accounts"} · showing {deleted.length}
+          {deletedFilteredTotal} of {deletedTotal} {deletedTotal === 1 ? "account" : "accounts"} · showing
+          {deleted.length}
         </span>
       {:else}
         <span>
@@ -1428,15 +1426,12 @@
                   </span>
                 </div>
                 <p class="truncate text-xs text-muted-foreground">
-                  @{d.username} · {d.email} · {d.postCount}
-                  {d.postCount === 1 ? "post" : "posts"} kept
+                  @{d.username} · {d.email} · {d.postCount} {d.postCount === 1 ? "post" : "posts"} kept
                 </p>
                 <p class="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
                   <Icon name="clock" size={12} />
-                  Deleted <Time iso={d.deletedAt} kind="date" />{d.deletedBy ? ` by @${d.deletedBy}` : ""} · erased <Time
-                    iso={d.expiresAt}
-                    kind="date"
-                  /> ({daysLeft(d.expiresAt)}
+                  Deleted <Time iso={d.deletedAt} kind="date" />{d.deletedBy ? ` by @${d.deletedBy}` : ""} · erased
+                  <Time iso={d.expiresAt} kind="date" /> ({daysLeft(d.expiresAt)}
                   {daysLeft(d.expiresAt) === 1 ? "day" : "days"} left)
                 </p>
               </div>
@@ -1674,7 +1669,12 @@
         </div>
         <div class="flex flex-col gap-1.5">
           <Label.Root for="edit-bio" class={labelClass}>Bio</Label.Root>
-          <textarea id="edit-bio" bind:value={editBio} rows={3} maxlength={500} class={`${field} resize-none`}
+          <textarea
+            id="edit-bio"
+            bind:value={editBio}
+            rows={3}
+            maxlength={500}
+            class={`${field} resize-none`}
           ></textarea>
           <p class="self-end text-xs text-muted-foreground">{editBio.length}/500</p>
         </div>

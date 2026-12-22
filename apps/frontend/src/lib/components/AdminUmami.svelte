@@ -54,12 +54,8 @@
 
 <form onsubmit={save} class="flex flex-col gap-4">
   <p class="max-w-prose text-sm text-muted-foreground">
-    Add your website in <a
-      href="https://cloud.umami.is"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="text-foreground underline"
-    >
+    Add your website in
+    <a href="https://cloud.umami.is" target="_blank" rel="noopener noreferrer" class="text-foreground underline">
       Umami Cloud
     </a>, then paste its website ID or tracking code below. Only the ID is saved; pasted code is never executed. Both
     the script and pageviews use this instance's domain, following
@@ -75,8 +71,8 @@
   <p class="max-w-prose text-sm text-muted-foreground">
     Optional and off by default. Public reading pages only; no account IDs, custom events, query strings or fragments.
     DNT and GPC are honoured. When enabled, visitor IP addresses and browser information are forwarded to Umami Cloud.
-    Update your <a href="/privacy" class="text-foreground underline">privacy policy</a> and obtain any consent required in
-    your jurisdiction before enabling. This is separate from writers' built-in view counts.
+    Update your <a href="/privacy" class="text-foreground underline">privacy policy</a> and obtain any consent required
+    in your jurisdiction before enabling. This is separate from writers' built-in view counts.
   </p>
   {#if loading}
     <p class="text-sm text-muted-foreground">Loading…</p>

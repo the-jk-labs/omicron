@@ -163,7 +163,8 @@
           <span class="min-w-0">
             <span class="block truncate text-sm font-medium text-foreground">{token.label}</span>
             <span class="block truncate text-xs text-muted-foreground">
-              {#if token.lastUsedAt}Last used <Time iso={token.lastUsedAt} kind="date" />{:else}Never used{/if} · Created
+              {#if token.lastUsedAt}Last used <Time iso={token.lastUsedAt} kind="date" />{:else}Never used{/if} ·
+              Created
               <Time iso={token.createdAt} kind="date" />
             </span>
           </span>

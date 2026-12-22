@@ -493,7 +493,8 @@
                 rows={3}
                 maxlength={500}
                 placeholder="Tell people about yourself"
-                class={`${field} w-full resize-none pr-11`}></textarea>
+                class={`${field} w-full resize-none pr-11`}
+              ></textarea>
               <EmojiTrigger onPick={insertBioEmoji} align="end" class={`${emojiOverlayBtn} right-1.5 bottom-2`} />
             </div>
             <p class="self-end text-xs text-muted-foreground">{bio.length}/500</p>
@@ -684,9 +685,7 @@
       <!-- Sign-in details -->
       <section class="rounded-card border border-border bg-background p-6">
         <h2 class="text-lg font-semibold tracking-tight text-foreground">Sign-in details</h2>
-        <p class="mt-1 text-sm text-muted-foreground">
-          Member since <Time iso={data.user.createdAt} kind="date" />.
-        </p>
+        <p class="mt-1 text-sm text-muted-foreground">Member since <Time iso={data.user.createdAt} kind="date" />.</p>
 
         <!-- One row per detail: what it is and its value on the left, the action on the right. -->
         <dl class="mt-4 divide-y divide-border text-sm">
@@ -745,9 +744,7 @@
         </dl>
 
         <div class="mt-2 flex justify-end border-t border-border pt-4">
-          <Button variant="outline" size="sm" onclick={logout}>
-            <Icon name="logout" size={15} /> Sign out
-          </Button>
+          <Button variant="outline" size="sm" onclick={logout}><Icon name="logout" size={15} /> Sign out</Button>
         </div>
       </section>
 
@@ -923,8 +920,8 @@
     >
       <Dialog.Title class="text-lg font-semibold tracking-tight text-foreground">Delete account</Dialog.Title>
       <Dialog.Description class="mt-1 text-sm text-muted-foreground">
-        This permanently deletes <strong class="text-foreground">@{data.user.username}</strong> and everything in it. Enter
-        your password to confirm.
+        This permanently deletes <strong class="text-foreground">@{data.user.username}</strong> and everything in it.
+        Enter your password to confirm.
       </Dialog.Description>
 
       <form onsubmit={(e) => (e.preventDefault(), deleteAccount())}>

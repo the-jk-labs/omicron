@@ -10,10 +10,6 @@ allowBuilds:
   unrs-resolver: true
 trustPolicyExclude:
   - semver@6.3.1
-  - expo
-  - expo-*
-  - babel-preset-expo
-  - "@expo/*"
 minimumReleaseAgeExclude:
   - expo-better-auth-passkey@1.7.0
   - tailwindcss@4.3.5

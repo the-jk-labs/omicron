@@ -265,7 +265,14 @@
     {/if}
 
     <dl class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-      {#each [{ label: "Tracked instances", value: totals.tracked }, { label: "Auto-caching", value: totals.caching }, { label: "Cached accounts", value: totals.accounts }, { label: "Cached posts", value: totals.posts }] as stat (stat.label)}
+      {#each
+        [
+          { label: "Tracked instances", value: totals.tracked },
+          { label: "Auto-caching", value: totals.caching },
+          { label: "Cached accounts", value: totals.accounts },
+          { label: "Cached posts", value: totals.posts },
+        ] as stat (stat.label)
+      }
         <div class="rounded-card border border-border bg-background-alt p-4">
           <dt class="text-xs font-medium text-muted-foreground">{stat.label}</dt>
           <dd class="mt-1 text-2xl font-semibold tracking-tight text-foreground tabular-nums">

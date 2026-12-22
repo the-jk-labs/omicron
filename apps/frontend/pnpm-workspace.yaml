@@ -1,12 +1,11 @@
 saveExact: true
 engineStrict: true
-minimumReleaseAge: 0
+minimumReleaseAge: 60
 minimumReleaseAgeExcludePrune: true
-trustPolicy: "off"
+trustPolicy: "no-downgrade"
 trustPolicyExcludePrune: true
-skills:
-  dirs:
-    - .agents/skills
+trustPolicyExclude:
+  - chokidar@4.0.3
 overrides:
   cookie@<0.7.0: "^0.7.0"
   devalue@<5.9.3: "^5.9.3"

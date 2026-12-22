@@ -80,7 +80,8 @@
             rows={2}
             maxlength={2000}
             placeholder="Edit your comment…"
-            class={`${field} pr-11`}></textarea>
+            class={`${field} pr-11`}
+          ></textarea>
           <EmojiTrigger onPick={insertEditEmoji} align="end" class={`${emojiOverlayBtn} right-1.5 bottom-2`} />
           <MentionPicker
             textarea={editEl}
@@ -167,7 +168,8 @@
               rows={2}
               maxlength={2000}
               placeholder={`Reply to ${comment.author.displayName}…`}
-              class={`${field} pr-11`}></textarea>
+              class={`${field} pr-11`}
+            ></textarea>
             <EmojiTrigger onPick={insertReplyEmoji} align="end" class={`${emojiOverlayBtn} right-1.5 bottom-2`} />
             <MentionPicker
               textarea={replyEl}

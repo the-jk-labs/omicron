@@ -107,9 +107,9 @@
 
 <Dialog.Root {open} onOpenChange={setOpen}>
   <Dialog.Trigger {disabled}>
-    {#snippet child({ props })}<Button {...props} variant="solid">
-        <Icon name="plus" size={16} /> Add rule
-      </Button>{/snippet}
+    {#snippet child({ props })}
+      <Button {...props} variant="solid"><Icon name="plus" size={16} /> Add rule</Button>
+    {/snippet}
   </Dialog.Trigger>
   <Dialog.Portal>
     <Dialog.Overlay
@@ -190,13 +190,12 @@
 
       <Collapsible.Root bind:open={previewOpen} class="mt-5">
         <Collapsible.Trigger disabled={saving}>
-          {#snippet child({ props })}<Button {...props} variant="ghost" size="sm">
-              <Icon name="search" size={15} /> Preview this rule <Icon
-                name="chevronDown"
-                size={15}
-                class={previewOpen ? "rotate-180" : ""}
-              />
-            </Button>{/snippet}
+          {#snippet child({ props })}
+            <Button {...props} variant="ghost" size="sm">
+              <Icon name="search" size={15} /> Preview this rule
+              <Icon name="chevronDown" size={15} class={previewOpen ? "rotate-180" : ""} />
+            </Button>
+          {/snippet}
         </Collapsible.Trigger>
         <Collapsible.Content class="mt-3 overflow-hidden">
           <AccessRulePreview draft={{ network: network.trim(), action }} disabled={saving} bind:testing />

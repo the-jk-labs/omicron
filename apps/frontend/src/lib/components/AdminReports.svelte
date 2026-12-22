@@ -136,9 +136,7 @@
           </span>
         {/if}
       </Tabs.Trigger>
-      <Tabs.Trigger value="resolved" class={triggerClass}>
-        <Icon name="check" size={15} /> Resolved
-      </Tabs.Trigger>
+      <Tabs.Trigger value="resolved" class={triggerClass}><Icon name="check" size={15} /> Resolved</Tabs.Trigger>
     </Tabs.List>
   </Tabs.Root>
 
@@ -184,9 +182,7 @@
 
           {#if r.status === "resolved"}
             {#if r.resolution}
-              <p class="mt-2 text-xs text-muted-foreground">
-                <Icon name="check" size={12} /> Resolved: {r.resolution}
-              </p>
+              <p class="mt-2 text-xs text-muted-foreground"><Icon name="check" size={12} /> Resolved: {r.resolution}</p>
             {/if}
           {:else}
             <div class="mt-3 flex flex-wrap gap-2">

@@ -88,8 +88,8 @@
                 {r.user.email} → <span class="font-medium text-foreground">{r.newEmail}</span>
               </p>
               <p class="text-xs text-muted-foreground">
-                Asked by {r.requestedBy ? `@${r.requestedBy.username}` : "a former moderator"}
-                · <Time iso={r.createdAt} />
+                Asked by {r.requestedBy ? `@${r.requestedBy.username}` : "a former moderator"} ·
+                <Time iso={r.createdAt} />
               </p>
             </div>
             <div class="flex shrink-0 gap-2">

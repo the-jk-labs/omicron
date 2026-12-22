@@ -17,8 +17,8 @@
 <article class="mx-auto max-w-3xl">
   <h1 class="text-3xl font-bold tracking-tight text-foreground">About {appName}</h1>
   <p class="mt-3 text-sm leading-relaxed text-muted-foreground">
-    {appName} is a federated blogging platform, a home for free expression on the fediverse. Every author is an ActivityPub
-    actor, posts federate, and you can self-host your own instance with no vendor lock-in.
+    {appName} is a federated blogging platform, a home for free expression on the fediverse. Every author is an
+    ActivityPub actor, posts federate, and you can self-host your own instance with no vendor lock-in.
   </p>
 
   <div class="prose-omicron mt-8">
@@ -66,8 +66,6 @@
     </p>
 
     <h2 id="contact">Contact</h2>
-    <p>
-      For general questions, account issues, or takedown requests: <a href="/contact">contact the operator</a>.
-    </p>
+    <p>For general questions, account issues, or takedown requests: <a href="/contact">contact the operator</a>.</p>
   </div>
 </article>

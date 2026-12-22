@@ -162,9 +162,9 @@
           <Icon name="eye" size={16} />
         </button>
       </div>
-      {#if confirm && password !== confirm}<p class="text-xs text-destructive" aria-live="polite">
-          Passwords do not match.
-        </p>{/if}
+      {#if confirm && password !== confirm}
+        <p class="text-xs text-destructive" aria-live="polite">Passwords do not match.</p>
+      {/if}
     </div>
     {#if error}<p class="text-sm text-destructive" role="alert" aria-live="assertive">{error}</p>{/if}
     <Button type="submit" disabled={busy} variant="solid" class="mt-1 h-11">

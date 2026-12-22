@@ -10,4 +10,5 @@
   oninput={(e) => {
     const text = e.currentTarget.value;
     onUpdate(text ? `<p>${text}</p>` : "<p></p>", { type: "doc", text });
-  }}></textarea>
+  }}
+></textarea>

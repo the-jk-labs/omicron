@@ -253,9 +253,7 @@
 </script>
 
 <section class="mt-2">
-  <h2 class="mb-5 text-lg font-semibold tracking-tight text-foreground">
-    Comments ({total})
-  </h2>
+  <h2 class="mb-5 text-lg font-semibold tracking-tight text-foreground">Comments ({total})</h2>
 
   {#if user}
     <form onsubmit={submit} class="mb-8 flex gap-3">
@@ -269,7 +267,8 @@
             rows={2}
             maxlength={2000}
             placeholder="What are your thoughts?"
-            class={`${field} pr-11`}></textarea>
+            class={`${field} pr-11`}
+          ></textarea>
           <EmojiTrigger onPick={insertDraftEmoji} align="end" class={`${emojiOverlayBtn} right-1.5 bottom-2`} />
           <MentionPicker textarea={draftEl} value={draft} onPick={(text) => (draft = text)} {participants} />
         </div>

@@ -507,9 +507,11 @@
            the nav like the left rail — stays visible while the feed scrolls,
            with its own scroll only when taller than the viewport. -->
       <aside
-        class={showDiscover
-          ? "hidden min-w-0 xl:sticky xl:top-24 xl:block xl:max-h-[calc(100vh-7rem)] xl:self-start xl:overflow-y-auto"
-          : "hidden"}
+        class={
+          showDiscover
+            ? "hidden min-w-0 xl:sticky xl:top-24 xl:block xl:max-h-[calc(100vh-7rem)] xl:self-start xl:overflow-y-auto"
+            : "hidden"
+        }
       >
         <Discover data={data.discover} />
       </aside>

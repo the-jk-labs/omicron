@@ -160,7 +160,8 @@
               {/if}
             </span>
             <span class="block truncate text-xs text-muted-foreground">
-              {#if session.ipAddress}{session.ipAddress} ·
+              {#if session.ipAddress}
+                {session.ipAddress} ·
               {/if}Signed in <Time iso={iso(session.createdAt)} kind="date" />
               {#if !current}
                 · Last active <Time iso={iso(session.updatedAt)} kind="date" />

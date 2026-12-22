@@ -31,9 +31,7 @@
   <h1 class="text-2xl font-bold tracking-tight text-foreground">Your lists</h1>
   <ListFormDialog onSaved={onCreated}>
     {#snippet children(props)}
-      <Button {...props} variant="solid" size="sm">
-        <Icon name="plus" size={16} /> New list
-      </Button>
+      <Button {...props} variant="solid" size="sm"><Icon name="plus" size={16} /> New list</Button>
     {/snippet}
   </ListFormDialog>
 </div>

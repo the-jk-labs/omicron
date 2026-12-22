@@ -238,9 +238,7 @@
             <Icon name="clock" size={14} />
             {formatScheduleLong(preview, zone)}
           </span>
-          <span class="mt-0.5 block text-xs text-muted-foreground">
-            {zoneLabel(zone)} · {timeUntil(preview)}
-          </span>
+          <span class="mt-0.5 block text-xs text-muted-foreground">{zoneLabel(zone)} · {timeUntil(preview)}</span>
         {:else}
           Pick a date and a time.
         {/if}

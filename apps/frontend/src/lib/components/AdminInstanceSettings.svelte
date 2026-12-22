@@ -327,7 +327,12 @@
 
     <div class="flex flex-col gap-1.5">
       <Label.Root for="admin-privacy" class={labelClass}>Privacy policy</Label.Root>
-      <textarea id="admin-privacy" bind:value={privacyPolicy} disabled={loading} maxlength={20_000} class={textarea}
+      <textarea
+        id="admin-privacy"
+        bind:value={privacyPolicy}
+        disabled={loading}
+        maxlength={20_000}
+        class={textarea}
       ></textarea>
     </div>
 
@@ -364,9 +369,8 @@
         on the next restart.
         {#if federationRestartPending}
           <span class="text-foreground">
-            Saved as {federationEnabled ? "on" : "off"}. Restart to apply (currently {federationRunning
-              ? "on"
-              : "off"}).
+            Saved as {federationEnabled ? "on" : "off"}. Restart to apply (currently
+            {federationRunning ? "on" : "off"}).
           </span>
         {/if}
       </p>

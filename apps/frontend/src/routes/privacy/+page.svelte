@@ -15,9 +15,7 @@
 
 <article class="mx-auto max-w-3xl">
   <h1 class="text-3xl font-bold tracking-tight text-foreground">Privacy policy</h1>
-  <p class="mt-2 text-sm text-muted-foreground">
-    Last updated: {new Date().getFullYear()} · {domain}
-  </p>
+  <p class="mt-2 text-sm text-muted-foreground">Last updated: {new Date().getFullYear()} · {domain}</p>
 
   <div class="prose-omicron mt-8">
     {#if instance?.privacyPolicyHtml}
@@ -26,7 +24,8 @@
     {:else}
       <p>
         This is a placeholder privacy notice for <strong>{appName} ({domain})</strong>. If you operate a public instance
-        in the EU/EEA you <em>must</em> replace it with your own policy before offering the service. It is not legal advice.
+        in the EU/EEA you <em>must</em> replace it with your own policy before offering the service. It is not legal
+        advice.
       </p>
 
       <h2>Data we collect</h2>

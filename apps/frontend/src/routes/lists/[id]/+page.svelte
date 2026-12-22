@@ -111,9 +111,7 @@
         {#if data.isOwner}
           <ListFormDialog {list} {onSaved}>
             {#snippet children(props)}
-              <Button {...props} variant="outline" size="sm">
-                <Icon name="edit" size={15} /> Edit
-              </Button>
+              <Button {...props} variant="outline" size="sm"><Icon name="edit" size={15} /> Edit</Button>
             {/snippet}
           </ListFormDialog>
           {#if !list.isReadLater}

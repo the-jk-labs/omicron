@@ -218,7 +218,8 @@
         rows={3}
         required
         placeholder="https://app.example/oauth/callback"
-        class={`${field} py-2 font-mono`}></textarea>
+        class={`${field} py-2 font-mono`}
+      ></textarea>
     </div>
     {#if !editing}
       <Checkbox.Root bind:checked={publicClient} class="flex items-center gap-2.5 text-left text-sm text-foreground">

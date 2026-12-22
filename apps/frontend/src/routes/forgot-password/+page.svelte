@@ -58,8 +58,8 @@
     <h1 class="text-2xl font-bold tracking-tight text-foreground">This instance can't send email</h1>
     <p class="mt-2 max-w-xs text-sm leading-relaxed text-muted-foreground">
       Password reset needs outbound email, and it hasn't been set up here yet. Ask the administrator of
-      <span class="font-medium text-foreground">{instance?.domain ?? "this instance"}</span> to reset your password or to
-      configure email.
+      <span class="font-medium text-foreground">{instance?.domain ?? "this instance"}</span> to reset your password or
+      to configure email.
     </p>
     <div class="mt-6 w-full rounded-card border border-border bg-background-alt p-4 text-left">
       <h2 class="text-sm font-semibold text-foreground">Do you run this server?</h2>
