@@ -85,7 +85,9 @@ CI publishes images to `ghcr.io/the-jk-labs` and Docker Hub
 To release: bump the versions in a `chore/release-X.Y.Z` PR, merge it, then
 `git tag -s vX.Y.Z && git push origin vX.Y.Z` from the merged `main`.
 
-The Android app has its own version. Bump `version` in `apps/mobile/package.json`
+The Android app has its own version. Bump `version` in `apps/mobile/package.json`,
+add a `## X.Y.Z` section to `apps/mobile/CHANGELOG.md` (`pnpm check` requires it;
+write it for users, it becomes the GitHub release notes and F-Droid's "What's new")
 and merge: once every check passes on `main`, `mobile-release.yml` builds the APK
 on EAS (profile `production-apk`), publishes a `mobile-vX.Y.Z` release and
 rebuilds the F-Droid repository (`fdroid/`, served by GitHub Pages at

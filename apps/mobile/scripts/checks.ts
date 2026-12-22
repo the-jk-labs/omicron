@@ -2,9 +2,17 @@
 import { existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { getConfig } from "expo/config";
+import { version } from "../package.json" with { type: "json" };
 import FONT_FILES from "../src/lib/theme/fonts.json" with { type: "json" };
+import { readReleaseNotes } from "./release-notes";
 
 const ROOT = resolve(import.meta.dirname, "..");
+
+/** Verify the version in package.json has release notes, so a bump can't ship without them. */
+export function runReleaseNotesCheck(): void {
+  readReleaseNotes(version);
+  console.log(`  CHANGELOG.md has release notes for ${version}.`);
+}
 
 /** Verify every asset the Expo config references (icons, splash, fonts) exists on disk. */
 export function runAssetCheck(): void {

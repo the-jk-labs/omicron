@@ -8,8 +8,6 @@ trustPolicyExcludePrune: true
 allowBuilds:
   msgpackr-extract: true
   unrs-resolver: true
-trustPolicyExclude:
-  - semver@6.3.1
 minimumReleaseAgeExclude:
   - expo-better-auth-passkey@1.7.0
   - tailwindcss@4.3.5
@@ -17,6 +15,8 @@ minimumReleaseAgeExclude:
 overrides:
   # GHSA-ghv9-86vm-4v8m (critical); Expo and React Native tooling still pin 7.0.x.
   cross-spawn@>=7.0.0 <7.1.0: 7.1.2
+  # GHSA-rwwr-mcmf-whxp (high); simple-plist (iOS config tooling) still asks for 3.x.
+  plist@<5.0.1: 5.2.2
 audit:
   ignore:
     # picomatch ReDoS with no patched release; it only matches build/test tooling globs. Drop once fixed.
