@@ -102,6 +102,19 @@ Booting that page is slow, so for signed-in people on Android a composer waits h
 opens it: it must not autofocus, save or show anything until the author acts. Never prefetch while one exists, because
 a second prefetch replaces it and boots the editor again.
 
+## Changelog
+
+Every version gets a section in `CHANGELOG.md` under its own `## X.Y.Z` header, newest first. Its text becomes the
+GitHub release notes and F-Droid's "What's new", so write it for the people who use the app:
+
+- Say what they get or what now works, in plain words: "Images load on slow connections", not "fix(media): retry the
+  proxy fetch". No commit types, file or package names, or PR numbers.
+- One short bullet per change, the most noticeable first. Leave out refactors, tests, CI and docs.
+- Name only what changed. Never add that nothing else did ("Nothing changes in how it works").
+- When a release only updates dependencies, one bullet is enough: "Security updates" or "Small fixes and improvements",
+  whichever is true.
+- At most 500 characters, or F-Droid cuts it off (`pnpm check` enforces this and the header).
+
 ## Tests
 
 We do test-driven development:

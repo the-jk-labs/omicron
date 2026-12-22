@@ -5,7 +5,7 @@ characters: it becomes the notes of its GitHub release and "What's new" in F-Dro
 
 ## 1.0.1
 
-- Security updates for the tools the app is built with. Nothing changes in how it works.
+- Security updates
 
 ## 1.0.0
 
