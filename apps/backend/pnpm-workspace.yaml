@@ -11,8 +11,10 @@ permissions:
     skills: true
 overrides:
   "@opentelemetry/core@<2.8.0": ^2.8.0
+  css-what@>=2.0.0 <8.1.0: 8.1.0
   esbuild@<=0.24.2: 0.25.12
   katex@>=0.11.0 <0.18.2: 0.19.0
+  parse5@>=7.0.0 <8.1.1: 8.1.1
   vite@>=8.2.0 <8.2.6: 8.2.6
 audit:
   ignore:
