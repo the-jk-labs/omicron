@@ -2,6 +2,7 @@ import { router, Stack } from "expo-router";
 import { useEffect } from "react";
 import { SignInPrompt } from "@/components/auth/sign-in-prompt";
 import { InstanceProvider } from "@/components/instance-provider";
+import { NewVersionCard } from "@/components/layout/new-version-card";
 import { OtaToast } from "@/components/layout/ota-toast";
 import { ScreenError } from "@/components/layout/screen-error";
 import { useStackOptions } from "@/components/layout/stack-options";
@@ -54,7 +55,9 @@ export default function AppLayout() {
       <PostMenuHost />
       <ConfirmHost />
       <ToastHost>
-        <OtaToast />
+        <OtaToast>
+          <NewVersionCard />
+        </OtaToast>
       </ToastHost>
     </InstanceProvider>
   );

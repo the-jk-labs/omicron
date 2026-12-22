@@ -83,6 +83,9 @@ tests/              mirrors src/ (vitest + vitest-native: real react-native JS, 
 - **EAS Observe** sends startup and per-route timings to Expo (`src/lib/observe.ts`). A route or query param that names
   a person, post, list or tag must be in `HIDDEN_ROUTE_PARAMS`, so what someone reads never leaves the device. It's on
   by default; Settings → Preferences turns it off, saved on the device only, never on the account.
+- **New versions:** `src/lib/updates/release.ts` reads our F-Droid repository's index once a day and offers a version
+  F-Droid hasn't installed after three days (`NewVersionCard`). Only the release app id checks. Over-the-air updates are
+  separate (`ota.ts`), and their notice comes first.
 - **React Compiler:** no `try/finally` in components (it skips the whole component); reset busy flags on both
   paths instead. A `try/catch` in a component can't hold `?:`, `&&`, `??` or `?.` either: use `.then(ok, fail)` or
   move the work into a plain helper outside the component. Reanimated shared values use `.get()`/`.set()`, never `.value =` in component code.

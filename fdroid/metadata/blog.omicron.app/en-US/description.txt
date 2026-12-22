@@ -5,4 +5,4 @@ Omicron is a federated, self-hostable blogging platform. This is its official ap
 * Get notifications, reply and manage your account
 * Sign in with a password or, where your instance supports it, a passkey
 
-The app sends performance diagnostics (startup and screen loading times) to Expo. Turn this off in Settings, under Preferences.
+The app sends performance diagnostics (startup and screen loading times) to Expo. Turn this off in Settings, under Preferences. It also looks for new versions on fdroid.omicron.blog about once a day.

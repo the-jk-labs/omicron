@@ -78,6 +78,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       android: {
         enableMinifyInReleaseBuilds: true,
         enableShrinkResourcesInReleaseBuilds: true,
+        // Android hides other apps by default; the new version card opens F-Droid (src/lib/updates/release.ts).
+        manifestQueries: { package: ["org.fdroid.fdroid", "org.fdroid.basic"] },
       },
       ios: { useFrameworks: "static" },
     }),
