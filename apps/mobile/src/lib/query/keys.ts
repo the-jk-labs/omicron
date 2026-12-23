@@ -46,6 +46,7 @@ export const queryKeys = {
   muted: ["muted"] as const,
   blocked: ["blocked"] as const,
   webhookTokens: ["webhook-tokens"] as const,
+  connectedApps: ["connected-apps"] as const,
   sessions: ["sessions"] as const,
   passkeys: ["passkeys"] as const,
   passkeysAvailable: ["passkeys-available"] as const,

@@ -16,8 +16,6 @@ import { errorMessage } from "@/lib/errors";
 import { formatDate } from "@/lib/format";
 import { queryKeys } from "@/lib/query/keys";
 
-const CONNECTED_APPS = ["connected-apps"] as const;
-
 function PublishingTokens() {
   const api = useApi();
   const queryClient = useQueryClient();
@@ -109,10 +107,13 @@ function PublishingTokens() {
 function ConnectedApps() {
   const api = useApi();
   const queryClient = useQueryClient();
-  const apps = useQuery({ queryKey: CONNECTED_APPS, queryFn: async () => (await api.connectedApps()).connections });
+  const apps = useQuery({
+    queryKey: queryKeys.connectedApps,
+    queryFn: async () => (await api.connectedApps()).connections,
+  });
   const revoke = useMutation({
     mutationFn: (id: string) => api.revokeConnectedApp(id),
-    onSuccess: () => void queryClient.invalidateQueries({ queryKey: CONNECTED_APPS }),
+    onSuccess: () => void queryClient.invalidateQueries({ queryKey: queryKeys.connectedApps }),
     onError: (error) => toast(errorMessage(error), "error"),
   });
 
@@ -152,7 +153,7 @@ function ConnectedApps() {
 }
 
 // Refetched each time the screen opens, behind the cached values it shows at once.
-const REFRESH = [queryKeys.webhookTokens, CONNECTED_APPS];
+const REFRESH = [queryKeys.webhookTokens, queryKeys.connectedApps];
 
 export default function Integrations() {
   useRefreshOnFocus(REFRESH);
