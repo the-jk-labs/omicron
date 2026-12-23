@@ -184,10 +184,15 @@ settings:
 overrides:
   '@opentelemetry/core@<2.8.0': ^2.8.0
   css-what@>=2.0.0 <8.1.0: 8.1.0
+  domutils@<4.1.0: 4.1.2
+  es-toolkit@>=1.26.0 <1.53.1: 1.53.1
   esbuild@<=0.24.2: 0.25.12
   katex@>=0.11.0 <0.18.2: 0.19.0
   parse5@>=7.0.0 <8.1.1: 8.1.1
   vite@>=8.2.0 <8.2.6: 8.2.6
+
+patchedDependencies:
+  domutils@4.1.2: 66030d5d5e9e25481565aa5cd3ce98cce93bd810513f66372cf575e1eb8da150
 
 importers:
 
@@ -1673,8 +1678,8 @@ packages:
   dom-serializer@2.0.0:
     resolution: {integrity: sha512-wIkAryiqt/nV5EQKqQpo3SToSOV9J0DnbJqwK7Wv/Trc92zIAYZ4FlMu+JPFW1DfGFt81ZTCGgDEabffXeLyJg==}
 
-  dom-serializer@3.1.1:
-    resolution: {integrity: sha512-4MEa38/QexBob6gFNwu+EGdWvhJ1OKuNwdYY3Y3NyeWDQfnGeDYQUDfIRzWu5B5gsv03so2Uxd28YC6zrsx3Lw==}
+  dom-serializer@3.2.0:
+    resolution: {integrity: sha512-qSwy2wBIDAEcElArdIvo2TIarfWJuyKrtmNFPQ43l3ADeEdvXxTcmjFKb+Xw+1ryolATMQLCsecVnypTnFeHKg==}
     engines: {node: '>=20.19.0'}
 
   domelementtype@2.3.0:
@@ -1692,11 +1697,8 @@ packages:
     resolution: {integrity: sha512-gYzvtM72ZtxQO0T048kd6HWSbbGCNOUwcnfQ01cqIJ4X2IYKFFHZ5mKvrQETcFXxsRObZulDaKmy//R7TPtsBg==}
     engines: {node: '>=20.19.0'}
 
-  domutils@3.2.2:
-    resolution: {integrity: sha512-6kZKyUajlDuqlHKVX1w7gyslj9MPIXzIFiz/rGu35uC1wMi+kMhQwGhl4lt9unC9Vb9INnY9Z3/ZA3+FhASLaw==}
-
-  domutils@4.0.2:
-    resolution: {integrity: sha512-qI4JLRKnSzqFqr7hAlS5xQDusBCjKSEG4t4+7aNrIQMHBcsC2TGEhuyABJdYkgSewL57PNLYEiibY2iPKhKpaA==}
+  domutils@4.1.2:
+    resolution: {integrity: sha512-oSgrKh9KaGyxAsJSThQksmgAExC1H+pns6jiR63KYshmOIO96L5mt77RwcjsVT9SyRH/AyjLOVqORK49HQ+XAg==}
     engines: {node: '>=20.19.0'}
 
   dotenv@18.0.10:
@@ -1825,8 +1827,8 @@ packages:
   es-module-lexer@2.3.2:
     resolution: {integrity: sha512-poHGpORABojJJucnV9KbOavETW8lBVnphkW77ER5/BQ5Fz7oXSoCNek7IH3vR5nRjdsEz926ibFYX8KtLQmdyw==}
 
-  es-toolkit@1.46.1:
-    resolution: {integrity: sha512-5eNtXOs3tbfxXOj04tjjseeWkRWaoCjdEI+96DgwzZoe6c9juL49pXlzAFTI72aWC9Y8p7168g6XIKjh7k6pyQ==}
+  es-toolkit@1.53.1:
+    resolution: {integrity: sha512-VhMc6IXmexu8iYFfL2aaAww6IvJTdHlqBLruLoEUs33YD4IcP5DdZcLOybMsMmmLsiy1c8PsiLsrM0DdIuuRUA==}
 
   esbuild@0.25.12:
     resolution: {integrity: sha512-bbPBYYrtZbkt6Os6FiTLCTFxvq4tt3JKall1vRwshA3fdVztsLAatFaZobhkBC8/BrPetoa0oksYoKXoG4ryJg==}
@@ -2653,7 +2655,7 @@ snapshots:
       '@standard-schema/spec': 1.1.0
       byte-encodings: 1.0.11
       devalue: 5.9.4
-      es-toolkit: 1.46.1
+      es-toolkit: 1.53.1
       json-canon: 1.0.1
       jsonld: 9.0.0
       structured-field-values: 2.0.4
@@ -2685,7 +2687,7 @@ snapshots:
     dependencies:
       '@cfworker/json-schema': 4.1.1
       byte-encodings: 1.0.11
-      es-toolkit: 1.46.1
+      es-toolkit: 1.53.1
       yaml: 2.9.0
 
   '@fedify/vocab@2.4.7':
@@ -2697,7 +2699,7 @@ snapshots:
       '@multiformats/base-x': 4.0.1
       '@opentelemetry/api': 1.9.1
       asn1js: 3.0.10
-      es-toolkit: 1.46.1
+      es-toolkit: 1.53.1
       jsonld: 9.0.0
       pkijs: 3.4.0
       temporal-polyfill: 1.0.5
@@ -2707,7 +2709,7 @@ snapshots:
       '@fedify/vocab-runtime': 2.4.7
       '@logtape/logtape': 2.3.2
       '@opentelemetry/api': 1.9.1
-      es-toolkit: 1.46.1
+      es-toolkit: 1.53.1
 
   '@hexagon/base64@1.1.28': {}
 
@@ -3287,14 +3289,14 @@ snapshots:
       css-what: 8.1.0
       domelementtype: 2.3.0
       domhandler: 5.0.3
-      domutils: 3.2.2
+      domutils: 4.1.2(patch_hash=66030d5d5e9e25481565aa5cd3ce98cce93bd810513f66372cf575e1eb8da150)
 
   cheerio@1.2.0:
     dependencies:
       cheerio-select: 2.1.0
       dom-serializer: 2.0.0
       domhandler: 5.0.3
-      domutils: 3.2.2
+      domutils: 4.1.2(patch_hash=66030d5d5e9e25481565aa5cd3ce98cce93bd810513f66372cf575e1eb8da150)
       encoding-sniffer: 0.2.1
       htmlparser2: 10.1.0
       parse5: 8.1.1
@@ -3310,7 +3312,7 @@ snapshots:
       boolbase: 1.0.0
       css-what: 8.1.0
       domhandler: 5.0.3
-      domutils: 3.2.2
+      domutils: 4.1.2(patch_hash=66030d5d5e9e25481565aa5cd3ce98cce93bd810513f66372cf575e1eb8da150)
       nth-check: 2.1.1
 
   css-what@8.1.0: {}
@@ -3337,11 +3339,11 @@ snapshots:
       domhandler: 5.0.3
       entities: 4.5.0
 
-  dom-serializer@3.1.1:
+  dom-serializer@3.2.0:
     dependencies:
       domelementtype: 3.0.0
       domhandler: 6.0.1
-      entities: 8.1.0
+      entities: 9.0.0
 
   domelementtype@2.3.0: {}
 
@@ -3355,15 +3357,9 @@ snapshots:
     dependencies:
       domelementtype: 3.0.0
 
-  domutils@3.2.2:
+  domutils@4.1.2(patch_hash=66030d5d5e9e25481565aa5cd3ce98cce93bd810513f66372cf575e1eb8da150):
     dependencies:
-      dom-serializer: 2.0.0
-      domelementtype: 2.3.0
-      domhandler: 5.0.3
-
-  domutils@4.0.2:
-    dependencies:
-      dom-serializer: 3.1.1
+      dom-serializer: 3.2.0
       domelementtype: 3.0.0
       domhandler: 6.0.1
 
@@ -3397,7 +3393,7 @@ snapshots:
 
   es-module-lexer@2.3.2: {}
 
-  es-toolkit@1.46.1: {}
+  es-toolkit@1.53.1: {}
 
   esbuild@0.25.12:
     optionalDependencies:
@@ -3488,14 +3484,14 @@ snapshots:
     dependencies:
       domelementtype: 2.3.0
       domhandler: 5.0.3
-      domutils: 3.2.2
+      domutils: 4.1.2(patch_hash=66030d5d5e9e25481565aa5cd3ce98cce93bd810513f66372cf575e1eb8da150)
       entities: 7.0.1
 
   htmlparser2@12.0.0:
     dependencies:
       domelementtype: 3.0.0
       domhandler: 6.0.1
-      domutils: 4.0.2
+      domutils: 4.1.2(patch_hash=66030d5d5e9e25481565aa5cd3ce98cce93bd810513f66372cf575e1eb8da150)
       entities: 8.1.0
 
   iconv-lite@0.6.3:

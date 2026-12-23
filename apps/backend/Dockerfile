@@ -14,6 +14,7 @@ RUN --mount=type=cache,id=pnpm,target=/var/cache/pnpm \
     pnpm install --store-dir /var/cache/pnpm --frozen-lockfile --prod
 WORKDIR /app/apps/backend
 COPY apps/backend/package.json apps/backend/pnpm-lock.yaml apps/backend/pnpm-workspace.yaml ./
+COPY apps/backend/patches ./patches
 # Runtime dependencies only: Deno runs the TypeScript itself, and migrations go
 # through drizzle-orm, so the type checker, linters, test runner and drizzle-kit
 # have no place in the image.
