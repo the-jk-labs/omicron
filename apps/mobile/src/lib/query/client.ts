@@ -6,6 +6,7 @@ import * as Application from "expo-application";
 import * as Updates from "expo-updates";
 import { ApiError } from "@/lib/api/client";
 import { ContractError } from "@/lib/api/parse";
+import { fitsShape } from "@/lib/query/saved-shapes";
 import { storage } from "@/lib/storage";
 
 export const MAX_CACHE_TIME = 1000 * 60 * 60 * 24 * 7;
@@ -36,7 +37,7 @@ export function shouldPersistQuery(query: Query) {
 }
 
 // Only worth having fresh; everything else (every post, profile and list opened) is kept.
-const SKIP_PERSIST = new Set([
+export const SKIP_PERSIST = new Set([
   "search",
   "tag-suggest",
   "mention-suggest",
@@ -70,16 +71,23 @@ export function trimForPersist(client: PersistedClient): PersistedClient {
   return { ...client, clientState: { ...client.clientState, queries } };
 }
 
-/**
- * Saved data is read back without the contract check a fresh response gets, so it's dropped whenever the app's code
- * changes (a new build or an over-the-air update) or the contract's version moves.
- */
+/** Names the code that saved a cache: the contract's version, the build and the over-the-air update. */
 export function cacheBuster(
   build = Application.nativeBuildVersion,
   update = Updates.updateId,
   version: number = API_VERSION,
 ) {
   return `${version}:${build ?? ""}:${update ?? ""}`;
+}
+
+/**
+ * After an app update, keeps the saved queries that fit the new code's shapes, so screens still open at once.
+ * A breaking contract version keeps the old buster, which makes TanStack Query drop the whole cache.
+ */
+export function carryOver(saved: PersistedClient, buster = cacheBuster()): PersistedClient {
+  if (saved.buster === buster || !saved.buster.startsWith(`${API_VERSION}:`)) return saved;
+  const queries = saved.clientState.queries.filter((query) => fitsShape(query.queryKey, query.state.data));
+  return { ...saved, buster, clientState: { mutations: [], queries } };
 }
 
 /** Persistence for one instance's cache, so switching instances never shows another's data. */
@@ -95,6 +103,7 @@ export function persistOptionsFor(origin: string): Omit<PersistQueryClientOption
       },
       throttleTime: 2000,
       serialize: (client) => JSON.stringify(trimForPersist(client)),
+      deserialize: (text) => carryOver(JSON.parse(text)),
     }),
     maxAge: MAX_CACHE_TIME,
     buster: cacheBuster(),

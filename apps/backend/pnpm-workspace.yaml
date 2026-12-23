@@ -12,10 +12,17 @@ permissions:
 overrides:
   "@opentelemetry/core@<2.8.0": ^2.8.0
   css-what@>=2.0.0 <8.1.0: 8.1.0
+  # GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr (high); cheerio still asks for 3.x, which has no fix.
+  domutils@<4.1.0: 4.1.2
+  # GHSA-mc5p-3gj7-h877 (high); Fedify pins 1.46.1.
+  es-toolkit@>=1.26.0 <1.53.1: 1.53.1
   esbuild@<=0.24.2: 0.25.12
   katex@>=0.11.0 <0.18.2: 0.19.0
   parse5@>=7.0.0 <8.1.1: 8.1.1
   vite@>=8.2.0 <8.2.6: 8.2.6
+patchedDependencies:
+  # Restores the `isTag` export cheerio's selectors call, which domutils 4 dropped. Drop once cheerio uses 4.x.
+  domutils@4.1.2: patches/domutils@4.1.2.patch
 audit:
   ignore:
     # picomatch ReDoS with no patched release; it only matches build/test tooling globs. Drop once fixed.

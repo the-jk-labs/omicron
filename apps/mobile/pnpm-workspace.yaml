@@ -17,6 +17,8 @@ overrides:
   cross-spawn@>=7.0.0 <7.1.0: 7.1.2
   # GHSA-rwwr-mcmf-whxp (high); simple-plist (iOS config tooling) still asks for 3.x.
   plist@<5.0.1: 5.2.2
+  # GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr (high); react-native-svg's css-select still asks for 3.x.
+  domutils@<4.1.0: 4.1.2
 audit:
   ignore:
     # picomatch ReDoS with no patched release; it only matches build/test tooling globs. Drop once fixed.

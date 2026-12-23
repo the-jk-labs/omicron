@@ -6,6 +6,7 @@ import { useInstance } from "@/components/instance-provider";
 import { queryKeys } from "@/lib/query/keys";
 import { appFetch } from "@/lib/user-agent";
 import type { InstanceAuthClient } from "./auth-client";
+import { passkeysSchema, type Passkey } from "./passkey-schema";
 
 // Ported from apps/frontend/src/lib/passkeys.ts.
 
@@ -21,16 +22,6 @@ const assetLinksSchema = z.array(
     target: z.object({ package_name: z.optional(z.string()) }),
   }),
 );
-
-const passkeySchema = z.object({
-  id: z.string(),
-  name: z.nullish(z.string()),
-  backedUp: z.boolean(),
-  createdAt: z.union([z.string(), z.date()]),
-});
-const passkeysSchema = z.array(passkeySchema);
-
-export type Passkey = z.infer<typeof passkeySchema>;
 
 /** The device side: Credential Manager needs Android 9. iOS would need each instance's domain built into the app. */
 export function deviceSupportsPasskeys() {
