@@ -5,6 +5,7 @@
 !apps/backend/package.json
 !apps/backend/pnpm-lock.yaml
 !apps/backend/pnpm-workspace.yaml
+!apps/backend/patches
 !apps/backend/deno.json
 !apps/backend/src
 !apps/backend/drizzle
