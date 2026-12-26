@@ -3,6 +3,10 @@
 What changed for the people who use the app. Every version needs a section, written for them in at most 500
 characters: it becomes the notes of its GitHub release and "What's new" in F-Droid.
 
+## 1.1.2
+
+- Internal dependencies updated, thank you for using Omicron!
+
 ## 1.1.1
 
 - What you have already opened stays on screen after an app update, instead of loading again
