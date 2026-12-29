@@ -343,25 +343,23 @@ export function trending(limit: number): Promise<TagWithCount[]> {
 // thin pages accumulate. The threshold is a judgement, not a standard; two is
 // the smallest number at which the page is genuinely an index of something.
 export function listSitemapTags(): Promise<{ slug: string; lastPostAt: Date }[]> {
-  return (
-    db
-      .select({
-        slug: tags.slug,
-        lastPostAt: sql<Date>`max(${posts.createdAt})`.mapWith(posts.createdAt),
-      })
-      .from(tags)
-      .innerJoin(postTags, eq(postTags.tagId, tags.id))
-      .innerJoin(posts, eq(posts.id, postTags.postId))
-      .leftJoin(users, eq(posts.authorId, users.id))
-      // A crawler is anonymous, so the ">1 post" threshold below has to be
-      // counted over posts a crawler can actually reach — otherwise a tag whose
-      // only visible post is one becomes exactly the thin page the threshold
-      // exists to keep out of the sitemap.
-      .where(and(eq(posts.remote, false), isPublished, notSuspended, visibleToViewer(null)))
-      .groupBy(tags.id)
-      .having(sql`count(${postTags.postId}) > 1`)
-      .limit(10000)
-  );
+  return db
+    .select({
+      slug: tags.slug,
+      lastPostAt: sql<Date>`max(${posts.createdAt})`.mapWith(posts.createdAt),
+    })
+    .from(tags)
+    .innerJoin(postTags, eq(postTags.tagId, tags.id))
+    .innerJoin(posts, eq(posts.id, postTags.postId))
+    .leftJoin(users, eq(posts.authorId, users.id))
+    // A crawler is anonymous, so the ">1 post" threshold below has to be
+    // counted over posts a crawler can actually reach — otherwise a tag whose
+    // only visible post is one becomes exactly the thin page the threshold
+    // exists to keep out of the sitemap.
+    .where(and(eq(posts.remote, false), isPublished, notSuspended, visibleToViewer(null)))
+    .groupBy(tags.id)
+    .having(sql`count(${postTags.postId}) > 1`)
+    .limit(10000);
 }
 
 // ── tag follows ──────────────────────────────────────────────────────────
