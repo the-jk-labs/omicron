@@ -364,23 +364,21 @@ export function listRelated(postId: string, viewerId: string | null, limit = 3) 
     .groupBy(posts.id)
     .as("shared");
 
-  return (
-    selectPosts()
-      .innerJoin(shared, eq(shared.id, posts.id))
-      // A private author's posts are visible only to approved followers; a
-      // suggestion rail has no viewer context to check that against, so they are
-      // left out entirely rather than teased and then 404'd.
-      .where(
-        and(
-          sql`${users.isPrivate} = false`,
-          sql`${users.suspendedAt} is null`,
-          sql`${users.frozenAt} is null`,
-          sql`${users.deletedAt} is null`,
-        ),
-      )
-      .orderBy(desc(shared.overlap), desc(posts.createdAt))
-      .limit(limit)
-  );
+  return selectPosts()
+    .innerJoin(shared, eq(shared.id, posts.id))
+    // A private author's posts are visible only to approved followers; a
+    // suggestion rail has no viewer context to check that against, so they are
+    // left out entirely rather than teased and then 404'd.
+    .where(
+      and(
+        sql`${users.isPrivate} = false`,
+        sql`${users.suspendedAt} is null`,
+        sql`${users.frozenAt} is null`,
+        sql`${users.deletedAt} is null`,
+      ),
+    )
+    .orderBy(desc(shared.overlap), desc(posts.createdAt))
+    .limit(limit);
 }
 
 // Fallback for a post whose tags nobody else uses (or which has none): the
