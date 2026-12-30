@@ -19,6 +19,8 @@ overrides:
   plist@<5.0.1: 5.2.2
   # GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr (high); react-native-svg's css-select still asks for 3.x.
   domutils@<4.1.0: 4.1.2
+  # GHSA-9qhm-wq3j-j774, GHSA-6jp5-wpxx-g65c and others (high); Expo's CLI allows it (^1.4.0) but the lockfile held 1.4.5.
+  node-forge@<1.5.0: 1.6.0
 audit:
   ignore:
     # picomatch ReDoS with no patched release; it only matches build/test tooling globs. Drop once fixed.
