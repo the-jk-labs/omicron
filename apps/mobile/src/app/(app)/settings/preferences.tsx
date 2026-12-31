@@ -7,6 +7,7 @@ import { useApi } from "@/components/instance-provider";
 import { DiagnosticsSetting } from "@/components/settings/diagnostics-setting";
 import { FormScreen } from "@/components/settings/form-screen";
 import { SettingsRow, SettingsSection } from "@/components/settings/settings-row";
+import { VibrationsSetting } from "@/components/settings/vibrations-setting";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { inputClass, SheetInput } from "@/components/ui/input";
@@ -229,6 +230,8 @@ export default function Preferences() {
           />
         </View>
       </SettingsSection>
+
+      <VibrationsSetting />
 
       <SettingsSection title="Home opens on">
         <View className="p-4">

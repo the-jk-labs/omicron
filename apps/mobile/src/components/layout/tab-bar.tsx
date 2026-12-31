@@ -1,4 +1,3 @@
-import * as Haptics from "expo-haptics";
 import type { BottomTabBarProps } from "expo-router/tabs";
 import { createContext, use, useState, type ReactNode } from "react";
 import { View } from "react-native";
@@ -16,6 +15,7 @@ import { CountBadge } from "@/components/ui/badge";
 import { Icon, type IconName } from "@/components/ui/icon";
 import { PressableScale } from "@/components/ui/pressable";
 import { Text } from "@/components/ui/text";
+import { selectionHaptic } from "@/lib/haptics";
 
 export const TAB_BAR_HEIGHT = 60;
 
@@ -75,7 +75,7 @@ export function TabBar({ state, emitter, navigateToTab, tabs }: BottomTabBarProp
     if (!target) return;
     const event = emitter.emit({ type: "tabPress", target: target.key, canPreventDefault: true });
     if (activeRoute !== route && !event.defaultPrevented) {
-      void Haptics.selectionAsync();
+      selectionHaptic();
       navigateToTab(target.key);
     }
     if (hidden) hidden.set(withTiming(0, { duration: 180 }));
