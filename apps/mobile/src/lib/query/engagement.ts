@@ -1,11 +1,11 @@
 import type { Post } from "@omicron/contract";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import * as Haptics from "expo-haptics";
 import { router } from "expo-router";
 import { useApi } from "@/components/instance-provider";
 import { useViewer } from "@/lib/auth/session";
 import { toast } from "@/lib/dialogs/toast";
 import { errorMessage } from "@/lib/errors";
+import { selectionHaptic } from "@/lib/haptics";
 import { restoreSnapshot, updatePostEverywhere, type CacheSnapshot } from "./cache";
 
 type Toggle = { id: string; on: boolean };
@@ -27,7 +27,7 @@ function useOptimisticPostToggle(
   return useMutation<Partial<Post>, unknown, Toggle, CacheSnapshot>({
     mutationFn: request,
     onMutate: (toggle) => {
-      void Haptics.selectionAsync();
+      selectionHaptic();
       return updatePostEverywhere(queryClient, toggle.id, (post) => apply(post, toggle.on));
     },
     // The server's counts win over our guess (others may have reacted meanwhile).

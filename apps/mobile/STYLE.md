@@ -41,7 +41,8 @@ Use the kit before writing new UI: `Text`, `Button`, `IconButton`, `Icon` (Lucid
 - The tab bar retracts on scroll-down and returns on scroll-up (`useTabBarScrollOffset`).
 - All animation runs on the UI thread with Reanimated: press feedback (`PressableScale`), tab markers, toggles,
   sheets, list items. No `Animated` from react-native, no JS-driven timers for motion.
-- Light haptics (`expo-haptics` `selectionAsync`) on tab changes and toggles; never on plain navigation.
+- Light haptics (`expo-haptics` `selectionAsync`, through `selectionHaptic()` in `src/lib/haptics.ts`) on tab changes and
+  toggles; never on plain navigation. Respects the Vibrations switch in Preferences.
 
 ## Lists and performance
 

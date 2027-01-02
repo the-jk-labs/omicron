@@ -80,6 +80,8 @@ tests/              mirrors src/ (vitest + vitest-native: real react-native JS, 
   `expoPasskeyClient()` (`expo-better-auth-passkey`), which keeps Better Auth's client API. Android only, and only
   where the instance's `assetlinks.json` names the app (`usePasskeysAvailable`); elsewhere nothing offers one, and
   Settings → Passkeys still lists them and links to the web for adding one.
+- **Vibrations:** every haptic goes through `selectionHaptic()` (`src/lib/haptics.ts`), which stays silent when Settings →
+  Preferences → Vibrations is off; saved on the device only.
 - **EAS Observe** sends startup and per-route timings to Expo (`src/lib/observe.ts`). A route or query param that names
   a person, post, list or tag must be in `HIDDEN_ROUTE_PARAMS`, so what someone reads never leaves the device. It's on
   by default; Settings → Preferences turns it off, saved on the device only, never on the account.

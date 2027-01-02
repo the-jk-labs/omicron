@@ -74,7 +74,7 @@ export default function Settings() {
           <SettingsRow
             icon="sliders-horizontal"
             label="Preferences"
-            detail="Theme, feeds and languages"
+            detail="Theme, feeds, languages and vibrations"
             onPress={() => router.push("/settings/preferences")}
           />
         </SettingsSection>

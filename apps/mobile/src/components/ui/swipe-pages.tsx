@@ -1,8 +1,8 @@
-import * as Haptics from "expo-haptics";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { View, type NativeSyntheticEvent } from "react-native";
 import PagerView from "react-native-pager-view";
 import { createAnimatedComponent, useEvent, useHandler, type SharedValue } from "react-native-reanimated";
+import { selectionHaptic } from "@/lib/haptics";
 import { pagesToKeep } from "@/lib/swipe-pages";
 
 const AnimatedPagerView = createAnimatedComponent(PagerView);
@@ -78,7 +78,7 @@ export function SwipePages<T extends string>({
         shownPage.current = position;
         const next = pages[position];
         if (next === undefined || next === value) return;
-        void Haptics.selectionAsync();
+        selectionHaptic();
         onChange(next);
       }}
     >

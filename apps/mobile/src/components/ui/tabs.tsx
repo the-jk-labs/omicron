@@ -1,8 +1,8 @@
-import * as Haptics from "expo-haptics";
 import { useState } from "react";
 import { Pressable, ScrollView, View, type LayoutChangeEvent } from "react-native";
 import Animated, { useAnimatedStyle, withTiming, type SharedValue } from "react-native-reanimated";
 import { cn } from "tailwind-variants";
+import { selectionHaptic } from "@/lib/haptics";
 import { markerAt } from "@/lib/swipe-pages";
 import { Icon, type IconName } from "./icon";
 import { Text } from "./text";
@@ -135,7 +135,7 @@ export function UnderlineTabs<T extends string>({
             accessibilityState={{ selected }}
             onLayout={onLayout(tab.value)}
             onPress={() => {
-              if (!selected) void Haptics.selectionAsync();
+              if (!selected) selectionHaptic();
               onChange(tab.value);
             }}
             // Grow from the label's own width, so a long label ("Recommendations") never truncates beside short ones.
