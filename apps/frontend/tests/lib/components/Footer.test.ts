@@ -83,9 +83,11 @@ describe("Footer", () => {
     expect(screen.getByTestId("site-footer").textContent).toMatch(/Source/);
   });
 
-  it("labels the software line Omicron, not the instance's name", () => {
+  it("shows only the instance and software lines", () => {
     render(Footer, { props: { appName: "akifzada blog", instance } });
-    const [instanceLine, softwareLine] = lines();
+    const footerLines = lines();
+    expect(footerLines).toHaveLength(2);
+    const [instanceLine, softwareLine] = footerLines;
     expect(instanceLine).toMatch(/^\s*akifzada\.com:/);
     expect(softwareLine).toMatch(/^\s*Omicron:/);
     expect(softwareLine).not.toContain("akifzada");

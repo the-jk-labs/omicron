@@ -13,7 +13,6 @@
     class?: string;
   } = $props();
 
-  const year = new Date().getFullYear();
   const sourceUrl = $derived(PUBLIC_SOURCE_URL?.trim() || "https://github.com/the-jk-labs/omicron");
   const statusUrl = $derived(instance?.statusUrl || PUBLIC_STATUS_URL?.trim() || "/status");
   const contactHref = $derived(instance?.contactUrl || PUBLIC_CONTACT_URL?.trim() || "/contact");
@@ -117,7 +116,5 @@
       </span>
       <span class="whitespace-nowrap">Federated blogging</span>
     </p>
-
-    <p>© {year} {appName}</p>
   </div>
 </footer>
