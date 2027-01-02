@@ -118,6 +118,6 @@
       <span class="whitespace-nowrap">Federated blogging</span>
     </p>
 
-    <p>© {instance?.domain === "omicron.blog" ? `2026-${year}` : year} {appName}</p>
+    <p>© {year} {appName}</p>
   </div>
 </footer>

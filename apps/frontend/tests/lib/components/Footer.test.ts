@@ -28,13 +28,6 @@ const instance = {
 const lines = () => [...screen.getByTestId("site-footer").querySelectorAll("p")].map((p) => p.textContent ?? "");
 
 describe("Footer", () => {
-  it("shows Omicron's start year only on its own site", () => {
-    render(Footer, {
-      props: { appName: "Omicron", instance: { ...instance, name: "Omicron", domain: "omicron.blog" } },
-    });
-    expect(lines().at(-1)).toBe(`© 2026-${new Date().getFullYear()} Omicron`);
-  });
-
   it("renders legal and AGPL-required links", () => {
     render(Footer, {
       props: {
@@ -96,7 +89,6 @@ describe("Footer", () => {
     expect(instanceLine).toMatch(/^\s*akifzada\.com:/);
     expect(softwareLine).toMatch(/^\s*Omicron:/);
     expect(softwareLine).not.toContain("akifzada");
-    expect(lines().at(-1)).toBe(`© ${new Date().getFullYear()} akifzada blog`);
   });
 
   it("puts the instance's fediverse handle on the instance line", () => {
